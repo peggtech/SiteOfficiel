@@ -166,8 +166,9 @@ h6 {
 }
 
 .header .top-row .logo img {
-  max-height: 40px;
-  margin-right: 10px;
+  max-height: 48px;
+  width: auto;
+  margin-right: 0;
 }
 
 .header .top-row .logo .sitename {
