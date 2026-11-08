@@ -272,6 +272,7 @@ border-left: 1px solid #171717;
   height:650px;
   background: url('../images/banner/banner.jpg');
   background-size:cover;
+  background-position: center center;
   color:#fff;
 }
 #hero-banner.item {
