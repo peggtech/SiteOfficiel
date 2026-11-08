@@ -469,12 +469,84 @@ h6 {
   line-height: 1;
 }
 
-.footer .footer-content .logo span {
+.footer .footer-content .logo .sitename {
   color: var(--heading-color);
   font-size: 28px;
   font-weight: 700;
   letter-spacing: 0.5px;
   font-family: var(--heading-font);
+}
+
+.brand-lockup {
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-lockup .brand-symbol {
+  display: block;
+  width: 46px;
+  height: 46px;
+  max-height: none;
+  object-fit: contain;
+  filter: hue-rotate(198deg) saturate(.88);
+}
+
+.brand-lockup .brand-copy {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.brand-lockup .brand-copy strong {
+  display: flex;
+  align-items: flex-start;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.6px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand-lockup .brand-pegg {
+  color: var(--heading-color);
+}
+
+.brand-lockup .brand-tech {
+  position: relative;
+  display: inline-flex;
+  color: var(--accent-color);
+}
+
+.brand-lockup .brand-tech small {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: 3px;
+  color: var(--accent-color);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .35px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 480px) {
+  .brand-lockup .brand-symbol {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-lockup .brand-copy strong {
+    font-size: 17px;
+  }
+
+  .brand-lockup .brand-tech small {
+    font-size: 6px;
+  }
 }
 
 .footer .footer-content p {
