@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Hébergement et maintenance numériques</title>
+  <desc id="desc">Serveurs connectés à un nuage, à des sauvegardes et à un tableau de surveillance du service.</desc>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#ece9e4"/></linearGradient>
+    <linearGradient id="serveur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#252a2c"/><stop offset="1" stop-color="#454a4c"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b52"/><stop offset="1" stop-color="#cf4e0b"/></linearGradient>
+    <filter id="ombre" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#30251f" flood-opacity=".17"/></filter>
+    <filter id="halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="34"/></filter>
+  </defs>
+  <rect width="1200" height="760" rx="34" fill="url(#fond)"/><circle cx="874" cy="180" r="128" fill="#f5a267" opacity=".23" filter="url(#halo)"/><circle cx="201" cy="578" r="112" fill="#efa06e" opacity=".18" filter="url(#halo)"/>
+  <path d="M246 271c100 0 96 67 202 67m348-122c99 0 112-58 210-58M253 495c82 0 119 52 195 52m342-30c83 0 123 66 203 66" fill="none" stroke="#dbcfc4" stroke-width="2" stroke-dasharray="5 12"/>
+  <g filter="url(#ombre)">
+    <rect x="172" y="185" width="326" height="442" rx="23" fill="url(#serveur)"/><rect x="198" y="211" width="274" height="111" rx="13" fill="#f9f7f3"/><rect x="216" y="230" width="123" height="9" rx="4.5" fill="#303638"/><circle cx="445" cy="234" r="7" fill="#45aa80"/><rect x="216" y="260" width="223" height="7" rx="3.5" fill="#d7d3cd"/><rect x="216" y="279" width="193" height="7" rx="3.5" fill="#e4e0da"/>
+    <rect x="198" y="342" width="274" height="111" rx="13" fill="#f9f7f3"/><rect x="216" y="361" width="123" height="9" rx="4.5" fill="#303638"/><circle cx="445" cy="365" r="7" fill="#45aa80"/><rect x="216" y="391" width="223" height="7" rx="3.5" fill="#d7d3cd"/><rect x="216" y="410" width="193" height="7" rx="3.5" fill="#e4e0da"/>
+    <rect x="198" y="473" width="274" height="126" rx="13" fill="#f9f7f3"/><rect x="216" y="493" width="123" height="9" rx="4.5" fill="#303638"/><circle cx="445" cy="497" r="7" fill="#ed7a31"/><rect x="216" y="520" width="223" height="7" rx="3.5" fill="#d7d3cd"/><rect x="216" y="539" width="193" height="7" rx="3.5" fill="#e4e0da"/><rect x="216" y="561" width="83" height="20" rx="10" fill="#f5e7dc"/><rect x="216" y="561" width="58" height="20" rx="10" fill="url(#orange)"/>
+  </g>
+  <g filter="url(#ombre)">
+    <rect x="585" y="315" width="455" height="293" rx="22" fill="#fffdf9"/><rect x="585" y="315" width="455" height="54" rx="22" fill="#f1eee9"/><circle cx="614" cy="342" r="7" fill="#ef6c2b"/><circle cx="637" cy="342" r="7" fill="#a7aaa8"/><circle cx="660" cy="342" r="7" fill="#d0cdc7"/><rect x="704" y="336" width="164" height="11" rx="5.5" fill="#a3a19c"/>
+    <rect x="617" y="398" width="185" height="172" rx="14" fill="#f7f4ef"/><path d="M642 527c21-1 22-44 44-44s20 24 42 18 23-55 47-58" fill="none" stroke="url(#orange)" stroke-width="7" stroke-linecap="round"/><path d="M642 542h130" stroke="#ddd8d0" stroke-width="2" stroke-dasharray="4 7"/><circle cx="728" cy="501" r="8" fill="#fff" stroke="#d95e1a" stroke-width="4"/><rect x="822" y="398" width="185" height="77" rx="14" fill="#f7f4ef"/><circle cx="857" cy="436" r="15" fill="#45aa80"/><path d="m850 436 5 5 10-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="883" y="425" width="102" height="8" rx="4" fill="#34383a"/><rect x="883" y="443" width="75" height="6" rx="3" fill="#c7c3bc"/>
+    <rect x="822" y="493" width="185" height="77" rx="14" fill="#f7f4ef"/><circle cx="857" cy="531" r="15" fill="#e9e3dc"/><path d="M857 521v10l7 5" fill="none" stroke="#777976" stroke-width="2.5" stroke-linecap="round"/><rect x="883" y="520" width="102" height="8" rx="4" fill="#34383a"/><rect x="883" y="538" width="75" height="6" rx="3" fill="#c7c3bc"/>
+  </g>
+  <g filter="url(#ombre)"><path d="M861 124c0-39 31-70 70-70 29 0 55 18 65 44 34-4 63 23 63 56 0 31-25 56-56 56H863c-30 0-54-24-54-53 0-27 22-50 50-53Z" fill="#fffdf9" stroke="#eee5db" stroke-width="2"/><path d="m950 112-24 41h21l-9 30 35-48h-22l12-23Z" fill="url(#orange)"/></g>
+  <g fill="url(#orange)"><circle cx="129" cy="142" r="7"/><circle cx="1099" cy="264" r="8"/><circle cx="1083" cy="662" r="5"/><circle cx="132" cy="676" r="6"/></g>
+</svg>
