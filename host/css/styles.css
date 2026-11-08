@@ -971,6 +971,11 @@ padding: 7px 0 0;
 }
 
 @media only screen and (max-width: 767px) {
+  .navbar.navbar-default .navbar-toggle {
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
   .navbar.navbar-default .navbar-brand img {
     width: 44px;
     max-width: 44px;
