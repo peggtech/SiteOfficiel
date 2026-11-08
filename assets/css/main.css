@@ -861,14 +861,25 @@ textarea::placeholder {
 #preloader:before {
   content: "";
   position: fixed;
-  top: calc(50% - 30px);
-  left: calc(50% - 30px);
+  top: calc(50% - 36px);
+  left: calc(50% - 36px);
   border: 6px solid #ffffff;
   border-color: var(--accent-color) transparent var(--accent-color) transparent;
   border-radius: 50%;
-  width: 60px;
-  height: 60px;
+  width: 72px;
+  height: 72px;
   animation: animate-preloader 1.5s linear infinite;
+}
+
+#preloader img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: hue-rotate(198deg) saturate(.88);
+  transform: translate(-50%, -50%);
 }
 
 @keyframes animate-preloader {
