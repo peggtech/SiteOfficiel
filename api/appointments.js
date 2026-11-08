@@ -1,6 +1,38 @@
 const { sendJson, isAllowedOrigin, parseBody, normalizeText } = require('../lib/api-utils');
 const { verifyAppointmentConfirmation } = require('../lib/appointment-flow');
 
+async function notifyPeggTech() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('Resend appointment notification skipped: API key is not configured.');
+    return false;
+  }
+
+  const recipient = process.env.APPOINTMENT_NOTIFICATION_EMAIL || 'contact@peggtech.com';
+  const sender = process.env.RESEND_FROM_EMAIL || 'PeggTech <contact@peggtech.com>';
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      from: sender,
+      to: [recipient],
+      subject: 'Nouvelle demande de rendez-vous PeggTech',
+      text: 'Une nouvelle demande de rendez-vous est en attente dans Supabase. Consultez la table peggtech_appointments pour voir les détails et confirmer le créneau.',
+      html: '<h2>Nouvelle demande de rendez-vous</h2><p>Une nouvelle demande est en attente dans Supabase.</p><p>Consultez la table <code>peggtech_appointments</code> pour voir les détails et confirmer le créneau.</p>'
+    }),
+    signal: AbortSignal.timeout(12000)
+  });
+
+  if (!response.ok) {
+    console.error('Resend appointment notification failed with status', response.status);
+    return false;
+  }
+  return true;
+}
+
 module.exports = async function createAppointment(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Méthode non autorisée.' });
   if (!isAllowedOrigin(req)) return sendJson(res, 403, { error: 'Origine non autorisée.' });
@@ -74,7 +106,13 @@ module.exports = async function createAppointment(req, res) {
       console.error('Supabase appointment insert failed with status', response.status);
       return sendJson(res, 502, { error: 'La demande n’a pas pu être enregistrée. Réessaie ou contacte PeggTech directement.' });
     }
-    return sendJson(res, 201, { ok: true, status: 'pending' });
+    let notificationSent = false;
+    try {
+      notificationSent = await notifyPeggTech();
+    } catch (error) {
+      console.error('Resend appointment notification failed:', error?.name || 'UnknownError');
+    }
+    return sendJson(res, 201, { ok: true, status: 'pending', notificationSent });
   } catch (error) {
     console.error('Supabase appointment insert failed:', error?.name || 'UnknownError');
     return sendJson(res, 502, { error: 'La base de données est momentanément inaccessible.' });

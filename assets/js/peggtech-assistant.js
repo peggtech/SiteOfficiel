@@ -185,7 +185,10 @@
         draftElement.hidden = true;
         appointmentFlow = null;
         conversation.length = 0;
-        const done = addMessage('Votre demande est enregistrée. L’équipe PeggTech vous contactera pour confirmer le rendez-vous ; le créneau n’est pas encore réservé.', 'assistant');
+        const confirmationMessage = data.notificationSent
+          ? 'Votre demande est enregistrée et PeggTech en a reçu la notification par e-mail. L’équipe vous contactera pour confirmer le rendez-vous ; le créneau n’est pas encore réservé.'
+          : 'Votre demande est enregistrée, mais la notification e-mail de PeggTech n’a pas pu être envoyée. Pour assurer le suivi, écrivez-nous à contact@peggtech.com. Le créneau reste à confirmer.';
+        const done = addMessage(confirmationMessage, 'assistant');
         conversation.length = 0;
         conversation.push({ role: 'assistant', content: done.textContent });
         setStatus('Demande envoyée à PeggTech.');
