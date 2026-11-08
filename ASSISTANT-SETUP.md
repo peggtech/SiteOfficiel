@@ -7,10 +7,10 @@ L’assistant du site principal utilise des fonctions Vercel et la table `public
 Dans les paramètres du projet Vercel, ajoute ces variables aux environnements Preview et Production :
 
 - `GROQ_API_KEY` : clé API Groq.
-- `SUPABASE_URL` : URL du projet Supabase, au format `https://<référence>.supabase.co`.
+- `SUPABASE_URL` ou `NEXT_PUBLIC_SUPABASE_URL` : URL du projet Supabase, au format `https://<référence>.supabase.co` (la fonction accepte les deux noms).
 - `SUPABASE_SERVICE_ROLE_KEY` : clé secrète `service_role` du projet Supabase.
 
-Ne préfixe aucune de ces variables par `NEXT_PUBLIC_` et ne les ajoute pas au code du navigateur. Après leur ajout ou modification, redéploie le projet. Les clés ne doivent pas être placées dans Git, dans le code de la page ou dans une conversation.
+Ne préfixe aucune clé secrète par `NEXT_PUBLIC_` et ne les ajoute pas au code du navigateur. Après leur ajout ou modification, redéploie le projet. Les clés ne doivent pas être placées dans Git, dans le code de la page ou dans une conversation.
 
 La migration `supabase/migrations/202611080001_create_assistant_appointments.sql` crée la table de demandes. Elle a déjà été exécutée dans le projet Supabase connecté.
 

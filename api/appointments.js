@@ -4,7 +4,7 @@ module.exports = async function createAppointment(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Méthode non autorisée.' });
   if (!isAllowedOrigin(req)) return sendJson(res, 403, { error: 'Origine non autorisée.' });
 
-  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) {
     return sendJson(res, 503, { error: 'L’enregistrement des demandes n’est pas encore configuré.' });
