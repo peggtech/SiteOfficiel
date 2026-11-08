@@ -1284,17 +1284,19 @@
             <script type="application/json" class="swiper-config">
               {
                 "loop": true,
-                "speed": 850,
+                "speed": 650,
                 "initialSlide": 1,
                 "centeredSlides": true,
                 "slidesPerView": 1.12,
                 "spaceBetween": 42,
+                "grabCursor": true,
+                "allowTouchMove": true,
+                "simulateTouch": true,
+                "followFinger": true,
+                "threshold": 7,
+                "resistanceRatio": 0.72,
+                "touchStartPreventDefault": false,
                 "watchSlidesProgress": true,
-                "autoplay": {
-                  "delay": 5200,
-                  "disableOnInteraction": false,
-                  "pauseOnMouseEnter": true
-                },
                 "effect": "coverflow",
                 "coverflowEffect": {
                   "rotate": 0,
@@ -1414,7 +1416,7 @@
           </div>
           <button class="blog-arrow blog-next" type="button" aria-label="Article suivant"><i class="bi bi-chevron-right"></i></button>
         </div>
-        <div class="blog-bottom-note" data-aos="fade-up" data-aos-delay="180"><span>Lire, comprendre, construire.</span><span>Faites défiler pour découvrir <i class="bi bi-arrow-down"></i></span></div>
+        <div class="blog-bottom-note" data-aos="fade-up" data-aos-delay="180"><span>Lire, comprendre, construire.</span><span>Faites glisser pour parcourir les articles <i class="bi bi-arrow-left-right"></i></span></div>
       </div>
     </section><!-- /section Blog -->
 

@@ -4541,6 +4541,14 @@ section,
   overflow: visible;
   padding: 34px 0 28px;
   perspective: 1200px;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.blog-swiper:active {
+  cursor: grabbing;
 }
 
 .blog-swiper .swiper-slide {
@@ -4585,7 +4593,7 @@ section,
   border-radius: 6px;
   box-shadow: 12px 14px 24px rgba(0, 0, 0, 0.24);
   transform: translateZ(0);
-  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 650ms ease, background 650ms ease;
+  transition: min-height 450ms ease, transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 650ms ease, background 650ms ease;
 }
 
 .blog-cover::before {
@@ -4715,7 +4723,7 @@ section,
 }
 
 .swiper-slide-active .blog-cover {
-  min-height: 410px;
+  min-height: 396px;
   border-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 22px 70px rgba(6, 15, 14, 0.55), 0 0 40px rgba(165, 207, 198, 0.08);
   transform: translateY(-8px);
@@ -4940,6 +4948,7 @@ section,
 
   .blog-swiper {
     padding: 30px 0 22px;
+    cursor: grab;
   }
 
   .blog-swiper .swiper-slide {
@@ -4952,7 +4961,7 @@ section,
   }
 
   .swiper-slide-active .blog-cover {
-    min-height: 360px;
+    min-height: 350px;
   }
 
   .blog-arrow {
