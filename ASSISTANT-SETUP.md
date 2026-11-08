@@ -1,0 +1,24 @@
+# Assistant PeggTech — configuration
+
+L’assistant du site principal utilise des fonctions Vercel et la table `public.peggtech_appointments` de Supabase. Le dossier `ai/` n’est pas utilisé ni modifié.
+
+## Variables privées à configurer sur Vercel
+
+Dans les paramètres du projet Vercel, ajoute ces variables aux environnements Preview et Production :
+
+- `GROQ_API_KEY` : clé API Groq.
+- `SUPABASE_URL` : URL du projet Supabase, au format `https://<référence>.supabase.co`.
+- `SUPABASE_SERVICE_ROLE_KEY` : clé secrète `service_role` du projet Supabase.
+
+Ne préfixe aucune de ces variables par `NEXT_PUBLIC_` et ne les ajoute pas au code du navigateur. Après leur ajout ou modification, redéploie le projet. Les clés ne doivent pas être placées dans Git, dans le code de la page ou dans une conversation.
+
+La migration `supabase/migrations/202611080001_create_assistant_appointments.sql` crée la table de demandes. Elle a déjà été exécutée dans le projet Supabase connecté.
+
+## Fonctionnement
+
+- `api/assistant.js` répond avec Groq (`openai/gpt-oss-120b`).
+- `api/transcribe.js` transcrit les messages audio en français avec `whisper-large-v3-turbo`.
+- Les réponses vocales utilisent la synthèse française intégrée au navigateur lorsque celle-ci est disponible.
+- `api/appointments.js` écrit une demande dans Supabase uniquement après consentement explicite. Le statut initial est `pending` : l’équipe doit encore confirmer le créneau.
+
+Les messages envoyés et les transcriptions audio sont transmis à Groq. Les enregistrements audio sont traités en mémoire par la fonction et ne sont pas conservés dans Supabase.

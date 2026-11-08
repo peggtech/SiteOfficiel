@@ -27,6 +27,7 @@
 
   <!-- Fichier CSS principal -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/peggtech-assistant.css" rel="stylesheet">
 
   <!-- =======================================================
   * Nom du modèle : PeggTech
@@ -1784,6 +1785,47 @@
 
   </footer>
 
+  <div id="peggtech-assistant" class="peggtech-assistant">
+    <button id="assistant-launcher" class="assistant-launcher" type="button" aria-label="Ouvrir l’assistant PeggTech" aria-expanded="false" aria-controls="assistant-panel">
+      <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+      <span>Assistant</span>
+    </button>
+
+    <section id="assistant-panel" class="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden>
+      <header class="assistant-header">
+        <div class="assistant-avatar" aria-hidden="true"><i class="bi bi-stars"></i></div>
+        <div class="assistant-heading">
+          <h2 id="assistant-title">Assistant PeggTech</h2>
+          <p><span class="assistant-status-dot"></span>Prêt à vous aider</p>
+        </div>
+        <button id="assistant-close" class="assistant-icon-button" type="button" aria-label="Fermer l’assistant"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      </header>
+
+      <div id="assistant-messages" class="assistant-messages" aria-live="polite" aria-relevant="additions text">
+        <div class="assistant-message assistant-message-bot">
+          Bonjour ! Je suis l’assistant PeggTech. Je peux vous renseigner sur nos services ou préparer une demande de rendez-vous.
+        </div>
+        <div class="assistant-quick-prompts" aria-label="Suggestions de questions">
+          <button type="button" data-assistant-prompt="Quels services propose PeggTech ?">Vos services</button>
+          <button type="button" data-assistant-prompt="Je souhaite demander un rendez-vous avec PeggTech.">Demander un rendez-vous</button>
+        </div>
+      </div>
+
+      <div id="assistant-draft" class="assistant-draft" hidden></div>
+      <p id="assistant-state" class="assistant-state" role="status" aria-live="polite"></p>
+      <form id="assistant-form" class="assistant-form">
+        <label class="visually-hidden" for="assistant-input">Votre message</label>
+        <textarea id="assistant-input" name="message" rows="1" maxlength="2000" placeholder="Écrivez votre message…" required></textarea>
+        <div class="assistant-form-actions">
+          <button id="assistant-microphone" class="assistant-icon-button assistant-microphone" type="button" aria-label="Commencer un message vocal" title="Message vocal"><i class="bi bi-mic-fill" aria-hidden="true"></i></button>
+          <span class="assistant-form-hint">Entrée pour envoyer · Maj + Entrée pour une ligne</span>
+          <button id="assistant-send" class="assistant-send" type="submit" aria-label="Envoyer le message"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+        </div>
+      </form>
+      <p class="assistant-privacy">Les messages et transcriptions audio sont envoyés à Groq. Une demande n’est enregistrée dans Supabase qu’après votre accord. Le créneau reste à confirmer par PeggTech.</p>
+    </section>
+  </div>
+
   <!-- Retour en haut -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
@@ -1802,6 +1844,7 @@
 
   <!-- Fichier JavaScript principal -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/peggtech-assistant.js"></script>
 
 </body>
 

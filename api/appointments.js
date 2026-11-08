@@ -1,0 +1,68 @@
+const { sendJson, isAllowedOrigin, parseBody, normalizeText } = require('../lib/api-utils');
+
+module.exports = async function createAppointment(req, res) {
+  if (req.method !== 'POST') return sendJson(res, 405, { error: 'Méthode non autorisée.' });
+  if (!isAllowedOrigin(req)) return sendJson(res, 403, { error: 'Origine non autorisée.' });
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceRoleKey) {
+    return sendJson(res, 503, { error: 'L’enregistrement des demandes n’est pas encore configuré.' });
+  }
+
+  const body = parseBody(req);
+  const full_name = normalizeText(body?.full_name, 160);
+  const email = normalizeText(body?.email, 254).toLowerCase();
+  const phone = normalizeText(body?.phone, 40);
+  const preferredAt = new Date(body?.preferred_at);
+  const timezone = normalizeText(body?.timezone, 80) || 'Africa/Brazzaville';
+  const purpose = normalizeText(body?.purpose, 2000);
+  const consent = body?.consent === true;
+
+  if (full_name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !purpose || !consent) {
+    return sendJson(res, 400, { error: 'Vérifie les coordonnées et coche le consentement avant l’envoi.' });
+  }
+  if (!Number.isFinite(preferredAt.getTime()) || preferredAt.getTime() <= Date.now() || preferredAt.getTime() > Date.now() + 366 * 24 * 60 * 60 * 1000) {
+    return sendJson(res, 400, { error: 'Le créneau doit être dans le futur et dans les douze prochains mois.' });
+  }
+  try { new Intl.DateTimeFormat('fr-FR', { timeZone: timezone }); } catch {
+    return sendJson(res, 400, { error: 'Fuseau horaire invalide.' });
+  }
+
+  let endpoint;
+  try {
+    endpoint = new URL('/rest/v1/peggtech_appointments', supabaseUrl);
+  } catch {
+    return sendJson(res, 500, { error: 'La connexion à la base de données est mal configurée.' });
+  }
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        apikey: serviceRoleKey,
+        Authorization: `Bearer ${serviceRoleKey}`,
+        'Content-Type': 'application/json',
+        Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({
+        full_name,
+        email,
+        phone: phone || null,
+        preferred_at: preferredAt.toISOString(),
+        timezone,
+        message: purpose,
+        consented_at: new Date().toISOString()
+      }),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) {
+      console.error('Supabase appointment insert failed with status', response.status);
+      return sendJson(res, 502, { error: 'La demande n’a pas pu être enregistrée. Réessaie ou contacte PeggTech directement.' });
+    }
+    return sendJson(res, 201, { ok: true, status: 'pending' });
+  } catch (error) {
+    console.error('Supabase appointment insert failed:', error?.name || 'UnknownError');
+    return sendJson(res, 502, { error: 'La base de données est momentanément inaccessible.' });
+  }
+};
