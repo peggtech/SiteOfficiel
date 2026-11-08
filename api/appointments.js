@@ -9,7 +9,13 @@ async function notifyPeggTech() {
   }
 
   const recipient = process.env.APPOINTMENT_NOTIFICATION_EMAIL || 'contact@peggtech.com';
-  const sender = process.env.RESEND_FROM_EMAIL || 'PeggTech <contact@peggtech.com>';
+  const configuredSender = (process.env.RESEND_FROM_EMAIL || 'PeggTech <contact@peggtech.com>').trim();
+  const senderWithoutName = configuredSender.match(/^<([^<>]+)>$/);
+  const sender = senderWithoutName
+    ? `PeggTech <${senderWithoutName[1].trim()}>`
+    : /^[^\s<>]+@[^\s<>]+$/.test(configuredSender)
+      ? `PeggTech <${configuredSender}>`
+      : configuredSender;
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {

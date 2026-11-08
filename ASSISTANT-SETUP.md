@@ -10,7 +10,7 @@ Dans les paramètres du projet Vercel, ajoute ces variables aux environnements P
 - `SUPABASE_URL` ou `NEXT_PUBLIC_SUPABASE_URL` : URL du projet Supabase, au format `https://<référence>.supabase.co` (la fonction accepte les deux noms).
 - `SUPABASE_SERVICE_ROLE_KEY` : clé secrète `service_role` du projet Supabase.
 - `RESEND_API_KEY` : clé API privée Resend, nécessaire aux notifications de rendez-vous.
-- `RESEND_FROM_EMAIL` : adresse expéditrice vérifiée dans Resend (facultative, par défaut `PeggTech <contact@peggtech.com>`).
+- `RESEND_FROM_EMAIL` : adresse expéditrice vérifiée dans Resend (facultative, par défaut `PeggTech <contact@peggtech.com>`). Utilise `contact@peggtech.com` ou `PeggTech <contact@peggtech.com>` ; une adresse seule entre chevrons (`<contact@peggtech.com>`) est automatiquement corrigée par la fonction.
 - `APPOINTMENT_NOTIFICATION_EMAIL` : adresse PeggTech qui reçoit les demandes (facultative, par défaut `contact@peggtech.com`).
 
 Ne préfixe aucune clé secrète par `NEXT_PUBLIC_` et ne les ajoute pas au code du navigateur. Après leur ajout ou modification, redéploie le projet. Les clés ne doivent pas être placées dans Git, dans le code de la page ou dans une conversation.
