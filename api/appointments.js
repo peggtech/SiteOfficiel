@@ -1,4 +1,5 @@
 const { sendJson, isAllowedOrigin, parseBody, normalizeText } = require('../lib/api-utils');
+const { verifyAppointmentConfirmation } = require('../lib/appointment-flow');
 
 module.exports = async function createAppointment(req, res) {
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Méthode non autorisée.' });
@@ -6,7 +7,8 @@ module.exports = async function createAppointment(req, res) {
 
   const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceRoleKey) {
+  const groqApiKey = process.env.GROQ_API_KEY;
+  if (!supabaseUrl || !serviceRoleKey || !groqApiKey) {
     return sendJson(res, 503, { error: 'L’enregistrement des demandes n’est pas encore configuré.' });
   }
 
@@ -27,6 +29,18 @@ module.exports = async function createAppointment(req, res) {
   }
   try { new Intl.DateTimeFormat('fr-FR', { timeZone: timezone }); } catch {
     return sendJson(res, 400, { error: 'Fuseau horaire invalide.' });
+  }
+
+  const appointment = {
+    full_name,
+    email,
+    phone: phone || null,
+    preferred_at: preferredAt.toISOString(),
+    timezone,
+    purpose
+  };
+  if (!verifyAppointmentConfirmation(appointment, body?.confirmation)) {
+    return sendJson(res, 400, { error: 'Le récapitulatif a expiré ou ne correspond plus. Recommencez les étapes de la demande.' });
   }
 
   let endpoint;

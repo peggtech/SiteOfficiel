@@ -86,6 +86,13 @@
   font-size: 20px;
 }
 
+.assistant-avatar img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
 .assistant-heading {
   min-width: 0;
   flex: 1;
@@ -179,6 +186,33 @@
   text-align: left;
   white-space: pre-wrap;
   animation: assistant-message-in .18s ease-out;
+}
+
+.assistant-rich-line {
+  display: block;
+}
+
+.assistant-rich-line + .assistant-rich-line {
+  margin-top: 4px;
+}
+
+.assistant-rich-spacer {
+  height: 5px;
+  margin: 0 !important;
+}
+
+.assistant-rich-number {
+  margin-right: 7px;
+  color: var(--assistant-accent);
+  font-weight: 700;
+}
+
+.assistant-message-user .assistant-rich-number {
+  color: rgba(255, 255, 255, .88);
+}
+
+.assistant-message strong {
+  font-weight: 700;
 }
 
 .assistant-message-bot {

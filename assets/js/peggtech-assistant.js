@@ -13,6 +13,7 @@
   const draftElement = document.getElementById('assistant-draft');
   const conversation = [];
   let busy = false;
+  let appointmentFlow = null;
   let recorder = null;
   let audioChunks = [];
   let recordingTimer = null;
@@ -26,11 +27,84 @@
     messagesElement.scrollTop = messagesElement.scrollHeight;
   }
 
+  function renderInlineFormatting(container, text) {
+    const syntax = /(\*\*\*|___)(.+?)\1|(\*\*|__)(.+?)\3|(\*|_)([^*_]+?)\5/g;
+    let position = 0;
+    for (const match of text.matchAll(syntax)) {
+      container.appendChild(document.createTextNode(text.slice(position, match.index)));
+      const content = match[2] || match[4] || match[6];
+      let formatted = document.createTextNode(content);
+      if (match[1]) {
+        const emphasis = document.createElement('em');
+        emphasis.textContent = content;
+        const strong = document.createElement('strong');
+        strong.appendChild(emphasis);
+        formatted = strong;
+      } else if (match[3]) {
+        const strong = document.createElement('strong');
+        strong.textContent = content;
+        formatted = strong;
+      } else if (match[5]) {
+        const emphasis = document.createElement('em');
+        emphasis.textContent = content;
+        formatted = emphasis;
+      }
+      container.appendChild(formatted);
+      position = match.index + match[0].length;
+    }
+    container.appendChild(document.createTextNode(text.slice(position)));
+  }
+
+  function renderAssistantText(container, text) {
+    const lines = text.replace(/^\s{0,3}#{1,6}\s+/gm, '').split('\n');
+    lines.forEach(line => {
+      if (!line) {
+        const spacer = document.createElement('span');
+        spacer.className = 'assistant-rich-line assistant-rich-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
+        container.appendChild(spacer);
+        return;
+      }
+
+      const row = document.createElement('span');
+      row.className = 'assistant-rich-line';
+      const numbered = line.match(/^\s*(\d+)[.)]\s+(.+)$/);
+      const bulleted = line.match(/^\s*[-*•]\s+(.+)$/);
+      if (numbered) {
+        const marker = document.createElement('span');
+        marker.className = 'assistant-rich-number';
+        marker.textContent = numbered[1] + '.';
+        row.appendChild(marker);
+        renderInlineFormatting(row, numbered[2]);
+      } else if (bulleted) {
+        const marker = document.createElement('span');
+        marker.className = 'assistant-rich-number';
+        marker.textContent = '•';
+        row.appendChild(marker);
+        renderInlineFormatting(row, bulleted[1]);
+      } else {
+        renderInlineFormatting(row, line);
+      }
+      container.appendChild(row);
+    });
+  }
+
+  function plainText(text) {
+    return text.replace(/^\s{0,3}#{1,6}\s+/gm, '')
+      .replace(/\*\*\*(.+?)\*\*\*/gs, '$1')
+      .replace(/\*\*(.+?)\*\*/gs, '$1')
+      .replace(/\*(.+?)\*/gs, '$1')
+      .replace(/__(.+?)__/gs, '$1')
+      .replace(/_(.+?)_/gs, '$1')
+      .replace(/^\s*(?:\d+[.)]|[-*•])\s+/gm, '');
+  }
+
   function addMessage(text, role, isError) {
     const message = document.createElement('div');
     message.className = 'assistant-message ' + (role === 'user' ? 'assistant-message-user' : 'assistant-message-bot');
     if (isError) message.classList.add('assistant-message-error');
-    message.textContent = text;
+    if (role === 'user' || isError) message.textContent = text;
+    else renderAssistantText(message, text);
     messagesElement.appendChild(message);
     scrollMessages();
     return message;
@@ -59,7 +133,7 @@
     }).format(new Date(value));
   }
 
-  function renderDraft(draft) {
+  function renderDraft(draft, confirmation) {
     draftElement.replaceChildren();
     draftElement.hidden = false;
 
@@ -103,13 +177,16 @@
         const response = await fetch('/api/appointments', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...draft, consent: true })
+          body: JSON.stringify({ ...draft, consent: true, confirmation })
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'La demande n’a pas pu être envoyée.');
         draftElement.replaceChildren();
         draftElement.hidden = true;
+        appointmentFlow = null;
+        conversation.length = 0;
         const done = addMessage('Votre demande est enregistrée. L’équipe PeggTech vous contactera pour confirmer le rendez-vous ; le créneau n’est pas encore réservé.', 'assistant');
+        conversation.length = 0;
         conversation.push({ role: 'assistant', content: done.textContent });
         setStatus('Demande envoyée à PeggTech.');
         speak(done.textContent);
@@ -135,21 +212,23 @@
     busy = true;
     sendButton.disabled = true;
     microphone.disabled = true;
-    setStatus('PeggTech vous répond…');
+    setStatus('PeggAI vous répond…');
     try {
       const response = await fetch('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: conversation })
+        body: JSON.stringify({ messages: conversation, appointmentFlow })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'L’assistant est momentanément indisponible.');
       const reply = data.reply || 'Je n’ai pas réussi à répondre. Peux-tu reformuler ?';
+      if (data.clearSensitiveHistory) conversation.length = 0;
+      if (Object.prototype.hasOwnProperty.call(data, 'appointmentFlow')) appointmentFlow = data.appointmentFlow;
       addMessage(reply, 'assistant');
       conversation.push({ role: 'assistant', content: reply });
-      if (data.appointmentDraft) renderDraft(data.appointmentDraft);
+      if (data.appointmentDraft) renderDraft(data.appointmentDraft, data.appointmentConfirmation);
       setStatus('');
-      speak(reply);
+      speak(plainText(reply));
     } catch (error) {
       addMessage(error.message || 'Une erreur est survenue.', 'assistant', true);
       setStatus('');
