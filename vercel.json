@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/readme\\.txt",
+      "status": 404,
+      "has": [
+        {
+          "type": "host",
+          "value": "host.peggtech.com"
+        }
+      ]
+    },
+    {
+      "src": "/(?<hostPath>.*)",
+      "dest": "/host/$hostPath",
+      "has": [
+        {
+          "type": "host",
+          "value": "host.peggtech.com"
+        }
+      ]
+    },
+    {
+      "src": "/host(?:/.*)?",
+      "status": 404,
+      "missing": [
+        {
+          "type": "host",
+          "value": "host.peggtech.com"
+        }
+      ]
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}
