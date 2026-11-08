@@ -159,7 +159,7 @@
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
     const consentText = document.createElement('span');
-    consentText.textContent = 'J’accepte l’enregistrement de ces coordonnées par PeggTech pour traiter ma demande de rendez-vous.';
+    consentText.textContent = 'J’accepte l’enregistrement de mes coordonnées et des détails de ma demande dans Supabase, ainsi que leur transmission par Resend, notre prestataire d’e-mails, à PeggTech pour traiter mon rendez-vous.';
     consentLabel.append(checkbox, consentText);
     draftElement.appendChild(consentLabel);
 
