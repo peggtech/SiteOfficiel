@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" fill="none" role="img" aria-labelledby="titre description">
+  <title id="titre">Illustration PeggTech pour la page introuvable</title>
+  <desc id="description">Une page numérique égarée flotte au milieu d’orbites lumineuses orange.</desc>
+  <defs>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 350 -410 0 458 380)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C85716" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#C85716" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panneau" x1="264" x2="638" y1="161" y2="583" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#222729"/>
+      <stop offset="1" stop-color="#101416"/>
+    </linearGradient>
+    <linearGradient id="eclat" x1="356" x2="544" y1="269" y2="492" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F58A43"/>
+      <stop offset="1" stop-color="#C85716"/>
+    </linearGradient>
+    <linearGradient id="carte" x1="95" x2="236" y1="305" y2="477" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#252B2E"/>
+      <stop offset="1" stop-color="#171C1F"/>
+    </linearGradient>
+    <filter id="lueur" x="170" y="72" width="566" height="630" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="ombre" x="204" y="111" width="522" height="560" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="fond"/>
+      <feColorMatrix in="SourceAlpha" result="alpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="18"/>
+      <feComposite in2="alpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0"/>
+      <feBlend in2="fond" result="ombre"/>
+      <feBlend in="SourceGraphic" in2="ombre" result="forme"/>
+    </filter>
+    <pattern id="grille" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0v36" stroke="#FFF" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <ellipse cx="452" cy="385" fill="url(#halo)" rx="410" ry="350"/>
+  <path d="M91 413c45-168 174-279 353-279 169 0 311 95 362 248" stroke="#C85716" stroke-opacity=".26" stroke-dasharray="3 12" stroke-linecap="round"/>
+  <path d="M132 513c94 117 225 175 369 149 101-18 179-73 228-158" stroke="#A7B3B0" stroke-opacity=".15" stroke-dasharray="2 11" stroke-linecap="round"/>
+  <circle cx="150" cy="289" r="5" fill="#E77A38"/>
+  <circle cx="738" cy="516" r="7" fill="#E77A38" fill-opacity=".82"/>
+  <circle cx="675" cy="199" r="3" fill="#DDE5E2" fill-opacity=".6"/>
+  <circle cx="263" cy="615" r="4" fill="#DDE5E2" fill-opacity=".45"/>
+  <ellipse cx="466" cy="390" fill="#C85716" fill-opacity=".34" filter="url(#lueur)" rx="184" ry="206"/>
+
+  <g transform="rotate(-7 166 391)" filter="url(#ombre)">
+    <rect x="77" y="302" width="178" height="178" rx="18" fill="url(#carte)" stroke="#64706F" stroke-opacity=".56"/>
+    <path d="M77 345h178" stroke="#64706F" stroke-opacity=".38"/>
+    <circle cx="98" cy="324" r="4" fill="#C85716"/>
+    <circle cx="112" cy="324" r="4" fill="#A7B3B0" fill-opacity=".55"/>
+    <circle cx="126" cy="324" r="4" fill="#A7B3B0" fill-opacity=".3"/>
+    <path d="M110 381h106M110 397h79" stroke="#A7B3B0" stroke-linecap="round" stroke-opacity=".5" stroke-width="6"/>
+    <path d="m150 423 19-22 19 22" stroke="#E77A38" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    <path d="M168 401v34" stroke="#E77A38" stroke-linecap="round" stroke-width="4"/>
+  </g>
+
+  <g transform="rotate(5 465 382)" filter="url(#ombre)">
+    <rect x="252" y="151" width="392" height="452" rx="24" fill="url(#panneau)" stroke="#75817F" stroke-opacity=".68"/>
+    <rect x="252" y="151" width="392" height="452" rx="24" fill="url(#grille)"/>
+    <path d="M253 204h390" stroke="#75817F" stroke-opacity=".3"/>
+    <circle cx="279" cy="178" r="5" fill="#E77A38"/>
+    <circle cx="296" cy="178" r="5" fill="#76817F"/>
+    <circle cx="313" cy="178" r="5" fill="#76817F" fill-opacity=".5"/>
+    <rect x="504" y="166" width="111" height="24" rx="12" fill="#C85716" fill-opacity=".14"/>
+    <circle cx="520" cy="178" r="3" fill="#E77A38"/>
+    <path d="M530 178h68" stroke="#E77A38" stroke-opacity=".7" stroke-linecap="round" stroke-width="4"/>
+
+    <circle cx="448" cy="352" r="95" fill="#C85716" fill-opacity=".08"/>
+    <circle cx="448" cy="352" r="74" stroke="#C85716" stroke-opacity=".28" stroke-width="1.5"/>
+    <circle cx="448" cy="352" r="58" fill="url(#eclat)" fill-opacity=".12" stroke="#E77A38" stroke-opacity=".76" stroke-width="1.5"/>
+    <path d="M414 352h68M448 318v68" stroke="#E77A38" stroke-opacity=".36" stroke-width="1.5"/>
+    <text x="448" y="373" fill="#F3F1ED" font-family="Arial, sans-serif" font-size="49" font-weight="700" letter-spacing="-4" text-anchor="middle">404</text>
+    <text x="448" y="459" fill="#F4F4F2" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2.6" text-anchor="middle">PAGE ÉGARÉE</text>
+    <path d="M366 477h164" stroke="#A7B3B0" stroke-opacity=".42" stroke-linecap="round" stroke-width="3"/>
+    <path d="M388 490h120" stroke="#A7B3B0" stroke-opacity=".22" stroke-linecap="round" stroke-width="3"/>
+    <rect x="386" y="530" width="124" height="37" rx="18.5" fill="#C85716"/>
+    <path d="M416 548h62" stroke="#FFF" stroke-linecap="round" stroke-opacity=".88" stroke-width="3"/>
+  </g>
+
+  <g transform="rotate(8 711 351)">
+    <rect x="674" y="318" width="79" height="66" rx="14" fill="#222729" stroke="#65716F" stroke-opacity=".65"/>
+    <path d="m699 352 11-11 11 11m-11-11v25" stroke="#E77A38" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  </g>
+  <path d="M116 553h103" stroke="#C85716" stroke-opacity=".54" stroke-linecap="round" stroke-width="2"/>
+  <path d="M685 596h64" stroke="#A7B3B0" stroke-opacity=".34" stroke-linecap="round" stroke-width="2"/>
+</svg>
