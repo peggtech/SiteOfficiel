@@ -4470,7 +4470,7 @@ section,
 .blog-showcase {
   position: relative;
   overflow: hidden;
-  padding: 110px 0 42px;
+  padding: 86px 0 30px;
   color: #f4f4f2;
   background: #050606;
 }
@@ -4539,7 +4539,7 @@ section,
 
 .blog-swiper {
   overflow: visible;
-  padding: 34px 0 28px;
+  padding: 26px 0 22px;
   perspective: 1200px;
   cursor: grab;
   touch-action: pan-y;
@@ -4582,7 +4582,7 @@ section,
 .blog-cover {
   position: relative;
   display: flex;
-  min-height: 380px;
+  min-height: 360px;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
@@ -4723,7 +4723,7 @@ section,
 }
 
 .swiper-slide-active .blog-cover {
-  min-height: 396px;
+  min-height: 376px;
   border-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 22px 70px rgba(6, 15, 14, 0.55), 0 0 40px rgba(165, 207, 198, 0.08);
   transform: translateY(-8px);
@@ -4939,7 +4939,7 @@ section,
 
 @media (max-width: 767px) {
   .blog-showcase {
-    padding: 84px 0 32px;
+    padding: 68px 0 24px;
   }
 
   .blog-carousel-shell {
@@ -4947,7 +4947,7 @@ section,
   }
 
   .blog-swiper {
-    padding: 30px 0 22px;
+    padding: 23px 0 18px;
     cursor: grab;
   }
 
@@ -4956,16 +4956,16 @@ section,
   }
 
   .blog-cover {
-    min-height: 340px;
+    min-height: 320px;
     padding: 21px 20px 18px;
   }
 
   .swiper-slide-active .blog-cover {
-    min-height: 350px;
+    min-height: 330px;
   }
 
   .blog-arrow {
-    top: 165px;
+    top: 150px;
     width: 40px;
     height: 40px;
     background: rgba(7, 8, 8, 0.82);
