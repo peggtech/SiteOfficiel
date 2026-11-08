@@ -880,10 +880,12 @@ font-size: 26px;
 line-height: 40px;
 padding: 10px;
 }
+
 #hero-banner p {
 font-size: 18px;
 padding: 10px;
 }
+
 #portfolio .portfolio-filter {
 list-style: none;
 padding: 0;
@@ -907,4 +909,20 @@ margin: 9px auto;
 #portfolio .portfolio-item .portfolio-item-inner .portfolio-info {
 padding: 7px 0 0;
 }
+}
+
+/* Logo PeggTech : conserve l'en-tête compact du modèle d'origine. */
+.navbar.navbar-default .navbar-brand img {
+  display: block;
+  width: auto;
+  max-width: 250px;
+  height: 60px;
+  object-fit: contain;
+}
+
+@media only screen and (max-width: 767px) {
+  .navbar.navbar-default .navbar-brand img {
+    max-width: 210px;
+    height: 48px;
+  }
 }
