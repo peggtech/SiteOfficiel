@@ -525,13 +525,14 @@ h6 {
   margin-top: 3px;
   color: var(--accent-color);
   font-family: 'Orbitron', sans-serif;
-  font-size: 7px;
+  font-size: 5.5px;
   font-weight: 700;
-  letter-spacing: .35px;
+  letter-spacing: 0;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scaleX(.9);
+  transform-origin: center top;
 }
 
 @media (max-width: 480px) {
@@ -545,7 +546,7 @@ h6 {
   }
 
   .brand-lockup .brand-tech small {
-    font-size: 6px;
+    font-size: 5px;
   }
 }
 
