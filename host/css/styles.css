@@ -986,3 +986,159 @@ padding: 7px 0 0;
     font-size: 18px;
   }
 }
+
+/* Formulaire de contact PeggTech */
+#contact {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f7fbfd 0%, #fff 58%, #eef8fc 100%);
+}
+
+#contact::before {
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(72, 177, 223, .12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+#contact .contact-info {
+  position: relative;
+  z-index: 1;
+}
+
+#contact .contact-form {
+  height: 100%;
+  padding: 34px;
+  border: 1px solid rgba(29, 69, 91, .08);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(23, 58, 77, .09);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#contact .contact-form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 58px rgba(23, 58, 77, .13);
+}
+
+#contact .contact-form h3 {
+  margin: 8px 0 22px;
+  color: #222;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+#contact .contact-form address {
+  color: #606a70;
+  line-height: 2;
+}
+
+#contact .contact-form address a {
+  color: #188dbb;
+  transition: color .2s ease;
+}
+
+#contact .contact-form address a:hover {
+  color: #08668e;
+}
+
+.contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #168dbb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.contact-kicker i {
+  font-size: 16px;
+}
+
+.contact-form-intro {
+  margin: 0 0 22px;
+  color: #68737a;
+  line-height: 1.7;
+}
+
+#main-contact-form .form-group {
+  margin-bottom: 17px;
+}
+
+#main-contact-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: #30383d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#main-contact-form .form-control {
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid #dce4e8;
+  border-radius: 8px;
+  background: #fbfdfe;
+  box-shadow: none;
+  color: #222;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+#main-contact-form .form-control:focus {
+  border-color: #48b1df;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(72, 177, 223, .14);
+}
+
+#main-contact-form textarea.form-control {
+  min-height: 145px;
+  resize: vertical;
+}
+
+#main-contact-form .btn {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #48b1df;
+  box-shadow: 0 8px 18px rgba(72, 177, 223, .25);
+  font-weight: 700;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+#main-contact-form .btn:hover,
+#main-contact-form .btn:focus {
+  transform: translateY(-2px);
+  background: #249acb;
+  box-shadow: 0 12px 24px rgba(72, 177, 223, .34);
+}
+
+#main-contact-form .btn .fa-whatsapp {
+  font-size: 18px;
+}
+
+@media (max-width: 767px) {
+  #contact .contact-info {
+    padding: 24px 0;
+  }
+
+  #contact .contact-form {
+    margin-bottom: 18px;
+    padding: 24px 20px;
+  }
+
+  #main-contact-form .btn {
+    width: 100%;
+  }
+}
