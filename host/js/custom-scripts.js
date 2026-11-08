@@ -102,7 +102,8 @@ jQuery(function($) {
 
         $('.business-stats').bind('inview', function(event, visible, visiblePartX, visiblePartY) {
             var $this = $(this);
-            if (visible) {
+            if (visible && !$this.data('counted')) {
+                $this.data('counted', true).text('0');
                 $this.animateNumbers($this.data('digit'), false, $this.data('duration'));
                 $this.unbind('inview');
             }
