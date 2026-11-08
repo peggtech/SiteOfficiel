@@ -517,6 +517,12 @@ html.not-found-document .not-found-main{background-color:#fffaf2!important}
 .not-found-bottomline a{font-size:.54rem}
 }
 .not-found-main{height:100svh!important;min-height:100svh!important}
+.not-found-bottomline{justify-content:flex-start}
+.not-found-floating-home{position:fixed;z-index:30;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#fff;background:#c85716;box-shadow:0 12px 30px rgba(200,87,22,.3);font-family:var(--nav-font);font-size:.78rem;font-weight:700;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.not-found-floating-home:hover{color:#fff;background:#a94710;box-shadow:0 16px 34px rgba(200,87,22,.38);transform:translateY(-3px)}
+.not-found-floating-home:focus-visible{outline:3px solid rgba(200,87,22,.32);outline-offset:4px}
+.not-found-floating-home span:first-child{font-size:1rem;line-height:1}
+@media(max-width:700px){.not-found-floating-home{right:16px;bottom:16px;padding:11px 16px;font-size:.72rem}}
 </style>
 </head>
 
@@ -535,7 +541,6 @@ html.not-found-document .not-found-main{background-color:#fffaf2!important}
         <div class="not-found-actions">
           <a class="not-found-button not-found-button-secondary" href="/#services">Découvrir nos solutions <span aria-hidden="true">→</span></a>
         </div>
-        <div class="not-found-signature"><span class="not-found-signature-dot"></span> PeggTech <span class="not-found-signature-separator">/</span> Le numérique, autrement.</div>
       </div>
 
       <figure class="not-found-artwork">
@@ -630,8 +635,9 @@ html.not-found-document .not-found-main{background-color:#fffaf2!important}
       </figure>
     </section>
 
-    <div class="not-found-bottomline"><span>PEGGTECH <span>·</span> CRÉATION NUMÉRIQUE</span><a href="/#contact">Une question ? Parlons-en <span aria-hidden="true">↗</span></a></div>
+    <div class="not-found-bottomline"><a href="https://www.peggtech.com">Une question ? Parlons-en <span aria-hidden="true">↗</span></a></div>
   </main>
+  <a class="not-found-floating-home" href="https://www.peggtech.com" aria-label="Accueil PeggTech"><span aria-hidden="true">⌂</span><span>Accueil</span></a>
 </body>
 
 </html>
