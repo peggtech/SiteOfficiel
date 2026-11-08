@@ -24,5 +24,6 @@ La migration `supabase/migrations/202611080001_create_assistant_appointments.sql
 - Les réponses vocales utilisent la synthèse française intégrée au navigateur lorsque celle-ci est disponible.
 - `api/appointments.js` écrit une demande dans Supabase uniquement après consentement explicite. Le statut initial est `pending` : l’équipe doit encore confirmer le créneau.
 - Après l’enregistrement, `api/appointments.js` envoie à `APPOINTMENT_NOTIFICATION_EMAIL` une notification Resend mise en forme avec les coordonnées et les détails du rendez-vous, et permet à PeggTech de répondre directement au demandeur. Le récapitulatif de consentement précise cette transmission.
+- `api/email-templates.js` reprend les modèles de l’ancien site : notification et accusé de réception de contact, demande de projet, vérification par code, changements de statut, bienvenue à la newsletter, nouvelle connexion, réinitialisation de mot de passe et rendez-vous. Le modèle de rendez-vous est relié à l’assistant actuel ; les autres sont disponibles pour leurs parcours respectifs.
 
 Les messages envoyés et les transcriptions audio sont transmis à Groq. Les enregistrements audio sont traités en mémoire par la fonction et ne sont pas conservés dans Supabase.

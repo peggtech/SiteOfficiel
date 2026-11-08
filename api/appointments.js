@@ -1,27 +1,6 @@
 const { sendJson, isAllowedOrigin, parseBody, normalizeText } = require('../lib/api-utils');
 const { verifyAppointmentConfirmation } = require('../lib/appointment-flow');
-
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[character]);
-}
-
-function formatAppointmentDate(value, timezone) {
-  return new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: timezone
-  }).format(new Date(value));
-}
+const { renderAppointmentNotification } = require('./email-templates');
 
 async function notifyPeggTech(appointment) {
   const apiKey = process.env.RESEND_API_KEY;
@@ -38,54 +17,7 @@ async function notifyPeggTech(appointment) {
     : /^[^\s<>]+@[^\s<>]+$/.test(configuredSender)
       ? `PeggTech <${configuredSender}>`
       : configuredSender;
-  const appointmentDate = formatAppointmentDate(appointment.preferred_at, appointment.timezone);
-  const phone = appointment.phone || 'Non renseigné';
-  const text = [
-    'Nouvelle demande de rendez-vous PeggTech',
-    '',
-    `Nom : ${appointment.full_name}`,
-    `E-mail : ${appointment.email}`,
-    `Téléphone : ${phone}`,
-    `Créneau souhaité : ${appointmentDate}`,
-    `Fuseau horaire : ${appointment.timezone}`,
-    '',
-    'Motif :',
-    appointment.purpose,
-    '',
-    'Statut : en attente de confirmation par PeggTech.'
-  ].join('\n');
-  const html = `<!doctype html>
-<html lang="fr">
-  <body style="margin:0;padding:28px 12px;background:#f3f5f6;font-family:Arial,Helvetica,sans-serif;color:#25313a;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #e4e8eb;border-radius:16px;overflow:hidden;">
-      <tr>
-        <td style="padding:28px 32px;background:#1d252b;border-bottom:4px solid #c85716;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#ff9a55;text-transform:uppercase;">PeggTech · Rendez-vous</div>
-          <h1 style="margin:12px 0 0;font-size:24px;line-height:1.25;color:#ffffff;">Nouvelle demande à confirmer</h1>
-        </td>
-      </tr>
-      <tr>
-        <td style="padding:28px 32px 8px;">
-          <p style="margin:0 0 20px;color:#64727c;font-size:15px;line-height:1.6;">Une demande de rendez-vous vient d’être enregistrée. Voici les informations communiquées :</p>
-          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:separate;border-spacing:0 8px;">
-            <tr><td style="width:155px;padding:12px 14px;background:#f5f7f8;border-radius:8px 0 0 8px;font-size:13px;font-weight:700;color:#64727c;">Nom complet</td><td style="padding:12px 14px;background:#f5f7f8;border-radius:0 8px 8px 0;font-size:14px;color:#25313a;">${escapeHtml(appointment.full_name)}</td></tr>
-            <tr><td style="width:155px;padding:12px 14px;background:#f5f7f8;border-radius:8px 0 0 8px;font-size:13px;font-weight:700;color:#64727c;">E-mail</td><td style="padding:12px 14px;background:#f5f7f8;border-radius:0 8px 8px 0;font-size:14px;"><a href="mailto:${escapeHtml(appointment.email)}" style="color:#c85716;text-decoration:none;">${escapeHtml(appointment.email)}</a></td></tr>
-            <tr><td style="width:155px;padding:12px 14px;background:#f5f7f8;border-radius:8px 0 0 8px;font-size:13px;font-weight:700;color:#64727c;">Téléphone</td><td style="padding:12px 14px;background:#f5f7f8;border-radius:0 8px 8px 0;font-size:14px;color:#25313a;">${escapeHtml(phone)}</td></tr>
-            <tr><td style="width:155px;padding:12px 14px;background:#f5f7f8;border-radius:8px 0 0 8px;font-size:13px;font-weight:700;color:#64727c;">Créneau souhaité</td><td style="padding:12px 14px;background:#f5f7f8;border-radius:0 8px 8px 0;font-size:14px;color:#25313a;">${escapeHtml(appointmentDate)}</td></tr>
-            <tr><td style="width:155px;padding:12px 14px;background:#f5f7f8;border-radius:8px 0 0 8px;font-size:13px;font-weight:700;color:#64727c;">Fuseau horaire</td><td style="padding:12px 14px;background:#f5f7f8;border-radius:0 8px 8px 0;font-size:14px;color:#25313a;">${escapeHtml(appointment.timezone)}</td></tr>
-          </table>
-          <div style="margin:18px 0 20px;padding:18px 20px;background:#fff8f3;border-left:4px solid #c85716;border-radius:8px;">
-            <div style="margin-bottom:8px;font-size:12px;font-weight:700;letter-spacing:1px;color:#a64713;text-transform:uppercase;">Motif du rendez-vous</div>
-            <div style="font-size:14px;line-height:1.65;color:#25313a;white-space:pre-wrap;">${escapeHtml(appointment.purpose)}</div>
-          </div>
-          <p style="margin:0 0 24px;font-size:13px;line-height:1.6;color:#64727c;">Cette demande est en attente : le créneau ne sera confirmé qu’après votre réponse.</p>
-          <a href="mailto:${escapeHtml(appointment.email)}" style="display:inline-block;padding:13px 20px;background:#c85716;border-radius:8px;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;">Répondre à la demande</a>
-        </td>
-      </tr>
-      <tr><td style="padding:22px 32px 26px;color:#87929a;font-size:12px;line-height:1.5;">Notification automatique de PeggAI · PeggTech</td></tr>
-    </table>
-  </body>
-</html>`;
+  const email = renderAppointmentNotification(appointment);
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -95,10 +27,10 @@ async function notifyPeggTech(appointment) {
     body: JSON.stringify({
       from: sender,
       to: [recipient],
-      reply_to: appointment.email,
-      subject: 'Nouvelle demande de rendez-vous PeggTech',
-      text,
-      html
+      reply_to: email.replyTo,
+      subject: email.subject,
+      text: email.text,
+      html: email.html
     }),
     signal: AbortSignal.timeout(12000)
   });
