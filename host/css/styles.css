@@ -950,6 +950,7 @@ padding: 7px 0 0;
 .host-brand-copy strong {
   display: flex;
   align-items: flex-start;
+  width: max-content;
   color: #fff;
   font-family: 'Orbitron', 'Arial', sans-serif;
   font-size: 20px;
@@ -960,20 +961,24 @@ padding: 7px 0 0;
 }
 
 .host-brand-tech {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  margin-left: -2px;
   color: #48B1DF;
 }
 
-.host-brand-copy small {
+.host-brand-tagline {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   margin-top: 3px;
+  overflow: hidden;
   color: #48B1DF;
   font-family: 'Orbitron', 'Arial', sans-serif;
-  font-size: 9px;
+  font-size: 7px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: .8px;
   line-height: 1;
+  text-align: center;
+  white-space: nowrap;
 }
 
 @media only screen and (max-width: 767px) {
