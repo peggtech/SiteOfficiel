@@ -48,6 +48,70 @@
 
   });
 
+  /**
+   * Défile vers les sections sans afficher leur identifiant dans l’adresse.
+   */
+  const pendingSectionKey = 'peggtech-pending-section';
+
+  function normalizePagePath(path) {
+    return path.replace(/\/index\.html$/i, '/') || '/';
+  }
+
+  function cleanSectionAddress() {
+    const cleanPath = normalizePagePath(window.location.pathname) + window.location.search;
+    window.history.replaceState(null, '', cleanPath);
+  }
+
+  function getSectionId(hash) {
+    if (!hash || hash === '#') return '';
+    try {
+      return decodeURIComponent(hash.slice(1));
+    } catch {
+      return hash.slice(1);
+    }
+  }
+
+  function scrollToSection(section) {
+    if (!section) return;
+    window.setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
+
+    const destination = new URL(link.href, window.location.href);
+    const sameSite = destination.hostname.replace(/^www\./i, '') === window.location.hostname.replace(/^www\./i, '');
+    if (!sameSite || !destination.hash) return;
+
+    if (destination.hash === '#') {
+      event.preventDefault();
+      return;
+    }
+
+    const sectionId = getSectionId(destination.hash);
+    if (!sectionId) return;
+
+    const destinationPath = normalizePagePath(destination.pathname);
+    const currentPath = normalizePagePath(window.location.pathname);
+    if (destinationPath === currentPath) {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      event.preventDefault();
+      cleanSectionAddress();
+      scrollToSection(section);
+      return;
+    }
+
+    if (destinationPath === '/') {
+      event.preventDefault();
+      try {
+        window.sessionStorage.setItem(pendingSectionKey, sectionId);
+      } catch {}
+      window.location.assign('/');
+    }
+  });
+
 
   /**
    * Preloader
@@ -167,21 +231,23 @@
   });
 
   /**
-   * Corrige la position de défilement au chargement des liens avec ancre.
+   * Traite les anciennes adresses avec fragment et les liens venant d’autres pages.
    */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
-    }
+  window.addEventListener('load', function() {
+    let sectionId = '';
+    try {
+      sectionId = window.sessionStorage.getItem(pendingSectionKey) || '';
+      window.sessionStorage.removeItem(pendingSectionKey);
+    } catch {}
+
+    if (!sectionId) sectionId = getSectionId(window.location.hash);
+    if (!sectionId) return;
+
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    cleanSectionAddress();
+    scrollToSection(section);
   });
 
   /**
