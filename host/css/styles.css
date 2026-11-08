@@ -452,6 +452,12 @@ color: #48B1DF;
 #portfolio .portfolio-item .portfolio-item-inner {
   position: relative;
 }
+#portfolio .portfolio-item .portfolio-item-inner > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
 #portfolio .portfolio-item .portfolio-item-inner .portfolio-info {
   opacity: 0;
   transition: opacity 400ms;
