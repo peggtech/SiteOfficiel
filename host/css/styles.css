@@ -271,7 +271,7 @@ border-left: 1px solid #171717;
 #hero-banner{
   overflow: hidden;
   height:650px;
-  background: url('../images/banner/banner.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('../images/banner/banner.jpg');
   background-size:cover;
   background-position: center center;
   color:#fff;
@@ -306,21 +306,26 @@ line-height:35px;
 text-align:center 
 }
 #hero-banner a{
-text-align: center;
-width: 150px;
-margin: 0 auto;
-display: block;
-background: transparent;
-border: 2px solid #fff;
+  display: block;
+  width: max-content;
+  min-width: 190px;
+  max-width: calc(100% - 30px);
+  margin: 0 auto;
+  padding: 12px 20px;
+  border: 2px solid #48B1DF;
+  background: #48B1DF;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 #hero-banner a:hover{
-text-align: center;
-width: 150px;
-margin: 0 auto;
-display: block;
-background: #fff;
-border: 2px solid #fff;
-color:#000;
+  border-color: #fff;
+  background: #fff;
+  color: #222;
 }
 #hero-banner.banner-inner h2 > span {
   color: #45aed6;
