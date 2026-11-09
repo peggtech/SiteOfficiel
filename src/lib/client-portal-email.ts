@@ -15,7 +15,7 @@ export function isClientPortalEmailConfigured() {
 }
 
 export function getClientPortalSiteUrl() {
-  if (process.env.NODE_ENV === 'production') return 'https://peggtech.com';
+  if (process.env.NODE_ENV === 'production') return 'https://client.peggtech.com';
   return process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 }
 
