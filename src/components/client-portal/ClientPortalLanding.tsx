@@ -50,9 +50,8 @@ export function ClientPortalLanding() {
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#171717] text-white shadow-lg shadow-black/10">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
-          <Link href="/" aria-label="PeggTech, accueil" className="flex items-center gap-3">
-            <Image src="/assets/img/peggtech-symbol.png" alt="" width={42} height={42} priority className="h-10 w-10 object-contain" />
-            <span className="text-lg font-extrabold tracking-tight">Pegg<span className="text-[#c85716]">Tech</span></span>
+          <Link href="/" aria-label="PeggTech, votre espace client" className="flex items-center">
+            <Image src="/assets/img/peggtech-client-brand.png" alt="PeggTech · Votre espace client" width={211} height={70} priority className="h-[54px] w-[163px] object-contain sm:h-[60px] sm:w-[181px]" />
           </Link>
           <nav aria-label="Navigation de l’espace client" className="flex items-center gap-5 text-sm font-medium sm:gap-8">
             <Link href="/" className="hidden text-white/70 transition hover:text-white sm:block">Accueil du site</Link>
@@ -128,7 +127,7 @@ export function ClientPortalLanding() {
 
       <footer className="border-t border-white/10 bg-[#171717] px-5 py-7 text-white sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm sm:flex-row sm:items-center">
-          <span className="font-bold">Pegg<span className="text-[#c85716]">Tech</span> · Votre partenaire digital</span>
+          <Image src="/assets/img/peggtech-client-brand.png" alt="PeggTech · Votre espace client" width={211} height={70} className="h-[46px] w-[139px] object-contain" />
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-white/60">
             <Link href="/" className="transition hover:text-white">Accueil</Link>
             <Link href="/sa_pt" className="transition hover:text-white">Administration</Link>

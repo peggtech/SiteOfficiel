@@ -77,9 +77,8 @@ export function ClientSignInForm({ nextPath = '/espace-client/tableau-de-bord' }
   return (
     <main className="relative isolate flex h-svh w-full flex-col overflow-hidden bg-[#050505] text-white lg:grid lg:grid-cols-[1fr_520px] lg:flex-none xl:grid-cols-[1fr_560px]">
       <section className="relative flex shrink-0 items-center justify-between border-b border-white/[0.08] px-6 py-5 sm:px-10 lg:min-h-0 lg:flex-col lg:items-start lg:justify-between lg:border-b-0 lg:border-r lg:px-12 lg:py-12 xl:px-16">
-        <div className="flex items-center gap-3">
-          <Image src="/assets/img/peggtech-symbol.png" alt="PeggTech" width={44} height={44} className="h-11 w-11 object-contain" priority />
-          <div><p className="font-semibold tracking-tight">PeggTech</p><p className="text-xs text-neutral-400">Espace client</p></div>
+        <div className="flex items-center">
+          <Image src="/assets/img/peggtech-client-brand.png" alt="PeggTech · Votre espace client" width={211} height={70} className="h-[52px] w-[157px] object-contain sm:h-[58px] sm:w-[175px]" priority />
         </div>
         <motion.div initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: motionTokens.distance.medium }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? motionTokens.duration.fast : motionTokens.duration.slow, ease: motionTokens.easing.enter }} className="hidden max-w-2xl lg:block">
           <p className="mb-6 text-xs font-semibold uppercase tracking-[0.22em] text-[#c85716]">Un espace pour vos projets</p>

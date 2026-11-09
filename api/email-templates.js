@@ -1,7 +1,7 @@
 'use strict';
 
 const SITE_URL = 'https://peggtech.com';
-const LOGO_URL = `${SITE_URL}/assets/img/peggtech-email-mark.svg`;
+const LOGO_URL = `${SITE_URL}/assets/img/peggtech-client-brand.png`;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -15,13 +15,13 @@ function escapeHtml(value) {
 
 function renderBrandedEmail({ preheader, eyebrow, title, intro, content, buttonLabel, buttonUrl, footer }) {
   const button = buttonLabel && buttonUrl
-    ? `<tr><td style="padding:8px 32px 28px"><a href="${escapeHtml(buttonUrl)}" style="display:inline-block;padding:13px 21px;border-radius:999px;background:#c7ff59;color:#101317;text-decoration:none;font-weight:700;font-size:14px">${escapeHtml(buttonLabel)} &nbsp;→</a></td></tr>`
+    ? `<tr><td style="padding:8px 30px 28px"><a href="${escapeHtml(buttonUrl)}" style="display:inline-block;padding:13px 21px;border-radius:8px;background:#ff7026;color:#171513;text-decoration:none;font-weight:700;font-size:14px">${escapeHtml(buttonLabel)} &nbsp;→</a></td></tr>`
     : '';
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title></head><body style="margin:0;padding:0;background:#f5f5f2;font-family:Arial,Helvetica,sans-serif;color:#181a17"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f5f5f2;padding:28px 12px"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px"><tr><td style="padding:0 0 18px"><table role="presentation" cellspacing="0" cellpadding="0" border="0" style="background:#fff;border:1px solid #e7e8e2;border-radius:999px"><tr><td style="padding:9px 17px"><img src="${LOGO_URL}" width="27" height="27" alt="" style="display:inline-block;vertical-align:middle;border-radius:7px"><span style="margin-left:9px;color:#181a17;font-size:14px;font-weight:700;vertical-align:middle">PeggTech</span></td><td style="padding:9px 17px 9px 5px;color:#6a6d65;font-size:11px;vertical-align:middle">Solutions numériques</td></tr></table></td></tr><tr><td style="padding:29px 30px 24px;background:#fff;border:1px solid #e7e8e2;border-radius:18px"><p style="margin:0 0 11px;color:#68705e;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase">${escapeHtml(eyebrow)}</p><h1 style="margin:0;color:#181a17;font-size:27px;line-height:1.2;letter-spacing:-.45px">${escapeHtml(title)}</h1><p style="margin:15px 0 0;color:#565a52;font-size:15px;line-height:1.7">${escapeHtml(intro)}</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="padding:20px 0 4px;color:#34372f;font-size:14px;line-height:1.75">${content}</td></tr></table>${button}</td></tr><tr><td align="center" style="padding:17px 0 0"><table role="presentation" cellspacing="0" cellpadding="0" border="0" style="background:#fff;border:1px solid #e7e8e2;border-radius:999px"><tr><td style="padding:10px 17px;color:#73766e;font-size:11px;line-height:1.5;text-align:center">${escapeHtml(footer)}<br><span style="color:#9a9d94">PeggTech · Innover. Développer. Performer.</span></td></tr></table></td></tr><tr><td align="center" style="padding:13px 8px 0;color:#9a9d94;font-size:10px">Ce message vous est adressé par PeggTech · <a href="mailto:contact@peggtech.com" style="color:#686c63;text-decoration:none">contact@peggtech.com</a></td></tr></table></td></tr></table></body></html>`;
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>${escapeHtml(title)}</title></head><body style="margin:0;padding:0;background:#11100f;font-family:Arial,Helvetica,sans-serif;color:#f5f4f2"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(preheader)}</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#11100f" style="background:#11100f;padding:28px 12px"><tr><td align="center"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px"><tr><td style="padding:0 0 18px"><img src="${LOGO_URL}" width="211" height="70" alt="PeggTech · Votre espace client" style="display:block;width:211px;height:70px;max-width:100%;object-fit:contain"></td></tr><tr><td bgcolor="#1a1715" style="padding:29px 30px 24px;background:#1a1715;border:1px solid #38322f;border-radius:16px"><p style="margin:0 0 11px;color:#ff7026;font-size:10px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase">${escapeHtml(eyebrow)}</p><h1 style="margin:0;color:#f5f4f2;font-size:27px;line-height:1.2;letter-spacing:-.45px">${escapeHtml(title)}</h1><p style="margin:15px 0 0;color:#cfcdca;font-size:15px;line-height:1.7">${escapeHtml(intro)}</p><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="padding:20px 0 4px;color:#e3e0dd;font-size:14px;line-height:1.75">${content}</td></tr></table>${button}</td></tr><tr><td align="center" style="padding:17px 0 0"><table role="presentation" cellspacing="0" cellpadding="0" border="0" bgcolor="#1a1715" style="background:#1a1715;border:1px solid #38322f;border-radius:12px"><tr><td style="padding:12px 18px;color:#c9c5c1;font-size:11px;line-height:1.6;text-align:center">${escapeHtml(footer)}<br><span style="color:#ff8a4d">PeggTech · Votre espace client</span></td></tr></table></td></tr><tr><td align="center" style="padding:13px 8px 0;color:#918b86;font-size:10px">Ce message vous est adressé par PeggTech · <a href="mailto:contact@peggtech.com" style="color:#ff8a4d;text-decoration:none">contact@peggtech.com</a></td></tr></table></td></tr></table></body></html>`;
 }
 
 function detailTable(rows) {
-  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #eceff2;color:#76808b;width:130px">${escapeHtml(label)}</td><td style="padding:8px 0;border-bottom:1px solid #eceff2;color:#20262d;font-weight:700">${escapeHtml(value || 'Non renseigné')}</td></tr>`).join('')}</table>`;
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse">${rows.map(([label, value]) => `<tr><td style="padding:8px 0;border-bottom:1px solid #403a36;color:#aba49e;width:130px">${escapeHtml(label)}</td><td style="padding:8px 0;border-bottom:1px solid #403a36;color:#f1eeeb;font-weight:700">${escapeHtml(value || 'Non renseigné')}</td></tr>`).join('')}</table>`;
 }
 
 function buildEmail(subject, text, html, replyTo) {
@@ -35,7 +35,7 @@ function renderContactNotification({ name, email, subject, message }) {
     eyebrow: `Nouveau message · ${subject}`,
     title: `${name} vous a écrit.`,
     intro: 'Vous avez reçu un nouveau message depuis le formulaire de contact PeggTech.',
-    content: `<p style="margin:0 0 8px;color:#77818b">Adresse de réponse</p><p style="margin:0 0 22px;font-weight:700">${escapeHtml(email)}</p><div style="padding:18px;border-radius:12px;background:#f4f6f7;line-height:1.8">${safeMessage}</div>`,
+    content: `<p style="margin:0 0 8px;color:#aba49e">Adresse de réponse</p><p style="margin:0 0 22px;font-weight:700">${escapeHtml(email)}</p><div style="padding:18px;border-radius:12px;background:#24211f;line-height:1.8">${safeMessage}</div>`,
     footer: `Répondez directement à ce courriel pour contacter ${name}.`
   });
   return buildEmail(`Nouveau message PeggTech — ${subject}`, `Nouveau message depuis PeggTech\n\nNom : ${name}\nE-mail : ${email}\nSujet : ${subject}\n\n${message}`, html, email);
@@ -48,12 +48,12 @@ function renderContactAcknowledgement({ name, subject }) {
     eyebrow: 'Accusé de réception',
     title: `Merci ${name}.`,
     intro: 'Votre message est bien arrivé chez PeggTech. Notre équipe va en prendre connaissance et reviendra vers vous après l’avoir étudié.',
-    content: `<div style="padding:13px 16px;border:1px solid #e7e8e2;border-radius:12px"><p style="margin:0 0 5px;color:#74776f;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Objet de votre demande</p><p style="margin:0;color:#181a17;font-size:14px;font-weight:700">${escapeHtml(subject)}</p></div><p style="margin:17px 0 0">Une précision à ajouter ? Répondez directement à ce courriel ou écrivez-nous à <a href="mailto:contact@peggtech.com" style="color:#34372f">contact@peggtech.com</a>.</p>`,
+    content: `<div style="padding:13px 16px;border:1px solid #403a36;border-radius:12px"><p style="margin:0 0 5px;color:#aba49e;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Objet de votre demande</p><p style="margin:0;color:#f5f4f2;font-size:14px;font-weight:700">${escapeHtml(subject)}</p></div><p style="margin:17px 0 0">Une précision à ajouter ? Répondez directement à ce courriel ou écrivez-nous à <a href="mailto:contact@peggtech.com" style="color:#ded9d4">contact@peggtech.com</a>.</p>`,
     buttonLabel: 'Découvrir PeggTech',
     buttonUrl: SITE_URL,
     footer: 'Ceci est un accusé de réception automatique. Nous vous répondrons dès que possible.'
   });
-  return buildEmail('Nous avons bien reçu votre message — PeggTech', `Bonjour ${name},\n\nMerci d’avoir contacté PeggTech. Votre message est bien arrivé. Notre équipe va en prendre connaissance et reviendra vers vous après l’avoir étudié.\n\nObjet : ${subject}\n\nUne précision à ajouter ? Répondez à ce courriel ou écrivez à contact@peggtech.com.\n\nPeggTech · Innover. Développer. Performer.`, html, 'contact@peggtech.com');
+  return buildEmail('Nous avons bien reçu votre message — PeggTech', `Bonjour ${name},\n\nMerci d’avoir contacté PeggTech. Votre message est bien arrivé. Notre équipe va en prendre connaissance et reviendra vers vous après l’avoir étudié.\n\nObjet : ${subject}\n\nUne précision à ajouter ? Répondez à ce courriel ou écrivez à contact@peggtech.com.\n\nPeggTech · Votre espace client`, html, 'contact@peggtech.com');
 }
 
 function renderProjectRequestNotification({ name, company, email, phone, projectType, timeline, message, reference }) {
@@ -65,7 +65,7 @@ function renderProjectRequestNotification({ name, company, email, phone, project
     eyebrow: `Nouvelle demande · ${projectType}`,
     title: `${name} souhaite échanger.`,
     intro: 'Une nouvelle demande de projet vient d’arriver dans votre espace de contact.',
-    content: `${rows}<div style="margin-top:18px;padding:18px;border-radius:12px;background:#f4f6f7;white-space:pre-wrap">${escapeHtml(message).replace(/\n/g, '<br>')}</div><p style="margin:16px 0 0;color:#7a838c;font-size:12px">Référence : ${escapeHtml(reference || '—')}</p>`,
+    content: `${rows}<div style="margin-top:18px;padding:18px;border-radius:12px;background:#24211f;white-space:pre-wrap">${escapeHtml(message).replace(/\n/g, '<br>')}</div><p style="margin:16px 0 0;color:#aba49e;font-size:12px">Référence : ${escapeHtml(reference || '—')}</p>`,
     footer: `Vous pouvez répondre directement à cette adresse : ${email}.`
   });
   return buildEmail(`Nouvelle demande de projet — ${name}`, `Nouvelle demande PeggTech\n${[['Nom', name], ['Organisation', company], ['Courriel', email], ['Téléphone', phone || 'Non renseigné'], ['Besoin', projectType], ['Délai', timeline || 'À définir']].map(([label, value]) => `${label} : ${value}`).join('\n')}\n\n${message}`, html, email);
@@ -77,7 +77,7 @@ function renderProjectRequestVerification({ name, company, projectType, timeline
     eyebrow: 'Vérification de votre adresse',
     title: 'Votre projet commence ici.',
     intro: `Bonjour ${name}, nous avons bien reçu votre demande pour ${company}. Confirmez votre adresse avec ce code à usage unique :`,
-    content: `<div style="margin:8px 0 22px;padding:22px;border:1px solid #e6e9ec;border-radius:14px;background:#f7f8f9;text-align:center"><span style="display:block;color:#77818b;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase">Votre code de vérification</span><strong style="display:block;margin-top:8px;color:#101317;font-family:Arial,Helvetica,sans-serif;font-size:38px;line-height:1.2;letter-spacing:10px">${escapeHtml(code)}</strong><span style="display:block;margin-top:8px;color:#77818b;font-size:12px">Valable 15 minutes · Utilisable une seule fois</span></div>${detailTable([['Votre besoin', projectType], ['Délai', timeline || 'À définir']])}`,
+    content: `<div style="margin:8px 0 22px;padding:22px;border:1px solid #403a36;border-radius:14px;background:#24211f;text-align:center"><span style="display:block;color:#aba49e;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase">Votre code de vérification</span><strong style="display:block;margin-top:8px;color:#171513;font-family:Arial,Helvetica,sans-serif;font-size:38px;line-height:1.2;letter-spacing:10px">${escapeHtml(code)}</strong><span style="display:block;margin-top:8px;color:#aba49e;font-size:12px">Valable 15 minutes · Utilisable une seule fois</span></div>${detailTable([['Votre besoin', projectType], ['Délai', timeline || 'À définir']])}`,
     buttonLabel: 'Saisir mon code',
     buttonUrl: confirmationUrl,
     footer: 'Si vous n’avez pas envoyé cette demande, ignorez ce message. Ne communiquez ce code à personne.'
@@ -102,7 +102,7 @@ function renderRequestStatusUpdate({ name, company, projectType, status }) {
     eyebrow: 'Suivi de votre demande',
     title: copy.label,
     intro: `Bonjour ${name}, le statut de votre demande PeggTech a été mis à jour.`,
-    content: `<div style="padding:15px 17px;border:1px solid #e7e8e2;border-radius:12px"><p style="margin:0;color:#181a17;font-size:14px;font-weight:700">${escapeHtml(company)} · ${escapeHtml(projectType)}</p><p style="margin:9px 0 0;color:#565a52;font-size:13px;line-height:1.7">${copy.detail}</p></div>`,
+    content: `<div style="padding:15px 17px;border:1px solid #403a36;border-radius:12px"><p style="margin:0;color:#f5f4f2;font-size:14px;font-weight:700">${escapeHtml(company)} · ${escapeHtml(projectType)}</p><p style="margin:9px 0 0;color:#cfcdca;font-size:13px;line-height:1.7">${copy.detail}</p></div>`,
     buttonLabel: 'Voir le suivi de ma demande',
     buttonUrl: `${SITE_URL}/espace-client/tableau-de-bord`,
     footer: 'Vous recevez ce message car le statut de votre demande PeggTech a changé.'
@@ -165,7 +165,7 @@ function renderAppointmentNotification(appointment) {
     eyebrow: 'Nouveau rendez-vous',
     title: 'Une demande à confirmer.',
     intro: 'Une demande a été enregistrée sur le site PeggTech. Voici les informations transmises par le visiteur :',
-    content: `${detailTable([['Nom complet', appointment.full_name], ['Adresse e-mail', appointment.email], ['Téléphone', appointment.phone || 'Non renseigné'], ['Créneau souhaité', date], ['Fuseau horaire', appointment.timezone]])}<div style="margin-top:18px;padding:18px;border-radius:12px;background:#f4f6f7"><p style="margin:0 0 8px;color:#74776f;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Motif du rendez-vous</p><div style="white-space:pre-wrap;line-height:1.8">${safePurpose}</div></div>`,
+    content: `${detailTable([['Nom complet', appointment.full_name], ['Adresse e-mail', appointment.email], ['Téléphone', appointment.phone || 'Non renseigné'], ['Créneau souhaité', date], ['Fuseau horaire', appointment.timezone]])}<div style="margin-top:18px;padding:18px;border-radius:12px;background:#24211f"><p style="margin:0 0 8px;color:#aba49e;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">Motif du rendez-vous</p><div style="white-space:pre-wrap;line-height:1.8">${safePurpose}</div></div>`,
     buttonLabel: 'Répondre à la demande',
     buttonUrl: `mailto:${encodeURIComponent(appointment.email).replace(/%40/gi, '@')}`,
     footer: 'Le créneau reste en attente jusqu’à sa confirmation par PeggTech.'
