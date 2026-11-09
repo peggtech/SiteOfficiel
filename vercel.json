@@ -9,10 +9,6 @@
         {
           "type": "host",
           "value": "host.peggtech.com"
-        },
-        {
-          "type": "host",
-          "value": "client.peggtech.com"
         }
       ]
     },
@@ -48,35 +44,11 @@
     },
     {
       "src": "/$",
-      "dest": "/espace-client",
-      "has": [
-        {
-          "type": "host",
-          "value": "client.peggtech.com"
-        }
-      ]
-    },
-    {
-      "src": "/(?<clientPath>connexion|confirmation|creer-compte|reinitialiser-mot-de-passe|tableau-de-bord)",
-      "dest": "/espace-client/$clientPath",
-      "has": [
-        {
-          "type": "host",
-          "value": "client.peggtech.com"
-        }
-      ]
-    },
-    {
-      "src": "/$",
       "dest": "/index.html",
       "missing": [
         {
           "type": "host",
           "value": "host.peggtech.com"
-        },
-        {
-          "type": "host",
-          "value": "client.peggtech.com"
         }
       ]
     },

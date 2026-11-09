@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Mail, MessageCircle, Search } from 'lucide-react';
-import { MessageThread } from '@/components/client-portal/MessageThread';
+import { MessageThread } from '@/components/admin/AdminMessageThread';
 
 type ClientConversation = {
   id: string;
@@ -46,7 +46,7 @@ export function AdminMessagesInbox({ requests, adminUserId, loadError }: { reque
     <section className={`relative z-10 min-h-0 min-w-0 flex-1 flex-col ${selected ? 'flex' : 'hidden sm:flex'}`}>
       {selected ? <>
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.09] px-4 py-4 sm:px-7 sm:py-5"><div className="flex min-w-0 items-center gap-3"><button type="button" onClick={() => setSelectedId('')} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/65 hover:bg-white/[0.06] sm:hidden" aria-label="Retour aux conversations">‹</button><div className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#c85716] text-sm font-semibold text-[#080a0b]">{initials(selected.name)}<span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#080a0b] bg-emerald-400"/></div><div className="min-w-0"><h2 className="truncate text-sm font-semibold">{selected.name}</h2><p className="mt-1 truncate text-[11px] text-white/45">{selected.company || selected.project_type} · {selected.email}</p></div></div><a href={`mailto:${selected.email}`} title={`Écrire à ${selected.email}`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-white/55 transition hover:bg-white/[0.06] hover:text-[#c85716]"><Mail size={16}/></a></header>
-        <div className="min-h-0 flex-1 px-3 py-3 sm:px-5 sm:py-4"><MessageThread key={selected.id} requestId={selected.id} currentUserId={adminUserId} admin viewportBounded/></div>
+        <div className="min-h-0 flex-1 px-3 py-3 sm:px-5 sm:py-4"><MessageThread key={selected.id} requestId={selected.id} currentUserId={adminUserId} viewportBounded/></div>
       </> : <div className="grid min-h-0 flex-1 place-content-center p-8 text-center"><MessageCircle size={24} className="mx-auto text-[#c85716]"/><p className="mt-5 text-base font-semibold">La conversation commence ici.</p><p className="mt-2 max-w-sm text-sm leading-6 text-white/45">Choisissez un client pour reprendre le fil de vos échanges.</p></div>}
     </section>
   </div>;

@@ -11,6 +11,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return <AdminShell name={admin.name} email={admin.email}>{children}</AdminShell>;
   } catch (error) {
     if (error && typeof error === 'object' && 'digest' in error && String(error.digest).startsWith('NEXT_REDIRECT')) throw error;
-    redirect('/espace-client/connexion?next=/sa_pt');
+    redirect('/connexion-administration');
   }
 }

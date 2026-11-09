@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Espace client PeggTech', template: '%s | PeggTech' },
-  description: 'Suivez vos projets, documents et échanges avec PeggTech.',
+  title: { default: 'PeggTech', template: '%s | PeggTech' },
+  description: 'Solutions numériques et accompagnement digital par PeggTech.',
   robots: { index: false, follow: false },
   icons: {
     icon: '/assets/img/peggtech-favicon.png',

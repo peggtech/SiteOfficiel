@@ -28,7 +28,7 @@ export function AdminShell({ children, name, email }: { children: React.ReactNod
 
   async function signOut() {
     await createClient().auth.signOut();
-    router.replace('/espace-client/connexion');
+    router.replace('/connexion-administration');
     router.refresh();
   }
 

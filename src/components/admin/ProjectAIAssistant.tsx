@@ -23,9 +23,9 @@ const guidedBatchKeys: ProjectFieldKey[][] = [
   ['hosting_cost', 'domain_cost', 'email_cost'], ['licenses_cost', 'api_cost', 'maintenance_cost'],
   ['monthly_limit', 'start_date', 'target_date'], ['deadline_reason', 'content_status', 'provided_content'], ['drive_link', 'milestones'],
 ];
-const makeGuidedBatches = (mode: 'admin' | 'client'): GuidedBatch[] => guidedBatchKeys.map((keys) => keys.filter((key) => {
+const makeGuidedBatches = (): GuidedBatch[] => guidedBatchKeys.map((keys) => keys.filter((key) => {
   const field = projectFormFieldMap[key];
-  return field.aiAssist !== false && (mode !== 'client' || !field.adminOnly);
+  return field.aiAssist !== false;
 }).slice(0, 3)).filter((keys) => keys.length > 0).map((keys) => ({
   title: fieldGroups.find((group) => group.keys.includes(keys[0]))?.title ?? 'Projet', keys,
 }));
@@ -41,8 +41,6 @@ export function ProjectAIAssistant({
   currentBrief,
   clients,
   storageKey = PROJECT_AI_STORAGE_KEY,
-  mode = 'admin',
-  userId,
 }: {
   open: boolean;
   onClose: () => void;
@@ -50,8 +48,6 @@ export function ProjectAIAssistant({
   currentBrief: Record<string, string>;
   clients: ClientChoice[];
   storageKey?: string;
-  mode?: 'admin' | 'client';
-  userId?: string;
 }) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState('');
@@ -107,7 +103,7 @@ export function ProjectAIAssistant({
     setDraft('');
     setError('');
     setLoading(true);
-    const batches = makeGuidedBatches(mode);
+    const batches = makeGuidedBatches();
     const answeringAnAskedQuestion = conversation.some((message) => message.role === 'assistant');
     const requestedStep = answeringAnAskedQuestion ? Math.min(step + 1, batches.length) : step;
     const answerFields = answeringAnAskedQuestion ? batches[Math.min(step, batches.length - 1)]?.keys ?? [] : [];
@@ -126,7 +122,7 @@ export function ProjectAIAssistant({
       const response = await fetch('/api/admin/projects/assistant', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: nextMessages.slice(-40), currentBrief: baseBrief, clients, mode, userId, stepNumber: requestedStep + 1, stepCount: batches.length, answerFields, focusFields }),
+        body: JSON.stringify({ messages: nextMessages.slice(-40), currentBrief: baseBrief, clients, mode: 'admin', stepNumber: requestedStep + 1, stepCount: batches.length, answerFields, focusFields }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'L’assistant ne peut pas répondre pour le moment.');
@@ -153,7 +149,8 @@ export function ProjectAIAssistant({
   function send(event?: FormEvent) {
     event?.preventDefault();
     const conversation = messagesRef.current;
-    const batch = makeGuidedBatches(mode)[Math.min(step, makeGuidedBatches(mode).length - 1)];
+    const guidedBatches = makeGuidedBatches();
+    const batch = guidedBatches[Math.min(step, guidedBatches.length - 1)];
     const answers = conversation.some((message) => message.role === 'assistant') && batch
       ? batch.keys.flatMap((key) => {
         const value = pending?.[key] ?? currentBrief[key] ?? '';
@@ -197,8 +194,8 @@ export function ProjectAIAssistant({
   }
 
   const clientOptions: Array<[string, string]> = [['', 'Projet interne / à associer'], ...clients.map((client) => [client.id, client.label] as [string, string])];
-  const visibleFieldGroups = fieldGroups.map((group) => ({ ...group, keys: group.keys.filter((key) => mode !== 'client' || !projectFormFieldMap[key as ProjectFieldKey].adminOnly) }));
-  const guidedBatches = makeGuidedBatches(mode);
+  const visibleFieldGroups = fieldGroups;
+  const guidedBatches = makeGuidedBatches();
   const activeBatch = guidedBatches[Math.min(step, guidedBatches.length - 1)];
   const hasBatchAnswer = activeBatch?.keys.some((key) => {
     const value = (pending?.[key] ?? currentBrief[key] ?? '').trim();
@@ -218,7 +215,7 @@ export function ProjectAIAssistant({
     const common = 'mt-1 w-full rounded-md border border-white/[0.12] bg-[#151718] px-2.5 py-2.5 text-xs text-white outline-none transition focus:border-[#c85716]/60';
     const inputId = `guided-project-field-${key}`;
     const currentBriefForAI = { ...currentBrief, ...(pending ?? {}) };
-    return <div key={key} className={`min-w-0 text-[10px] font-medium leading-4 text-white/65 ${multilineFields.has(key) ? 'sm:col-span-2' : ''}`}><div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><label htmlFor={inputId}>{label}</label><ProjectFieldAIButton field={fieldDefinition} brief={currentBriefForAI} currentValue={value} mode={mode} inline onApply={(nextValue) => updateField(key, nextValue)}/></div>{options ? <select id={inputId} value={cleanValue} onChange={(event) => updateField(key, event.target.value)} className={common}><option value="">À préciser</option>{!options.some(([option]) => option === cleanValue) && cleanValue && <option value={cleanValue}>{optionNames[key]?.[cleanValue] ?? cleanValue}</option>}{options.map(([option, title]) => <option key={option} value={option}>{title}</option>)}</select> : multilineFields.has(key) ? <textarea id={inputId} value={cleanValue} onChange={(event) => updateField(key, event.target.value)} rows={key === 'milestones' || key === 'description' ? 3 : 2} maxLength={fieldDefinition.maxLength} className={`${common} resize-y`} placeholder="À préciser"/> : <input id={inputId} type={dateFields.has(key) ? 'date' : numericFields.has(key) ? 'number' : 'text'} min={numericFields.has(key) ? 0 : undefined} step={numericFields.has(key) ? '0.01' : undefined} value={cleanValue} onChange={(event) => updateField(key, event.target.value)} maxLength={fieldDefinition.maxLength} className={common} placeholder="À préciser"/>}</div>;
+    return <div key={key} className={`min-w-0 text-[10px] font-medium leading-4 text-white/65 ${multilineFields.has(key) ? 'sm:col-span-2' : ''}`}><div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><label htmlFor={inputId}>{label}</label><ProjectFieldAIButton field={fieldDefinition} brief={currentBriefForAI} currentValue={value} mode="admin" inline onApply={(nextValue) => updateField(key, nextValue)}/></div>{options ? <select id={inputId} value={cleanValue} onChange={(event) => updateField(key, event.target.value)} className={common}><option value="">À préciser</option>{!options.some(([option]) => option === cleanValue) && cleanValue && <option value={cleanValue}>{optionNames[key]?.[cleanValue] ?? cleanValue}</option>}{options.map(([option, title]) => <option key={option} value={option}>{title}</option>)}</select> : multilineFields.has(key) ? <textarea id={inputId} value={cleanValue} onChange={(event) => updateField(key, event.target.value)} rows={key === 'milestones' || key === 'description' ? 3 : 2} maxLength={fieldDefinition.maxLength} className={`${common} resize-y`} placeholder="À préciser"/> : <input id={inputId} type={dateFields.has(key) ? 'date' : numericFields.has(key) ? 'number' : 'text'} min={numericFields.has(key) ? 0 : undefined} step={numericFields.has(key) ? '0.01' : undefined} value={cleanValue} onChange={(event) => updateField(key, event.target.value)} maxLength={fieldDefinition.maxLength} className={common} placeholder="À préciser"/>}</div>;
   }
 
   return <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-5" onMouseDown={(event) => { if (event.target === event.currentTarget && !loading) onClose(); }}>

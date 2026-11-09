@@ -31,8 +31,6 @@
     "src/proxy.ts",
     "src/components/admin/**/*.ts",
     "src/components/admin/**/*.tsx",
-    "src/components/client-portal/**/*.ts",
-    "src/components/client-portal/**/*.tsx",
     "src/components/portal/**/*.ts",
     "src/components/portal/**/*.tsx",
     "src/lib/ai-models.ts",

@@ -7,12 +7,12 @@ export async function requireAdmin() {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
   const userId = data?.claims?.sub;
-  if (error || typeof userId !== 'string') redirect('/espace-client/connexion?next=/sa_pt');
+  if (error || typeof userId !== 'string') redirect('/connexion-administration');
 
   const admin = createAdminClient();
   const { data: membership, error: membershipError } = await admin
     .from('admin_users').select('user_id, role').eq('user_id', userId).maybeSingle();
-  if (membershipError || !membership || membership.role !== 'admin') redirect('/espace-client/connexion?next=/sa_pt');
+  if (membershipError || !membership || membership.role !== 'admin') redirect('/connexion-administration');
 
   const claims = data?.claims as Record<string, unknown>;
   const userMetadata = claims.user_metadata && typeof claims.user_metadata === 'object'

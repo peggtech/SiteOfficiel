@@ -10,7 +10,7 @@ export function ProjectFieldAIButton({
   field: ProjectFieldDefinition;
   brief: Record<string, string>;
   currentValue: string;
-  mode: 'admin' | 'client';
+  mode: 'admin';
   onApply: (value: string) => void;
   inline?: boolean;
 }) {
@@ -46,7 +46,7 @@ export function ProjectFieldAIButton({
     } finally { setLoading(false); }
   }
 
-  if (field.aiAssist === false || (mode === 'client' && field.adminOnly)) return null;
+  if (field.aiAssist === false) return null;
   const inputClass = 'mt-2 w-full rounded-md border border-white/[0.14] bg-[#151718] px-3 py-2.5 text-xs text-white outline-none focus:border-[#c85716]/60';
 
   return <span className={`relative ${inline ? `min-w-0 ${open ? 'block basis-full' : 'inline-flex'}` : 'z-10 inline-flex shrink-0 items-center'}`}>

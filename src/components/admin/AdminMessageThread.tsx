@@ -15,12 +15,10 @@ type ConversationMessage = {
 export function MessageThread({
   requestId,
   currentUserId,
-  admin = false,
   viewportBounded = false,
 }: {
   requestId: string;
   currentUserId: string;
-  admin?: boolean;
   viewportBounded?: boolean;
 }) {
   const [messages, setMessages] = useState<ConversationMessage[]>([]);
@@ -29,7 +27,7 @@ export function MessageThread({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const messagesRef = useRef<HTMLDivElement>(null);
-  const endpoint = admin ? '/api/admin/messages' : '/api/client-portal/messages';
+  const endpoint = '/api/admin/messages';
 
   const loadMessages = useCallback(async (quiet = false) => {
     if (!quiet) setLoading(true);
@@ -90,7 +88,7 @@ export function MessageThread({
   return <section className={`relative isolate flex min-h-0 flex-col overflow-hidden text-white ${viewportBounded ? 'h-full flex-1' : 'min-h-[540px]'}`}>
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#080a0b]" />
     <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#292b2c] px-2 py-3 sm:px-4 sm:py-4">
-      <div className="flex min-w-0 items-center gap-3"><Image src="/assets/img/peggtech-favicon.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg"/><div className="min-w-0"><h2 className="truncate text-sm font-semibold">{admin ? 'Conversation' : 'PeggTech'}</h2><p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-white/45"><span className="h-1.5 w-1.5 rounded-full bg-[#c85716]"/>Privée · {messages.length} message{messages.length === 1 ? '' : 's'}</p></div></div>
+      <div className="flex min-w-0 items-center gap-3"><Image src="/assets/img/peggtech-favicon.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg"/><div className="min-w-0"><h2 className="truncate text-sm font-semibold">Conversation</h2><p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-white/45"><span className="h-1.5 w-1.5 rounded-full bg-[#c85716]"/>Privée · {messages.length} message{messages.length === 1 ? '' : 's'}</p></div></div>
       <button type="button" onClick={() => void loadMessages()} className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-white/45 transition hover:bg-[#151718] hover:text-[#dedede]" aria-label="Actualiser les messages"><RefreshCw size={14}/></button>
     </header>
     <div ref={messagesRef} className="relative min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-2 py-5 sm:px-5 sm:py-6" aria-live="polite">

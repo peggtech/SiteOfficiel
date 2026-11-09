@@ -13,6 +13,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     if (error || !data?.signedUrl) return NextResponse.json({ error: 'Le document n’est pas disponible.' }, { status: 503 });
     return NextResponse.redirect(data.signedUrl, { headers: { 'Cache-Control': 'private, no-store' } });
   } catch {
-    return NextResponse.redirect(new URL('/espace-client/connexion?next=/sa_pt/documents', _request.url));
+    return NextResponse.redirect(new URL('/connexion-administration', _request.url));
   }
 }
