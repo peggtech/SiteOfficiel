@@ -59,13 +59,13 @@ export async function POST(request: Request) {
     confirmationUrl.searchParams.set('email', email);
     const safe = [name, company, email, phone || 'Non renseigné', type, timeline || 'À définir', message].map(escapeEmailHtml);
     const labels = ['Nom', 'Organisation', 'Courriel', 'Téléphone', 'Besoin', 'Délai'];
-    const details = labels.map((label, i) => '<tr><td style="padding:8px 0;color:#aba49e;width:130px">' + escapeEmailHtml(label) + '</td><td style="padding:8px 0;color:#f1eeeb;font-weight:700">' + safe[i] + '</td></tr>').join('');
+    const details = labels.map((label, i) => '<tr><td style="padding:8px 0;color:#76808b;width:130px">' + escapeEmailHtml(label) + '</td><td style="padding:8px 0;color:#20262d;font-weight:700">' + safe[i] + '</td></tr>').join('');
     const teamEmail = renderBrandedClientEmail({
       preheader: 'Une nouvelle demande de projet a été envoyée sur PeggTech.',
       eyebrow: 'Nouvelle demande · ' + escapeEmailHtml(type),
       title: escapeEmailHtml(name) + ' souhaite échanger.',
       intro: 'Une nouvelle demande de projet vient d’arriver dans votre espace de contact.',
-      content: '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">' + details + '</table><div style="margin-top:18px;padding:18px;border:1px solid #38322f;border-radius:12px;background:#211e1c;white-space:pre-wrap">' + safe[6].replace(/\n/g, '<br>') + '</div><p style="margin:16px 0 0;color:#aba49e;font-size:12px">Référence : ' + escapeEmailHtml(saved.id) + '</p>',
+      content: '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse">' + details + '</table><div style="margin-top:18px;padding:18px;border:1px solid #e6e9ec;border-radius:12px;background:#f4f6f7;white-space:pre-wrap">' + safe[6].replace(/\n/g, '<br>') + '</div><p style="margin:16px 0 0;color:#7a838c;font-size:12px">Référence : ' + escapeEmailHtml(saved.id) + '</p>',
       footer: 'Vous pouvez répondre directement à cette adresse : ' + safe[2] + '.',
     });
     const clientEmail = renderBrandedClientEmail({
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
       eyebrow: 'Vérification de votre adresse',
       title: 'Votre projet commence ici.',
       intro: 'Bonjour ' + safe[0] + ', nous avons bien reçu votre demande pour ' + safe[1] + '. Confirmez votre adresse avec ce code à usage unique :',
-      content: '<div style="margin:8px 0 22px;padding:22px;border:1px solid #38322f;border-radius:14px;background:#211e1c;text-align:center"><span style="display:block;color:#aba49e;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase">Votre code de vérification</span><strong style="display:block;margin-top:8px;color:#ff7026;font-family:Arial,Helvetica,sans-serif;font-size:38px;line-height:1.2;letter-spacing:10px">' + code + '</strong><span style="display:block;margin-top:8px;color:#aba49e;font-size:12px">Valable 15 minutes · Utilisable une seule fois</span></div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse"><tr><td style="padding:7px 0;color:#aba49e">Votre besoin</td><td style="padding:7px 0;color:#f1eeeb;font-weight:700;text-align:right">' + safe[4] + '</td></tr><tr><td style="padding:7px 0;color:#aba49e">Délai</td><td style="padding:7px 0;color:#f1eeeb;font-weight:700;text-align:right">' + safe[5] + '</td></tr></table>',
+      content: '<div style="margin:8px 0 22px;padding:22px;border:1px solid #e6e9ec;border-radius:14px;background:#f7f8f9;text-align:center"><span style="display:block;color:#77818b;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase">Votre code de vérification</span><strong style="display:block;margin-top:8px;color:#c85716;font-family:Arial,Helvetica,sans-serif;font-size:38px;line-height:1.2;letter-spacing:10px">' + code + '</strong><span style="display:block;margin-top:8px;color:#77818b;font-size:12px">Valable 15 minutes · Utilisable une seule fois</span></div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse"><tr><td style="padding:7px 0;color:#77818b">Votre besoin</td><td style="padding:7px 0;color:#20262d;font-weight:700;text-align:right">' + safe[4] + '</td></tr><tr><td style="padding:7px 0;color:#77818b">Délai</td><td style="padding:7px 0;color:#20262d;font-weight:700;text-align:right">' + safe[5] + '</td></tr></table>',
       buttonLabel: 'Saisir mon code',
       buttonUrl: confirmationUrl.toString(),
       footer: 'Si vous n’avez pas envoyé cette demande, ignorez ce message. Ne communiquez ce code à personne.',

@@ -90,7 +90,7 @@ export function MessageThread({
   return <section className={`relative isolate flex min-h-0 flex-col overflow-hidden text-white ${viewportBounded ? 'h-full flex-1' : 'min-h-[540px]'}`}>
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#080a0b]" />
     <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#292b2c] px-2 py-3 sm:px-4 sm:py-4">
-      <div className="flex min-w-0 items-center gap-3"><Image src="/assets/img/peggtech-client-symbol.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg"/><div className="min-w-0"><h2 className="truncate text-sm font-semibold">{admin ? 'Conversation' : 'PeggTech'}</h2><p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-white/45"><span className="h-1.5 w-1.5 rounded-full bg-[#c85716]"/>Privée · {messages.length} message{messages.length === 1 ? '' : 's'}</p></div></div>
+      <div className="flex min-w-0 items-center gap-3"><Image src="/assets/img/peggtech-favicon.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg"/><div className="min-w-0"><h2 className="truncate text-sm font-semibold">{admin ? 'Conversation' : 'PeggTech'}</h2><p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-white/45"><span className="h-1.5 w-1.5 rounded-full bg-[#c85716]"/>Privée · {messages.length} message{messages.length === 1 ? '' : 's'}</p></div></div>
       <button type="button" onClick={() => void loadMessages()} className="grid h-9 w-9 shrink-0 place-items-center rounded-md text-white/45 transition hover:bg-[#151718] hover:text-[#dedede]" aria-label="Actualiser les messages"><RefreshCw size={14}/></button>
     </header>
     <div ref={messagesRef} className="relative min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-2 py-5 sm:px-5 sm:py-6" aria-live="polite">
@@ -98,7 +98,7 @@ export function MessageThread({
       {loading ? <div className="grid min-h-48 place-items-center"><Loader2 className="animate-spin text-[#c85716]"/></div> : messages.length ? messages.map((message) => {
         const own = message.sender_id === currentUserId;
         return <article key={message.id} className={`flex ${own ? 'justify-end' : 'justify-start'}`}>
-          {!own && <Image src="/assets/img/peggtech-client-symbol.png" alt="PeggTech" width={28} height={28} className="mr-2 mt-5 h-7 w-7 shrink-0 self-end rounded-md"/>}
+          {!own && <Image src="/assets/img/peggtech-favicon.png" alt="PeggTech" width={28} height={28} className="mr-2 mt-5 h-7 w-7 shrink-0 self-end rounded-md"/>}
           <div className={`max-w-[88%] px-4 py-3 sm:max-w-[76%] ${own ? 'rounded-2xl rounded-br-sm bg-[#c85716] text-[#080a0b]' : 'rounded-2xl rounded-bl-sm border border-[#343738] bg-[#151718] text-white'}`}>
             <p className={`mb-1 text-[10px] font-medium ${own ? 'text-black/65' : 'text-[#dedede]'}`}>{own ? 'Vous' : message.sender_role === 'admin' ? 'PeggTech' : 'Client'}</p>
             <p className="whitespace-pre-wrap break-words text-sm leading-6">{message.body}</p>

@@ -3,12 +3,12 @@
 import { FormEvent, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, FileText, FolderKanban, Loader2, LockKeyhole, MessageCircle } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { PasswordField } from '@/components/client-portal/PasswordField';
 import { motionTokens } from '@/lib/motion-tokens';
+import { ClientBrand } from '@/components/client-portal/ClientBrand';
 
 type RecoveryState = 'idle' | 'loading' | 'sent';
 
@@ -78,7 +78,7 @@ export function ClientSignInForm({ nextPath = '/espace-client/tableau-de-bord' }
     <main className="relative isolate flex h-svh w-full flex-col overflow-hidden bg-[#050505] text-white lg:grid lg:grid-cols-[1fr_520px] lg:flex-none xl:grid-cols-[1fr_560px]">
       <section className="relative flex shrink-0 items-center justify-between border-b border-white/[0.08] px-6 py-5 sm:px-10 lg:min-h-0 lg:flex-col lg:items-start lg:justify-between lg:border-b-0 lg:border-r lg:px-12 lg:py-12 xl:px-16">
         <div className="flex items-center">
-          <Image src="/assets/img/peggtech-client-brand.png" alt="PeggTech · Votre espace client" width={211} height={70} className="h-[52px] w-[157px] object-contain sm:h-[58px] sm:w-[175px]" priority />
+          <ClientBrand width={175} priority />
         </div>
         <motion.div initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: motionTokens.distance.medium }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? motionTokens.duration.fast : motionTokens.duration.slow, ease: motionTokens.easing.enter }} className="hidden max-w-2xl lg:block">
           <p className="mb-6 text-xs font-semibold uppercase tracking-[0.22em] text-[#c85716]">Un espace pour vos projets</p>
