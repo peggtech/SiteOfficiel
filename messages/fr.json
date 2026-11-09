@@ -1,0 +1,527 @@
+{
+    "navigation": {
+        "home": "Accueil",
+        "about": "Notre approche",
+        "projects": "Solutions",
+        "experience": "Écosystème",
+        "skills": "Technologies",
+        "achievements": "Impact",
+        "blog": "Insights",
+        "gallery": "Studio",
+        "contact": "Contact",
+        "resume": "Présentation",
+        "tools": "Outils",
+        "menu": {
+            "achievements": "Réalisations",
+            "achievementsDesc": "Certifications, récompenses et étapes importantes",
+            "skills": "Compétences",
+            "skillsDesc": "Technologies et outils que j'utilise",
+            "experience": "Expérience",
+            "experienceDesc": "Les pôles et expertises de PeggTech",
+            "projects": "Projets",
+            "projectsDesc": "Une présentation de tous mes travaux",
+            "blog": "Blog",
+            "blogDesc": "Réflexions et explorations techniques",
+            "gallery": "Galerie",
+            "galleryDesc": "Archive visuelle de médias et de projets"
+        },
+        "shortcuts": {
+            "volume1": "Volume I : Identité",
+            "volume2": "Volume II : Parcours professionnel",
+            "volume3": "Volume III : Matrice de compétences",
+            "volume4": "Volume IV : Créations",
+            "preview": "Mode aperçu",
+            "idRef": "ID_REF"
+        }
+    },
+    "hero": {
+        "greeting": "Bienvenue chez PeggTech",
+        "subtitle": "Web • Mobile • Logiciels • Infrastructure • IA",
+        "cta": {
+            "primary": "Découvrir nos solutions",
+            "secondary": "Parler de votre projet",
+            "exploreMore": "Explorer davantage"
+        },
+        "badge": "Votre partenaire technologique",
+        "scroll": "Défiler vers le bas",
+        "role": "Solutions numériques sur mesure",
+        "description": "Nous transformons vos idées en solutions concrètes à l'intersection du <span class='text-primary font-semibold'>logiciel</span>, de l'<span class='text-secondary font-semibold'>infrastructure</span> et de l'<span class='text-accent font-semibold'>intelligence artificielle</span>."
+    },
+    "about": {
+        "title": "À propos de PeggTech",
+        "subtitle": "Votre partenaire technologique de bout en bout",
+        "description": "PeggTech conçoit, développe, déploie, héberge et sécurise des solutions numériques pour les entreprises, PME, startups, commerçants, associations et particuliers.",
+        "stats": {
+            "experience": "Années d'apprentissage",
+            "projects": "Projets réalisés",
+            "certifications": "Certifications",
+            "competitions": "Compétitions"
+        },
+        "identity": "Lien d'identité établi",
+        "architecting": "Conception de",
+        "digitalReality": "réalités numériques",
+        "leadIn": {
+            "label": "CE QUE JE FAIS",
+            "tagline": "FOCUS PRINCIPAL",
+            "headlineAI": "IA appliquée.",
+            "headlineData": "Des données utiles.",
+            "headlineSoftware": "Une ingénierie logicielle robuste",
+            "thesis": "Nous construisons des solutions intelligentes et l'<span class='text-primary italic font-serif-elegant font-normal'>infrastructure numérique</span> qui leur donne de la valeur.",
+            "scope": "PeggTech relie les données, l'automatisation et l'intelligence artificielle à des usages métiers concrets et mesurables.",
+            "bridging": "Relier les laboratoires aux systèmes réels.",
+            "integration": "Au-delà du code, PeggTech relie logiciel, automatisation, cloud, sécurité et accompagnement.",
+            "signature": "PeggTech",
+            "role": "Entreprise technologique et partenaire numérique",
+            "aboutMe": "À propos de PeggTech",
+            "scroll": "Défiler pour explorer",
+            "shortStory": "L'histoire de PeggTech"
+        },
+        "coreEngineering": {
+            "label": "Ingénierie fondamentale",
+            "title": "<span class='text-primary italic font-serif font-light lowercase'>Stack</span> éprouvée. <br /> <span class='italic font-serif font-light text-foreground'>Résultats</span> mesurables.",
+            "p1": "PeggTech développe des services IA avec PeggAI, des APIs métier et des automatisations capables de s'intégrer aux outils existants.",
+            "p2": "Ils s'intègrent à des applications full stack avec Next.js, Express.js et Spring Boot, soutenues par PostgreSQL et Prisma ORM.",
+            "p3": "Tous les projets utilisent un contrôle de version rigoureux, la conteneurisation Docker et sont conçus pour un déploiement stable en production.",
+            "gpa": "Repère de service",
+            "projects": "Projets construits",
+            "years": "Années d'expérience"
+        },
+        "emergingResearch": {
+            "label": "Phase d'exploration",
+            "title": "RECHERCHE ÉMERGENTE <span class='italic font-serif font-light text-primary lowercase'>&</span> EXPANSION",
+            "agentic": {
+                "title": "SYSTÈMES D'IA AGENTIQUE",
+                "desc": "Exploration des agents autonomes, de l'orchestration multi-agents et des cadres de raisonnement, afin d'étendre mes bases en IA appliquée vers des systèmes décisionnels autonomes."
+            },
+            "web3": {
+                "title": "WEB3 ET BLOCKCHAIN",
+                "desc": "Je construis des applications décentralisées avec Solidity et Hardhat. Je travaille actuellement sur des contrats intelligents à travers des projets comme le DApp Web3 Guestbook sur Ethereum."
+            }
+        },
+        "profile": {
+            "title": "Concevoir des solutions utiles <br /> là où la technologie rencontre votre métier.",
+            "narrativeLabel": "Récit principal",
+            "narrative": "PeggTech est une entreprise technologique qui transforme les besoins des organisations en produits et services numériques concrets.",
+            "narrative2": "Notre travail relie stratégie, design, développement, infrastructure, sécurité et accompagnement pour produire un impact concret.",
+            "pillars": {
+                "reliable": {
+                    "title": "Robuste par conception",
+                    "desc": "Conçu pour rester fiable à grande échelle et sous pression opérationnelle."
+                },
+                "optimized": {
+                    "title": "Prêt pour la production",
+                    "desc": "Du prototype au déploiement, avec une véritable discipline d'ingénierie."
+                },
+                "maintainable": {
+                    "title": "Conçu pour évoluer",
+                    "desc": "Pensé pour grandir, s'adapter et soutenir le développement du système dans la durée."
+                },
+                "evolvable": {
+                    "title": "Intelligence pilotée par les données",
+                    "desc": "Des décisions guidées par les modèles, les métriques et des performances mesurables."
+                }
+            }
+        },
+        "closing": {
+            "experience": {
+                "label": "PARCOURS",
+                "title1": "EXPÉRIENCE",
+                "title2": "PRINCIPALE",
+                "viewMore": "Toute l'expérience"
+            },
+            "projects": {
+                "label": "ÉCOSYSTÈME PEGGTECH",
+                "title1": "PROJETS",
+                "title2": "PHARES",
+                "viewMore": "Tous les projets"
+            },
+            "experiencesList": [
+                {
+                    "company": "Dicoding Academy",
+                    "role": "ÉVALUATEUR DE CODE EN MACHINE LEARNING",
+                    "desc": "Évaluation technique et assurance qualité des projets de machine learning. Validation de la logique, de l'efficacité et des bonnes pratiques industrielles pour les apprenants."
+                },
+                {
+                    "company": "Advanced Software Engineering Laboratory",
+                    "role": "STAGIAIRE ANALYSTE SYSTÈME",
+                    "desc": "Traduction de besoins complexes en documentation SRS et conception d'architectures système avec des diagrammes UML, avec un accent sur la conception logicielle."
+                },
+                {
+                    "company": "Cyber Physical System Laboratory",
+                    "role": "ASSISTANT DE RECHERCHE (CONTRAT)",
+                    "desc": "Développement de produits de recherche pilotés par l'IA et conception de supports pédagogiques en deep learning et vision par ordinateur. Contribution à des systèmes intelligents."
+                },
+                {
+                    "company": "HUMIC Engineering Research Center",
+                    "role": "STAGIAIRE DÉVELOPPEUR IA",
+                    "desc": "Création de modèles de détection d'attaques fondés sur les Transformers pour la cybersécurité. Gestion de jeux de données à grande échelle sur l'ensemble du pipeline ML."
+                },
+                {
+                    "company": "Cyber Physical System Laboratory",
+                    "role": "STAGIAIRE CHERCHEUR EN VISION PAR ORDINATEUR",
+                    "desc": "Développement de bout en bout de modèles intelligents avec des architectures de deep learning de pointe. Mise en œuvre d'algorithmes ML pour des applications réelles."
+                }
+            ],
+            "projectsList": [
+                {
+                        "title": "Studio numérique PeggTech",
+                        "desc": "Un espace de conception pour transformer les idées en expériences numériques utiles, professionnelles et performantes."
+                },
+                {
+                    "title": "SNBTIn - Plateforme de préparation au SNBT 2025",
+                    "desc": "Plateforme EdTech de référence en Indonésie pour la préparation aux examens, avec un écosystème pédagogique complet, des contenus interactifs et des analyses en temps réel."
+                },
+                {
+                    "title": "Plateforme TerraFlow",
+                    "desc": "Solution IoT d'entreprise pour l'agriculture de précision. Les nœuds de capteurs ESP32 communiquent avec Firebase via Go (Gin), avec un tableau de bord Next.js pour le suivi en temps réel."
+                },
+                {
+                    "title": "DocsInsight Engine",
+                    "desc": "Plateforme RAG privée pour l'analyse intelligente de documents. Propulsée par des LLM locaux via Ollama, avec orchestration LangChain et recherche vectorielle ChromaDB."
+                },
+                {
+                    "title": "Gestion dentaire POLABDC",
+                    "desc": "SaaS de clinique dentaire propulsé par l'IA, avec prédiction des maladies, gestion de file d'attente en temps réel et architecture monorepo basée sur Next.js, Express.js et Python."
+                }
+            ],
+            "discoverMore": "Découvrir davantage"
+        }
+    },
+    "projects": {
+        "title": "Projets",
+        "subtitle": "Une sélection de mes travaux créatifs et techniques",
+        "search": "Rechercher un projet...",
+        "viewAll": "Voir tous les projets",
+        "viewProject": "Voir le projet",
+        "liveDemo": "Démo en ligne",
+        "sourceCode": "Code source",
+        "techStack": "Stack technique",
+        "tools": "Outils utilisés",
+        "highlights": "Points forts",
+        "challenges": "Défis",
+        "filters": {
+            "all": "Tous",
+            "ongoing": "En cours",
+            "completed": "Terminé"
+        },
+        "sections": {
+            "missionBrief": "Brief de mission",
+            "keyFeatures": "Fonctionnalités clés",
+            "engineeringChronicles": "Chroniques d'ingénierie",
+            "visualGallery": "Galerie visuelle",
+            "installation": "Instructions d'installation",
+            "projectAccess": "Accès au projet",
+            "technologies": "Technologies",
+            "contents": "Table des matières",
+            "moreProjects": "Autres projets",
+            "backToProjects": "Retour aux projets",
+            "viewMore": "Voir plus",
+            "viewLess": "Voir moins",
+            "solution": "Solution",
+            "liveDemo": "Démo en ligne",
+            "sourceCode": "Code source"
+        },
+        "status": {
+            "ongoing": "Développement actif",
+            "completed": "Projet terminé"
+        },
+        "metadata": {
+            "role": "Rôle",
+            "timeline": "Période",
+            "team": "Équipe",
+            "techStack": "Stack technique",
+            "roleValue": "Partenaire technologique",
+            "teamValue": "Individuel",
+            "techStackValue": "{count} technologies"
+        }
+    },
+    "experience": {
+        "title": "À propos de PeggTech",
+        "subtitle": "Notre histoire, notre méthode et nos expertises numériques",
+        "showDetail": "Afficher les détails",
+        "hideDetail": "Masquer les détails",
+        "tasks": "NOTRE ACCOMPAGNEMENT",
+        "learned": "NOTRE APPROCHE",
+        "impact": "IMPACT",
+        "summary": "En bref",
+        "skillsDescription": "Technologies mobilisées et savoir-faire associés",
+        "expertiseTag": "Savoir-faire PeggTech",
+        "items": "éléments",
+        "present": "Aujourd'hui",
+        "responsibilities": "Ce que nous prenons en charge",
+        "skills": "Technologies et savoir-faire",
+        "month": "mois",
+        "months": "mois",
+        "year": "an",
+        "years": "ans",
+        "type": {
+            "full-time": "Temps plein",
+            "part-time": "Temps partiel",
+            "internship": "Stage",
+            "freelance": "Indépendant",
+            "contract": "Contrat",
+            "apprenticeship": "Apprentissage",
+            "volunteer": "Bénévolat",
+            "self-employed": "Équipe PeggTech"
+        },
+        "filters": {
+            "all": "Tous",
+            "latest": "Les plus récents",
+            "oldest": "Les plus anciens",
+            "ongoing": "En cours"
+        },
+        "education": {
+            "title": "Notre méthode"
+        }
+    },
+    "expertise": {
+        "title": "Compétences fondamentales",
+        "subtitle": "Spécialisé dans les technologies de pointe qui donnent vie aux expériences numériques modernes",
+        "dragHint": "Glisser ou faire défiler pour explorer"
+    },
+    "skills": {
+        "title": "Compétences et outils",
+        "subtitle": "Technologies et outils que j'utilise",
+        "hard": "Compétences techniques",
+        "soft": "Compétences humaines",
+        "technical": "Maîtrise technique",
+        "tools": "Outils et logiciels",
+        "pillars": "Piliers fondamentaux",
+        "achievements": "Réalisations vérifiées",
+        "level": {
+            "beginner": "Débutant",
+            "intermediate": "Intermédiaire",
+            "advanced": "Avancé",
+            "expert": "Expert"
+        }
+    },
+    "achievements": {
+        "title": "Réalisations",
+        "subtitle": "Certifications, récompenses et étapes importantes",
+        "search": "Rechercher une réalisation...",
+        "viewCredential": "Voir le justificatif",
+        "category": {
+            "all": "Toutes",
+            "certification": "Certification",
+            "award": "Récompense",
+            "publication": "Publication",
+            "competition": "Compétition"
+        },
+        "sort": {
+            "newest": "Les plus récentes",
+            "oldest": "Les plus anciennes"
+        },
+        "stats": {
+            "total": "Total des réalisations",
+            "awards": "Récompenses obtenues",
+            "certifications": "Certifications"
+        }
+    },
+    "contact": {
+        "title": "Me contacter",
+        "subtitle": "Construisons quelque chose d'exceptionnel ensemble",
+        "form": {
+            "name": "Votre nom",
+            "email": "Votre e-mail",
+            "subject": "Objet",
+            "message": "Votre message",
+            "messagePlaceholder": "Parlez-moi de votre projet...",
+            "send": "Envoyer le message",
+            "submit": "ENVOYER LE MESSAGE",
+            "sending": "ENVOI...",
+            "sent": "ENVOYÉ !",
+            "success": "Message envoyé avec succès !",
+            "error": "Une erreur est survenue. Veuillez réessayer.",
+            "received": "Merci {name}, votre message est bien arrivé chez PeggTech. Un accusé de réception a été envoyé à {email}.",
+            "receivedWithoutAcknowledgement": "Votre message est bien arrivé chez PeggTech, mais l’accusé de réception n’a pas pu être envoyé à {email}. Nous vous répondrons à cette adresse."
+        },
+        "social": {
+            "title": "Me retrouver sur les réseaux sociaux"
+        },
+        "faq": {
+            "title": "Questions fréquentes"
+        },
+        "info": {
+            "email": "E-mail",
+            "phone": "Téléphone",
+            "location": "Localisation",
+            "availability": "Disponible pour vos projets numériques"
+        },
+        "hero": {
+            "title": "PARLONS-EN",
+            "subtitle": "Une idée ? Construisons quelque chose d'extraordinaire ensemble.",
+            "ticker": {
+                "build": "Construisons quelque chose d'exceptionnel · ",
+                "freelance": "Disponible pour des missions · "
+            }
+        },
+        "faqData": [
+            {
+                "q": "Quel est votre principal domaine d'expertise ?",
+                "a": "PeggTech accompagne les entreprises à l'intersection du conseil digital, du logiciel, de l'intelligence artificielle et de l'automatisation, avec des solutions conçues pour produire un impact concret."
+            },
+            {
+                "q": "Êtes-vous disponible pour des collaborations de recherche ou des missions ?",
+                "a": "Absolument. Je suis actuellement actif en recherche IA au CPS Lab et au HUMIC Research Center, mais je reste ouvert aux projets indépendants innovants, aux stages et aux collaborations techniques qui relient innovation et exécution stratégique."
+            },
+            {
+                "q": "Quelle est votre stack technique habituelle en production ?",
+                "a": "Pour les projets IA, j'utilise principalement Python avec TensorFlow, PyTorch et YOLO. Pour les applications web, ma stack de référence est de style T3 : Next.js, TypeScript et Tailwind CSS, souvent intégrée à des agents IA ou à des contrats intelligents lorsque cela est pertinent."
+            },
+            {
+                "q": "Avez-vous de l'expérience sur des projets d'entreprise ou de laboratoire ?",
+                "a": "Oui, j'ai travaillé comme analyste système et développeur IA dans plusieurs environnements orientés recherche. J'ai conçu des plateformes AIoT, des systèmes de détection d'attaques et des modules de travaux pratiques pour des publics internationaux."
+            },
+            {
+                "q": "Comment démarrer un partenariat ou un projet ?",
+                "a": "Le plus simple est d'utiliser le formulaire de contact ci-dessus ou de m'écrire directement à azril4974@gmail.com. Je réponds généralement sous 24 heures pour échanger sur la manière dont mes compétences techniques peuvent servir vos initiatives."
+            }
+        ]
+    },
+    "footer": {
+        "copyright": "Tous droits réservés.",
+        "madeWith": "Créé avec",
+        "more": "Plus",
+        "marquee": [
+            "Ouvert aux opportunités",
+            "Développement frontend",
+            "Architecture backend",
+            "Design UI/UX",
+            "Code créatif",
+            "Optimisation des systèmes"
+        ],
+        "cta": {
+            "title": "Travaillons",
+            "titleHighlight": "ensemble",
+            "subtitle": "Un projet en tête ? Construisons quelque chose d'extraordinaire qui résout de vrais problèmes."
+        },
+        "links": "LIENS",
+        "socials": "RÉSEAUX",
+        "localTime": "HEURE LOCALE",
+        "version": "VERSION",
+        "versionEdition": "2026 © Edition"
+    },
+    "ctaSection": {
+        "title": "Construisons quelque chose",
+        "together": "ensemble",
+        "subtitle": "Parlons de votre site, application, logiciel métier, infrastructure, automatisation ou projet IA. Transformons votre besoin en solution prête à être utilisée.",
+        "start": "Parler de mon projet",
+        "work": "Parler à PeggTech",
+        "words": {
+            "amazing": "Exceptionnel",
+            "innovative": "Innovant",
+            "intelligent": "Intelligent",
+            "creative": "Créatif"
+        },
+        "ribbon1": "Next.js • React • Python • PyTorch • Pandas • TypeScript • Node.js • Scikit-Learn • TensorFlow • SQL",
+        "ribbon2": "Solutions web • Applications mobiles • Logiciels métier • Automatisation • Infrastructure • Sécurité • PeggAI • Accompagnement"
+    },
+    "stats": {
+        "systemStatus": "État du système : analyses actives",
+        "portfolio": "Repères de l'écosystème",
+        "totalPulse": "Pouls total",
+        "peakActivity": "Activité maximale",
+        "dailyAverage": "Moyenne quotidienne",
+        "currentSprint": "Sprint actuel",
+        "engageFlow": "Flux d'engagement",
+        "weeklyEffort": "Effort de code hebdomadaire",
+        "processSpeed": "Vitesse de traitement",
+        "avgPerf": "Performance moyenne",
+        "latency": "LATENCY: 14MS",
+        "system": "SYSTEM: DARWIN_X64_STABLE",
+        "scanning": "SCANNING_LIVE_RESOURCES",
+            "engineering": "SOLUTIONS NUMÉRIQUES",
+        "metrics": "METRICS",
+        "analyticsSub": "ANALYTICS / INFRASTRUCTURE / PERFORMANCE DATA",
+        "statusOnline": "STATUS: ONLINE",
+        "loadStable": "SYSTEM_LOAD: STABLE"
+    },
+    "projectHeader": {
+        "title": "Concevoir la réalité numérique",
+        "subtitle": "Une sélection d'innovations techniques et de créations d'ingénierie. Exploration des frontières de l'<span class='font-bold text-foreground'>intelligence artificielle</span>, de la blockchain, des données et des expériences web immersives."
+    },
+    "common": {
+        "loading": "Chargement...",
+        "error": "Une erreur est survenue",
+        "notFound": "Page introuvable",
+        "backHome": "Retour à l'accueil",
+        "viewMore": "Voir plus",
+        "readMore": "Lire la suite",
+        "close": "Fermer",
+        "download": "Télécharger",
+        "share": "Partager",
+        "scrollAudit": "Défiler pour explorer"
+    },
+    "technical": {
+        "github": {
+            "title": "Contributions GitHub",
+            "description": "Mon activité GitHub au cours de la dernière année.",
+            "total": "Total",
+            "thisWeek": "Cette semaine",
+            "best": "Meilleur",
+            "average": "Moyenne",
+            "less": "Moins",
+            "more": "Plus"
+        },
+        "wakatime": {
+            "title": "Statistiques WakaTime",
+            "description": "Activité de programmation au cours des 7 derniers jours.",
+            "lastUpdate": "Dernière mise à jour",
+            "startDate": "Date de début",
+            "endDate": "Date de fin",
+            "dailyAverage": "Moyenne quotidienne",
+            "totalWeek": "Total cette semaine",
+            "bestDay": "Meilleur jour",
+            "totalSince": "Total depuis le début",
+            "topLanguages": "Langages principaux"
+        }
+    },
+    "blog": {
+        "title": "Réflexions et explorations",
+        "subtitle": "Faire le lien entre complexité technique et mise en œuvre concrète. Une collection de réflexions sur l'IA, le Web3 et l'ingénierie logicielle.",
+        "sectionBadge": "Les archives numériques",
+        "search": "Rechercher un article...",
+        "readTime": "min de lecture",
+        "readMore": "Lire l'article",
+        "back": "Retour au blog",
+        "noResults": "Aucun article trouvé",
+        "categories": {
+            "applied-ai": "IA appliquée",
+            "software-development": "Développement logiciel",
+            "about-me": "À propos de moi",
+            "infrastructure": "Infrastructure numérique",
+            "web": "Web et logiciel",
+            "mobile": "Applications mobiles",
+            "ai": "Intelligence artificielle",
+            "more": "Plus"
+        }
+    },
+    "gallery": {
+        "title": "Archive visuelle",
+        "subtitle": "Une collection choisie de projets, de documentation technique et d'explorations visuelles créatives.",
+        "filter": {
+            "all": "Tous les médias",
+            "image": "Photos",
+            "video": "Vidéos"
+        },
+        "viewMedia": "Voir le média"
+    },
+    "chatbot": {
+        "title": "Assistant IA",
+        "subtitle": "Posez une question sur PeggTech et ses services",
+        "placeholder": "Écrivez un message...",
+        "greeting": "Bonjour ! Je suis l'assistant IA de **{name}**. 👋\n\nJe peux répondre à vos questions sur :\n- Les compétences et l'expertise technique\n- Les projets et les travaux\n- L'expérience\n- La formation\n- Et bien plus encore !\n\nQue souhaitez-vous savoir ?",
+        "suggestions": [
+            "Quelles sont vos principales compétences ?",
+            "Parlez-moi de votre meilleur projet",
+            "Quelle est votre expérience professionnelle ?",
+            "Quelles sont vos compétences en IA ?"
+        ],
+        "error": "Une erreur est survenue. Veuillez réessayer.",
+        "invalidResponse": "Réponse invalide du serveur.",
+        "unknownError": "Une erreur inconnue est survenue.",
+        "retry": "Réessayer",
+        "inputHint": "Entrée pour envoyer, Maj+Entrée pour un retour à la ligne",
+        "close": "Fermer la discussion"
+    }
+}

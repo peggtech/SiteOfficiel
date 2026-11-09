@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Conception de sites web et d’applications mobiles</title>
+  <desc id="desc">Maquette d’un site web sur ordinateur, accompagnée d’une interface mobile et de composants de développement.</desc>
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf3"/><stop offset="1" stop-color="#ece9e4"/></linearGradient>
+    <linearGradient id="ecran" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24292b"/><stop offset="1" stop-color="#3c4143"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b52"/><stop offset="1" stop-color="#cf4e0b"/></linearGradient>
+    <filter id="ombre" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#30251f" flood-opacity=".17"/></filter>
+    <filter id="halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="34"/></filter>
+  </defs>
+  <rect width="1200" height="760" rx="34" fill="url(#fond)"/>
+  <circle cx="918" cy="163" r="120" fill="#f5a267" opacity=".24" filter="url(#halo)"/><circle cx="189" cy="598" r="112" fill="#efa06e" opacity=".18" filter="url(#halo)"/>
+  <path d="M83 201c101 0 111 104 209 104m541 257c77 0 116-98 217-98" fill="none" stroke="#dbcfc4" stroke-width="2" stroke-dasharray="5 12"/>
+  <g filter="url(#ombre)">
+    <rect x="156" y="126" width="702" height="452" rx="23" fill="url(#ecran)"/><path d="M179 126h656a23 23 0 0 1 23 23v44H156v-44a23 23 0 0 1 23-23Z" fill="#303638"/>
+    <circle cx="187" cy="159" r="6" fill="#ee6b29"/><circle cx="209" cy="159" r="6" fill="#a2a7a5"/><circle cx="231" cy="159" r="6" fill="#656c6d"/><rect x="279" y="147" width="359" height="24" rx="12" fill="#222729"/>
+    <rect x="185" y="216" width="642" height="331" rx="10" fill="#fffdf9"/>
+    <rect x="185" y="216" width="642" height="37" rx="10" fill="#f4f0eb"/><circle cx="210" cy="235" r="6" fill="url(#orange)"/><rect x="230" y="230" width="112" height="7" rx="3.5" fill="#7e817f"/><rect x="660" y="229" width="28" height="9" rx="4.5" fill="#ccc7c0"/><rect x="705" y="229" width="28" height="9" rx="4.5" fill="#ccc7c0"/><rect x="750" y="225" width="54" height="18" rx="9" fill="url(#orange)"/>
+    <rect x="215" y="280" width="268" height="13" rx="6.5" fill="#303638"/><rect x="215" y="304" width="225" height="8" rx="4" fill="#b8b7b2"/><rect x="215" y="321" width="192" height="8" rx="4" fill="#d3d0ca"/>
+    <rect x="215" y="359" width="113" height="38" rx="7" fill="url(#orange)"/><rect x="344" y="359" width="105" height="38" rx="7" fill="#fff" stroke="#ddd8d1"/>
+    <rect x="515" y="273" width="277" height="230" rx="11" fill="#ece8e2"/><rect x="532" y="290" width="243" height="196" rx="7" fill="#d5d0c8"/><path d="m548 453 62-75 44 45 41-55 63 75v34H548Z" fill="#a8b1ac"/><circle cx="718" cy="334" r="21" fill="url(#orange)" opacity=".9"/><rect x="219" y="442" width="190" height="8" rx="4" fill="#c6c3bd"/><rect x="219" y="462" width="220" height="8" rx="4" fill="#d9d6d0"/>
+    <path d="M119 578h777l-47 35H166Z" fill="#c5c7c5"/><path d="M430 578h166l17 22H414Z" fill="#adb1b0"/>
+  </g>
+  <g filter="url(#ombre)">
+    <rect x="871" y="210" width="183" height="354" rx="31" fill="#272c2e"/><rect x="883" y="226" width="159" height="321" rx="22" fill="#fffdf9"/><rect x="930" y="236" width="66" height="9" rx="4.5" fill="#303638"/>
+    <rect x="901" y="267" width="122" height="16" rx="8" fill="#303638"/><rect x="901" y="294" width="87" height="7" rx="3.5" fill="#c6c2bc"/><rect x="901" y="321" width="123" height="82" rx="12" fill="#f1e9e1"/><rect x="913" y="334" width="96" height="56" rx="8" fill="url(#orange)"/><circle cx="961" cy="362" r="13" fill="#fff" opacity=".9"/>
+    <rect x="901" y="421" width="123" height="38" rx="10" fill="#fff" stroke="#e3ded7"/><rect x="913" y="436" width="67" height="7" rx="3.5" fill="#bcb8b1"/><rect x="901" y="471" width="123" height="38" rx="10" fill="#fff" stroke="#e3ded7"/><rect x="913" y="486" width="81" height="7" rx="3.5" fill="#bcb8b1"/>
+  </g>
+  <g fill="url(#orange)"><circle cx="111" cy="300" r="7"/><circle cx="1087" cy="153" r="8"/><circle cx="1089" cy="620" r="5"/><circle cx="138" cy="657" r="6"/></g>
+</svg>

@@ -1,0 +1,22 @@
+import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+const nextConfig: NextConfig = {
+    reactStrictMode: true,
+    transpilePackages: ['three'],
+    images: {
+        remotePatterns: [
+            { protocol: 'https', hostname: 'cdn.jsdelivr.net' },
+            { protocol: 'https', hostname: 'images.unsplash.com' },
+            { protocol: 'https', hostname: 'assets.aceternity.com' },
+            { protocol: 'https', hostname: 'cdn.simpleicons.org' },
+            { protocol: 'https', hostname: 'api.iconify.design' },
+            { protocol: 'https', hostname: 'upload.wikimedia.org' }
+        ],
+        formats: ['image/avif', 'image/webp'],
+    },
+};
+
+export default withNextIntl(nextConfig);
