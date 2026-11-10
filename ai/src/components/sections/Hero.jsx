@@ -29,36 +29,35 @@ function FlowMap() {
     <div className="relative mx-auto mt-12 w-full max-w-6xl px-2 sm:mt-16 lg:mt-[4.5rem]">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/[0.09] blur-[90px]" />
 
-      {/* Workflow connectors, with an animated signal travelling through each branch. */}
-      <svg className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible md:block" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+      {/* Desktop nodes and connectors use the same proportional canvas to keep every link aligned. */}
+      <div className="relative hidden aspect-[1000/360] md:block">
+      <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="peggai-flow-line" x1="0" x2="1">
-            <stop offset="0" stopColor="#0C63F9" stopOpacity=".25" />
-            <stop offset=".5" stopColor="#0C63F9" stopOpacity=".8" />
-            <stop offset="1" stopColor="#54C7FF" stopOpacity=".45" />
+            <stop offset="0" stopColor="#0C63F9" stopOpacity=".35" />
+            <stop offset=".5" stopColor="#0C63F9" stopOpacity=".95" />
+            <stop offset="1" stopColor="#54C7FF" stopOpacity=".65" />
           </linearGradient>
         </defs>
-        <g fill="none" stroke="url(#peggai-flow-line)" strokeWidth="2">
-          <path d="M125 150 C175 150 175 150 225 150" />
-          <path d="M405 150 C455 150 455 150 505 150" />
-          <path d="M695 150 C745 150 745 150 795 150" />
-          <path d="M975 150 C1015 150 1015 83 1060 83" />
-          <path d="M975 150 C1015 150 1015 217 1060 217" />
+        <g fill="none" stroke="url(#peggai-flow-line)" strokeWidth="2.2">
+          <path d="M150 180 C178 180 178 58 200 58" />
+          <path d="M340 58 C365 58 355 180 380 180" />
+          <path d="M580 180 C604 180 616 180 640 180" />
+          <path d="M780 180 C804 180 796 75 820 75" />
+          <path d="M780 180 C804 180 796 285 820 285" />
         </g>
-        <motion.g animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }}>
-          <motion.circle r="5" fill="#fff" filter="drop-shadow(0 0 7px #0C63F9)" animate={{ cx: [125, 225, 405, 505, 695, 795, 975, 1060], cy: [150, 150, 150, 150, 150, 150, 150, 83] }} transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }} />
-        </motion.g>
-        <motion.circle r="4" fill="#fff" filter="drop-shadow(0 0 6px #54C7FF)" animate={{ cx: [975, 1060], cy: [150, 217], opacity: [0, 1, 0] }} transition={{ delay: 2.1, duration: 1.4, repeat: Infinity, repeatDelay: 2.8 }} />
+        <motion.circle r="5" fill="#fff" filter="drop-shadow(0 0 7px #0C63F9)" animate={{ cx: [150, 200, 340, 380, 580, 640, 780, 820], cy: [180, 58, 58, 180, 180, 180, 180, 75], opacity: [0, 1, 1, 1, 1, 1, 1, 0] }} transition={{ duration: 4.2, repeat: Infinity, repeatDelay: 0.4, ease: 'easeInOut' }} />
+        <motion.circle r="4" fill="#fff" filter="drop-shadow(0 0 6px #54C7FF)" animate={{ cx: [780, 820], cy: [180, 285], opacity: [0, 1, 0] }} transition={{ delay: 2.2, duration: 1.4, repeat: Infinity, repeatDelay: 3.2, ease: 'easeInOut' }} />
       </svg>
 
-      <div className="relative hidden min-h-[300px] items-center md:grid md:grid-cols-[1fr_1fr_1.15fr_1fr_1.1fr] md:grid-rows-[1fr_1fr] md:gap-x-3">
-        <WorkflowNode icon={MessageSquare} title="Votre demande" subtitle="Question ou tâche" className="col-start-1 row-span-2 self-center" delay={0.4} />
-        <WorkflowNode icon={Braces} title="Contexte préparé" subtitle="Les éléments utiles" className="col-start-2 row-start-1 self-end" delay={0.6} />
-        <WorkflowNode icon={BrainCircuit} title="PeggAI réfléchit" subtitle="Le modèle adapté" className="col-start-3 row-span-2 self-center" delay={0.8} accent />
-        <WorkflowNode icon={GitBranch} title="Réponse orientée" subtitle="Selon votre besoin" className="col-start-4 row-span-2 self-center" delay={1} />
-        <WorkflowNode icon={AudioLines} title="Réponse IA" subtitle="Texte ou dialogue" className="col-start-5 row-start-1 self-end" delay={1.2} />
-        <WorkflowNode icon={Mail} title="Action utile" subtitle="Prochaine étape" className="col-start-5 row-start-2 self-start" delay={1.4} />
-        <motion.div animate={{ y: [0, -4, 0] }} transition={{ duration: 3, repeat: Infinity }} className="absolute right-[1%] top-[40%] rounded-md border border-signal/30 bg-signal/10 px-2 py-1 font-mono text-[9px] tracking-wider text-signal">PEGGAI</motion.div>
+      <div className="pointer-events-none absolute inset-0">
+        <WorkflowNode icon={MessageSquare} title="Votre demande" subtitle="Question ou tâche" className="absolute left-[1%] top-1/2 w-[14%] -translate-y-1/2" delay={0.4} />
+        <WorkflowNode icon={Braces} title="Contexte préparé" subtitle="Les éléments utiles" className="absolute left-[20%] top-[16%] w-[14%] -translate-y-1/2" delay={0.6} />
+        <WorkflowNode icon={BrainCircuit} title="PeggAI réfléchit" subtitle="Le modèle adapté" className="absolute left-[38%] top-1/2 w-[20%] -translate-y-1/2" delay={0.8} accent />
+        <WorkflowNode icon={GitBranch} title="Réponse orientée" subtitle="Selon votre besoin" className="absolute left-[64%] top-1/2 w-[14%] -translate-y-1/2" delay={1} />
+        <WorkflowNode icon={AudioLines} title="Réponse IA" subtitle="Texte ou dialogue" className="absolute left-[82%] top-[21%] w-[16%] -translate-y-1/2" delay={1.2} />
+        <WorkflowNode icon={Mail} title="Action utile" subtitle="Prochaine étape" className="absolute left-[82%] top-[79%] w-[16%] -translate-y-1/2" delay={1.4} />
+      </div>
       </div>
 
       <div className="relative space-y-2.5 md:hidden">
