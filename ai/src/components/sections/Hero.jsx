@@ -1,25 +1,22 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, AudioLines, BrainCircuit, Braces, Check, GitBranch, Mail, MessageSquare, Sparkles, Workflow } from 'lucide-react'
+import { ArrowDown, ArrowRight, AudioLines, BrainCircuit, Braces, GitBranch, Mail, MessageSquare } from 'lucide-react'
 import MagneticButton from '../ui/MagneticButton'
 
-const nodeMotion = {
-  initial: { opacity: 0, y: 18, scale: 0.94 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-}
-
-function WorkflowNode({ icon: Icon, title, subtitle, className = '', delay = 0, accent = false }) {
+function WorkflowNode({ icon: Icon, title, subtitle, x, y, delay = 0, accent = false, main = false }) {
   return (
     <motion.div
-      {...nodeMotion}
-      transition={{ delay, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative z-10 flex min-h-[72px] items-center gap-3 rounded-xl border px-3 py-3 shadow-lg backdrop-blur-md sm:min-h-[82px] sm:px-4 ${accent ? 'border-signal/40 bg-[#101a32]/95 shadow-signal/10' : 'border-white/10 bg-[#10101a]/95'} ${className}`}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay, duration: 0.45 }}
+      className="absolute z-10 flex w-[150px] flex-col items-center text-center"
+      style={{ left: `${x}%`, top: `${y}%`, translate: '-50% -50%' }}
     >
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg border ${accent ? 'border-signal/35 bg-signal/15 text-signal' : 'border-white/10 bg-white/[0.05] text-mist-500'}`}><Icon size={18} /></span>
-      <span className="min-w-0 text-left">
-        <span className="block truncate font-display text-xs font-semibold text-white sm:text-sm">{title}</span>
-        <span className="mt-1 block truncate text-[10px] text-mist-900 sm:text-xs">{subtitle}</span>
-      </span>
+      <div className={`relative flex items-center justify-center border shadow-md ${main ? 'h-[64px] w-[190px] gap-3 rounded-lg px-4' : 'h-[58px] w-[58px] rounded-lg'} ${accent ? 'border-signal/35 bg-[#101a32] text-signal shadow-signal/10' : 'border-white/10 bg-[#14141e] text-mist-500'}`}>
+        <span className="absolute -left-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border border-ink-950 bg-mist-900" />
+        <Icon size={main ? 21 : 25} strokeWidth={1.8} />
+        {main && <span className="text-left"><span className="block whitespace-nowrap font-display text-sm font-semibold text-white">{title}</span><span className="mt-1 block whitespace-nowrap text-[10px] text-mist-900">{subtitle}</span></span>}
+        <span className="absolute -right-[5px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border border-ink-950 bg-mist-900" />
+      </div>
+      {!main && <div className="mt-2 w-full"><div className="whitespace-nowrap font-display text-xs font-semibold text-white">{title}</div><div className="mt-0.5 whitespace-nowrap text-[10px] text-mist-900">{subtitle}</div></div>}
     </motion.div>
   )
 }
@@ -29,7 +26,7 @@ function FlowMap() {
     <div className="relative mx-auto mt-12 w-full max-w-6xl px-2 sm:mt-16 lg:mt-[4.5rem]">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-3/4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/[0.09] blur-[90px]" />
 
-      {/* Desktop nodes and connectors use the same proportional canvas to keep every link aligned. */}
+      {/* Workflow editor inspired map: real ports, readable labels and aligned curved paths. */}
       <div className="relative hidden aspect-[1000/360] md:block">
       <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -39,25 +36,23 @@ function FlowMap() {
             <stop offset="1" stopColor="#54C7FF" stopOpacity=".65" />
           </linearGradient>
         </defs>
-        <g fill="none" stroke="url(#peggai-flow-line)" strokeWidth="2.2">
-          <path d="M150 180 C178 180 178 58 200 58" />
-          <path d="M340 58 C365 58 355 180 380 180" />
-          <path d="M580 180 C604 180 616 180 640 180" />
-          <path d="M780 180 C804 180 796 75 820 75" />
-          <path d="M780 180 C804 180 796 285 820 285" />
+        <g fill="none" stroke="url(#peggai-flow-line)" strokeWidth="2">
+          <path d="M112 180 C174 180 176 58 236 58" />
+          <path d="M306 58 C346 58 345 180 380 180" />
+          <path d="M580 180 C615 180 640 180 676 180" />
+          <path d="M744 180 C810 180 804 78 866 78" />
+          <path d="M744 180 C810 180 804 282 866 282" />
         </g>
-        <motion.circle r="5" fill="#fff" filter="drop-shadow(0 0 7px #0C63F9)" animate={{ cx: [150, 200, 340, 380, 580, 640, 780, 820], cy: [180, 58, 58, 180, 180, 180, 180, 75], opacity: [0, 1, 1, 1, 1, 1, 1, 0] }} transition={{ duration: 4.2, repeat: Infinity, repeatDelay: 0.4, ease: 'easeInOut' }} />
-        <motion.circle r="4" fill="#fff" filter="drop-shadow(0 0 6px #54C7FF)" animate={{ cx: [780, 820], cy: [180, 285], opacity: [0, 1, 0] }} transition={{ delay: 2.2, duration: 1.4, repeat: Infinity, repeatDelay: 3.2, ease: 'easeInOut' }} />
+        <motion.circle r="4" fill="#fff" filter="drop-shadow(0 0 6px #0C63F9)" animate={{ cx: [112, 174, 236, 306, 346, 380, 580, 615, 676], cy: [180, 180, 58, 58, 58, 180, 180, 180, 180], opacity: [0, 1, 1, 1, 1, 1, 1, 1, 0] }} transition={{ duration: 4.5, repeat: Infinity, repeatDelay: 0.5, ease: 'easeInOut' }} />
+        <motion.circle r="4" fill="#fff" filter="drop-shadow(0 0 6px #54C7FF)" animate={{ cx: [744, 810, 866], cy: [180, 180, 282], opacity: [0, 1, 0] }} transition={{ delay: 2.7, duration: 1.7, repeat: Infinity, repeatDelay: 3.3, ease: 'easeInOut' }} />
       </svg>
 
-      <div className="pointer-events-none absolute inset-0">
-        <WorkflowNode icon={MessageSquare} title="Votre demande" subtitle="Question ou tâche" className="absolute left-[1%] top-1/2 w-[14%] -translate-y-1/2" delay={0.4} />
-        <WorkflowNode icon={Braces} title="Contexte préparé" subtitle="Les éléments utiles" className="absolute left-[20%] top-[16%] w-[14%] -translate-y-1/2" delay={0.6} />
-        <WorkflowNode icon={BrainCircuit} title="PeggAI réfléchit" subtitle="Le modèle adapté" className="absolute left-[38%] top-1/2 w-[20%] -translate-y-1/2" delay={0.8} accent />
-        <WorkflowNode icon={GitBranch} title="Réponse orientée" subtitle="Selon votre besoin" className="absolute left-[64%] top-1/2 w-[14%] -translate-y-1/2" delay={1} />
-        <WorkflowNode icon={AudioLines} title="Réponse IA" subtitle="Texte ou dialogue" className="absolute left-[82%] top-[21%] w-[16%] -translate-y-1/2" delay={1.2} />
-        <WorkflowNode icon={Mail} title="Action utile" subtitle="Prochaine étape" className="absolute left-[82%] top-[79%] w-[16%] -translate-y-1/2" delay={1.4} />
-      </div>
+      <WorkflowNode icon={MessageSquare} title="Votre demande" subtitle="Question ou tâche" x={8} y={50} delay={0.4} />
+      <WorkflowNode icon={Braces} title="Contexte préparé" subtitle="Les éléments utiles" x={27} y={16} delay={0.6} />
+      <WorkflowNode icon={BrainCircuit} title="PeggAI réfléchit" subtitle="Le modèle adapté" x={48} y={50} delay={0.8} accent main />
+      <WorkflowNode icon={GitBranch} title="Urgent ?" subtitle="Orienter la réponse" x={71} y={50} delay={1} />
+      <WorkflowNode icon={AudioLines} title="Réponse IA" subtitle="Texte ou dialogue" x={90} y={22} delay={1.2} />
+      <WorkflowNode icon={Mail} title="Action utile" subtitle="Prochaine étape" x={90} y={78} delay={1.4} />
       </div>
 
       <div className="relative space-y-2.5 md:hidden">
@@ -65,12 +60,15 @@ function FlowMap() {
           { icon: MessageSquare, title: 'Votre demande', subtitle: 'Question ou tâche' },
           { icon: Braces, title: 'Contexte préparé', subtitle: 'Les éléments utiles' },
           { icon: BrainCircuit, title: 'PeggAI réfléchit', subtitle: 'Le modèle adapté', accent: true },
-          { icon: GitBranch, title: 'Réponse orientée', subtitle: 'Selon votre besoin' },
+          { icon: GitBranch, title: 'Urgent ?', subtitle: 'Orienter la réponse' },
           { icon: AudioLines, title: 'Réponse IA', subtitle: 'Texte ou dialogue' },
         ].map((node, index) => (
           <div key={node.title} className="relative">
             {index > 0 && <motion.div initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: index * 0.2, duration: 0.35 }} className="mx-auto h-3 w-px origin-top bg-gradient-to-b from-signal/70 to-cyan-300/40" />}
-            <WorkflowNode {...node} delay={0.35 + index * 0.15} accent={node.accent} />
+            <div className="mx-auto flex w-fit min-w-[260px] items-center gap-3 rounded-lg border border-white/10 bg-[#14141e] p-3 text-left">
+              <span className={`grid h-10 w-10 place-items-center rounded-md border ${node.accent ? 'border-signal/35 bg-signal/10 text-signal' : 'border-white/10 text-mist-500'}`}><node.icon size={19} /></span>
+              <span><span className="block font-display text-sm font-semibold text-white">{node.title}</span><span className="mt-0.5 block text-xs text-mist-900">{node.subtitle}</span></span>
+            </div>
           </div>
         ))}
       </div>
