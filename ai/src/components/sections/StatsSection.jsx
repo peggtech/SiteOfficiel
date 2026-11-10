@@ -3,7 +3,7 @@ import ScrollReveal from '../ui/ScrollReveal'
 
 export default function StatsSection() {
   const stats = [
-    { display: '+', label: 'modèles Ollama hébergés sur VPS' },
+    { display: '+', label: 'modèles d’intelligence artificielle proposés' },
     { num: 1, label: 'abonnement mensuel', suffix: '' },
     { num: 0, label: 'facturation individuelle des tokens', suffix: '' },
     { display: '+', label: 'utilisateurs simultanés' },

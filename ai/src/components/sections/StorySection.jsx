@@ -18,9 +18,9 @@ export default function StorySection() {
     },
     {
       num: '03',
-      title: 'Des modèles Ollama hébergés sur une infrastructure dédiée.',
-      p1: 'Les modèles proposés par PeggAI sont exécutés avec Ollama sur un serveur privé virtuel (VPS), qui fournit les ressources de calcul et les rend accessibles à distance.',
-      p2: 'Cette infrastructure permet à PeggTech d’organiser plusieurs modèles et de maîtriser leur environnement d’exécution. La disponibilité et la capacité dépendent des ressources et de la configuration du serveur.',
+      title: 'Des modèles accessibles dans un environnement PeggTech.',
+      p1: 'Les modèles proposés par PeggAI sont réunis dans un environnement en ligne, conçu pour faciliter leur utilisation depuis la plateforme.',
+      p2: 'PeggTech organise les modèles et veille à leur disponibilité. La capacité du service dépend des ressources et de sa configuration.',
       align: 'center'
     }
   ]

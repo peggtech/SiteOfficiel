@@ -26,10 +26,10 @@ export default function PricingSection() {
       popular: true
     },
     {
-      name: 'Infrastructure PeggTech',
-      price: 'Ollama + VPS',
-      desc: 'Une infrastructure dédiée à l’exécution des modèles',
-      features: ['Modèles hébergés sur un VPS', 'Exécution avec Ollama', 'Accès à distance', 'Plusieurs utilisateurs simultanés'],
+      name: 'Environnement PeggTech',
+      price: 'En ligne',
+      desc: 'Un environnement géré pour accéder aux modèles proposés',
+      features: ['Accès aux modèles proposés', 'Plateforme centralisée', 'Accès en ligne', 'Plusieurs utilisateurs simultanés'],
       timeline: 'Capacité liée aux ressources disponibles',
       btnText: 'Découvrir l’infrastructure',
       btnClass: 'border border-neon text-neon hover:bg-neon hover:text-ink-950',

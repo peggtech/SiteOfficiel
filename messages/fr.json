@@ -177,7 +177,7 @@
                 },
                 {
                     "title": "DocsInsight Engine",
-                    "desc": "Plateforme RAG privée pour l'analyse intelligente de documents. Propulsée par des LLM locaux via Ollama, avec orchestration LangChain et recherche vectorielle ChromaDB."
+                    "desc": "Plateforme RAG privée pour l'analyse intelligente de documents. Propulsée par des modèles de langage, avec orchestration LangChain et recherche vectorielle ChromaDB."
                 },
                 {
                     "title": "Gestion dentaire POLABDC",

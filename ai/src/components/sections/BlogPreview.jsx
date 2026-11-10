@@ -3,7 +3,7 @@ import ScrollReveal from '../ui/ScrollReveal'
 export default function BlogPreview() {
   const posts = [
     { title: 'Tokens : comprendre la facturation à l’utilisation', cat: 'Comprendre l’IA', readTime: 'Guide', date: 'PeggAI' },
-    { title: 'Ollama et VPS : héberger des modèles d’intelligence artificielle', cat: 'Infrastructure', readTime: 'Guide', date: 'PeggAI' },
+    { title: 'Héberger des modèles d’intelligence artificielle', cat: 'Infrastructure', readTime: 'Guide', date: 'PeggAI' },
     { title: 'Étudier, créer et entreprendre avec plusieurs modèles d’IA', cat: 'Usages', readTime: 'Guide', date: 'PeggAI' }
   ]
 

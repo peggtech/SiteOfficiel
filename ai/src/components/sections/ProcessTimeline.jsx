@@ -18,7 +18,7 @@ export default function ProcessTimeline() {
     { title: "2. Accédez à PeggAI", tagline: "Une plateforme centralisée", desc: "Depuis ai.peggtech.com, les utilisateurs retrouvent les modèles proposés par PeggTech dans un même environnement.", duration: "Accès" },
     { title: "3. Choisissez un modèle", tagline: "Plusieurs modèles selon les besoins", desc: "Les modèles disponibles peuvent répondre à des usages variés : programmation, rédaction, raisonnement, apprentissage et productivité.", duration: "Choix" },
     { title: "4. Utilisez l’intelligence artificielle", tagline: "Apprenez, créez et avancez", desc: "Développeurs, étudiants, entrepreneurs, professionnels et enseignants peuvent solliciter les modèles pour leurs activités et leurs projets.", duration: "Utilisation" },
-    { title: "5. PeggAI traite la demande", tagline: "Ollama exécute les modèles", desc: "Les modèles sont hébergés sur le VPS de PeggTech et exécutés avec Ollama. Plusieurs utilisateurs peuvent accéder au service simultanément.", duration: "Traitement" },
+    { title: "5. PeggAI traite la demande", tagline: "Le modèle adapté répond", desc: "PeggAI traite la demande avec le modèle sélectionné. Plusieurs utilisateurs peuvent accéder au service simultanément.", duration: "Traitement" },
     { title: "6. Continuez pendant l’abonnement", tagline: "Sans achat individuel de tokens", desc: "L’accès aux modèles proposés ne repose pas sur l’achat répété de crédits de tokens. La capacité réelle dépend des ressources disponibles sur l’infrastructure.", duration: "Accès mensuel" }
   ]
 

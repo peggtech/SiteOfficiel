@@ -7,7 +7,7 @@ export default function TestimonialsCarousel() {
   const testimonials = [
     { quote: "L’intelligence artificielle accessible autrement.", author: "La vision", company: "PeggAI par PeggTech" },
     { quote: "Un abonnement mensuel, sans facturation individuelle des tokens.", author: "Le modèle d’accès", company: "PeggAI" },
-    { quote: "Plusieurs modèles Ollama hébergés sur une infrastructure dédiée.", author: "La technologie", company: "VPS PeggTech" },
+    { quote: "Plusieurs modèles réunis dans une plateforme accessible en ligne.", author: "La technologie", company: "PeggAI" },
     { quote: "Apprendre, créer, développer et entreprendre avec l’intelligence artificielle.", author: "La mission", company: "PeggAI" },
     { quote: "L’IA sans compteur de tokens.", author: "La promesse", company: "Une solution de PeggTech" }
   ]

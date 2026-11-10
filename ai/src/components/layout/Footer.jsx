@@ -58,7 +58,7 @@ export default function Footer() {
               <a href="https://peggtech.com" className="hover:text-white transition-colors" data-cursor="hover">peggtech.com</a>
               <p className="mt-4 text-mist-700 leading-relaxed">
                 Interface PeggAI<br/>
-                Modèles Ollama · VPS PeggTech
+                Modèles d’intelligence artificielle · PeggTech
               </p>
               <a href="#process" className="text-signal hover:underline mt-2 inline-block" data-cursor="hover">Voir l’architecture →</a>
             </div>

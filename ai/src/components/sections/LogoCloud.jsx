@@ -2,7 +2,7 @@ import MarqueeText from '../ui/MarqueeText'
 
 export default function LogoCloud() {
   const companies1 = [
-    'Ollama', 'VPS PeggTech', 'Modèles IA', 'Abonnement mensuel', 'PeggAI',
+    'Infrastructure PeggTech', 'Modèles IA', 'Abonnement mensuel', 'PeggAI',
     'Apprentissage', 'Programmation', 'Rédaction', 'Raisonnement', 'Productivité'
   ]
   const companies2 = [...companies1].reverse() // the reversed list

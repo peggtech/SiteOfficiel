@@ -3,8 +3,8 @@ import ScrollReveal from '../ui/ScrollReveal'
 
 export default function TechStack() {
   const stack = [
-    { cat: 'Exécution', items: ['Ollama', 'Modèles auto-hébergés'] },
-    { cat: 'Infrastructure', items: ['VPS PeggTech', 'Accès à distance'] },
+    { cat: 'Plateforme', items: ['Modèles proposés', 'Environnement géré'] },
+    { cat: 'Infrastructure', items: ['Infrastructure PeggTech', 'Accès en ligne'] },
     { cat: 'Accès', items: ['Abonnement mensuel', 'Sans facturation au token'] },
     { cat: 'Utilisateurs', items: ['Accès simultané', 'Plateforme centralisée'] },
     { cat: 'Usages', items: ['Programmation', 'Rédaction', 'Apprentissage', 'Productivité'] }
