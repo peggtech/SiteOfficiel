@@ -3001,6 +3001,177 @@ section,
   letter-spacing: 0.3px;
 }
 
+/* Présentation des projets inspirée des cartes PeggAI : visuel frontal, puis étude au survol. */
+.portfolio .pegg-project-card {
+  --project-accent: #c85716;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--project-accent), transparent 70%);
+  border-radius: 4px;
+  background: #101114;
+  transform: perspective(1400px) rotateX(var(--project-rx, 0deg)) rotateY(var(--project-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 220ms ease, border-color 300ms ease, box-shadow 300ms ease;
+  will-change: transform;
+}
+
+.portfolio .pegg-project-card:hover,
+.portfolio .pegg-project-card.is-open {
+  border-color: color-mix(in srgb, var(--project-accent), transparent 25%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+  transform: perspective(1400px) rotateX(var(--project-rx, 0deg)) rotateY(var(--project-ry, 0deg)) translateY(-6px);
+}
+
+.portfolio .pegg-project-card .image-container {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: #101114;
+}
+
+.portfolio .pegg-project-card .image-container::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, rgba(9, 10, 12, 0.18) 0%, rgba(9, 10, 12, 0.12) 36%, rgba(9, 10, 12, 0.92) 100%);
+  pointer-events: none;
+}
+
+.portfolio .pegg-project-card .image-container img {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 500ms ease;
+}
+
+.portfolio .pegg-project-card:hover .image-container img,
+.portfolio .pegg-project-card.is-open .image-container img {
+  transform: scale(1.055);
+  filter: saturate(0.92);
+}
+
+.portfolio .pegg-project-card .image-container > .overlay { display: none; }
+
+.portfolio .pegg-project-front {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(18px, 3vw, 34px);
+  pointer-events: none;
+}
+
+.portfolio .pegg-project-category {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(12, 13, 15, 0.52);
+  color: rgba(255, 255, 255, 0.86);
+  font: 600 10px/1.2 var(--font-monospace, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.portfolio .pegg-project-front .content {
+  padding: 0;
+  text-align: left;
+}
+
+.portfolio .pegg-project-front .content h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(23px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  transition: color 250ms ease;
+}
+
+.portfolio .pegg-project-front .content p {
+  max-width: 34rem;
+  color: var(--project-accent);
+  font-size: clamp(14px, 1.6vw, 19px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.portfolio .pegg-project-card:hover .pegg-project-front .content h3,
+.portfolio .pegg-project-card.is-open .pegg-project-front .content h3 { color: #fff; }
+
+.portfolio .pegg-project-reveal {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(20px, 3vw, 38px);
+  background: rgba(8, 9, 11, 0.96);
+  opacity: 0;
+  transform: translateY(102%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+}
+
+.portfolio .pegg-project-card:hover .pegg-project-reveal,
+.portfolio .pegg-project-card.is-open .pegg-project-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portfolio .pegg-project-description {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(15px, 1.8vw, 20px);
+  line-height: 1.55;
+}
+
+.portfolio .pegg-project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.portfolio .pegg-project-tags span {
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.68);
+  font: 10px/1.2 var(--font-monospace, monospace);
+}
+
+.portfolio .pegg-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  margin-top: auto;
+  color: #fff;
+  font: 600 13px/1.4 var(--font-monospace, monospace);
+  text-decoration: none;
+}
+
+.portfolio .pegg-project-link i { color: var(--project-accent); transition: transform 220ms ease; }
+.portfolio .pegg-project-link:hover { color: var(--project-accent); }
+.portfolio .pegg-project-link:hover i { transform: translateX(4px); }
+
+@media (max-width: 767.98px) {
+  .portfolio .pegg-project-card { aspect-ratio: 4 / 3; }
+  .portfolio .pegg-project-reveal { padding: 20px; }
+  .portfolio .pegg-project-description { margin-bottom: 14px; font-size: 14px; }
+  .portfolio .pegg-project-tags { gap: 6px; margin-bottom: 16px; }
+}
+
+@media (hover: none) {
+  .portfolio .pegg-project-card { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio .pegg-project-card,
+  .portfolio .pegg-project-card *,
+  .portfolio .pegg-project-card::before,
+  .portfolio .pegg-project-card::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
 @media (min-width: 992px) {
   .portfolio .portfolio-grid {
     grid-template-columns: repeat(3, 1fr);
