@@ -1,141 +1,149 @@
-import { useRef, useEffect } from 'react'
+import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
+import { ArrowDown, ArrowRight, AudioLines, BrainCircuit, Check, Cpu, MessageSquare, Sparkles, WandSparkles } from 'lucide-react'
 import MagneticButton from '../ui/MagneticButton'
+
+const flowNodes = [
+  { icon: MessageSquare, label: 'Votre demande', detail: 'Comprendre le besoin', tone: 'border-signal/30 bg-signal/10 text-signal' },
+  { icon: BrainCircuit, label: 'PeggAI analyse', detail: 'Choisir le bon modèle', tone: 'border-violet-400/30 bg-violet-400/10 text-violet-300' },
+  { icon: Sparkles, label: 'Réponse adaptée', detail: 'Claire, utile, immédiate', tone: 'border-cyan-300/30 bg-cyan-300/10 text-cyan-200' },
+]
+
+function FlowDemo() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 28, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-[590px]"
+      aria-label="Aperçu animé du fonctionnement de PeggAI"
+    >
+      <div className="absolute -inset-8 rounded-[3rem] bg-signal/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-[1.8rem] border border-white/10 bg-[#0a0a16]/90 p-4 shadow-[0_30px_120px_rgba(12,99,249,0.16)] backdrop-blur-xl sm:p-6">
+        <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+          <div className="flex items-center gap-3">
+            <span className="grid h-9 w-9 place-items-center rounded-xl border border-signal/30 bg-signal/10 text-signal"><WandSparkles size={17} /></span>
+            <div>
+              <p className="font-display text-sm font-semibold text-white">PeggAI · Flux intelligent</p>
+              <p className="mt-0.5 font-mono text-[10px] tracking-wide text-mist-900">TRAITEMENT EN COURS</p>
+            </div>
+          </div>
+          <span className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1.5 font-mono text-[10px] text-emerald-300"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" /> EN DIRECT</span>
+        </div>
+
+        <div className="relative py-5 sm:py-7">
+          <motion.div
+            className="absolute bottom-[14%] left-[2.1rem] top-[14%] w-px origin-top bg-gradient-to-b from-signal via-violet-400 to-cyan-300 sm:left-[2.3rem]"
+            initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 1, duration: 1.5, ease: 'easeInOut' }}
+          />
+          <motion.div
+            className="absolute left-[calc(2.1rem-3px)] top-[14%] h-[7px] w-[7px] rounded-full bg-white shadow-[0_0_15px_5px_rgba(12,99,249,.75)] sm:left-[calc(2.3rem-3px)]"
+            animate={{ top: ['14%', '49%', '84%'], opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 0.5, ease: 'easeInOut' }}
+          />
+
+          <div className="relative space-y-3 sm:space-y-4">
+            {flowNodes.map((node, index) => {
+              const Icon = node.icon
+              return (
+                <motion.div
+                  key={node.label}
+                  initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.85 + index * 0.22, duration: 0.55 }}
+                  className="group relative ml-2 flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-white/[0.035] p-3 transition-colors duration-300 hover:border-signal/30 hover:bg-white/[0.06] sm:ml-3 sm:gap-4 sm:p-4"
+                >
+                  <motion.span
+                    animate={{ boxShadow: [`0 0 0px rgba(12,99,249,0)`, `0 0 26px rgba(12,99,249,.2)`, `0 0 0px rgba(12,99,249,0)`] }}
+                    transition={{ duration: 3, delay: index * 0.9, repeat: Infinity }}
+                    className={`relative z-[1] grid h-10 w-10 shrink-0 place-items-center rounded-xl border sm:h-11 sm:w-11 ${node.tone}`}
+                  ><Icon size={19} /></motion.span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-sm font-semibold text-white sm:text-base">{node.label}</p>
+                    <p className="mt-0.5 text-xs text-mist-900 sm:text-sm">{node.detail}</p>
+                  </div>
+                  <motion.span
+                    initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 1.55 + index * 0.35, type: 'spring', stiffness: 240 }}
+                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-emerald-300/20 bg-emerald-300/10 text-emerald-300"
+                  ><Check size={14} /></motion.span>
+                </motion.div>
+              )
+            })}
+          </div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, duration: 0.5 }}
+          className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-black/20 px-3 py-3 sm:px-4"
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet-400/10 text-violet-300"><Cpu size={16} /></span>
+            <div className="min-w-0"><p className="truncate text-xs font-medium text-mist-500">Modèle sélectionné</p><p className="truncate font-mono text-[10px] text-mist-900">Selon votre tâche</p></div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 text-signal"><AudioLines size={16} /><span className="font-mono text-[10px]">PEGGAI</span></div>
+        </motion.div>
+      </div>
+      <motion.div
+        animate={{ y: [0, -9, 0], rotate: [0, 2, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -right-3 -top-4 hidden items-center gap-2 rounded-xl border border-white/10 bg-[#10101c] px-3 py-2 text-xs text-mist-500 shadow-xl sm:flex"
+      ><Sparkles size={14} className="text-signal" /> Une IA qui suit votre logique</motion.div>
+    </motion.div>
+  )
+}
 
 export default function Hero() {
   const containerRef = useRef(null)
-  const blobRef = useRef(null)
-  
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  })
-  
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
-  const y = useTransform(scrollYProgress, [0, 1], [0, 150])
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      if (!blobRef.current) return
-      const { clientX, clientY } = e
-      blobRef.current.style.transform = `translate(${clientX - 400}px, ${clientY - 400}px)`
-    }
-    window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
-
-  const line1 = "L’intelligence".split(' ')
-  const line2 = "accessible".split(' ')
-  const line3 = "autrement.".split(' ')
-  
-  let wordIndex = 0
-
-  const renderWords = (words, stroke = false) => {
-    return words.map((word, i) => {
-      const currentDelay = (wordIndex++) * 0.08
-      return (
-        <motion.span
-          key={i}
-          initial={{ opacity: 0, y: 60, rotateX: -40 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ delay: currentDelay, duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className={`inline-block mr-[2vw] ${stroke ? 'text-stroke opacity-90' : 'text-white'}`}
-          style={{ transformOrigin: "bottom center" }}
-        >
-          {word}
-        </motion.span>
-      )
-    })
-  }
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end start'] })
+  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0])
+  const y = useTransform(scrollYProgress, [0, 1], [0, 80])
 
   return (
-    <section ref={containerRef} className="relative min-h-[78vh] bg-ink-950 overflow-hidden flex flex-col justify-center pt-16 pb-16" id="hero" aria-labelledby="hero-title">
-      
-      {/* Dynamic Backgrounds */}
-      <div 
-        ref={blobRef} 
-        className="absolute top-0 left-0 w-[800px] h-[800px] bg-signal/10 rounded-full blur-[120px] pointer-events-none transition-transform duration-1000 ease-out z-0"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none z-0"></div>
-      <div className="grain absolute inset-0 z-[1]"></div>
+    <section ref={containerRef} className="relative isolate flex min-h-[90svh] items-center overflow-hidden bg-ink-950 pb-16 pt-28 sm:pt-32" id="hero" aria-labelledby="hero-title">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+      <div className="pointer-events-none absolute -left-40 top-12 h-[520px] w-[520px] rounded-full bg-signal/[0.13] blur-[150px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-[420px] w-[420px] rounded-full bg-violet-600/[0.09] blur-[140px]" />
+      <div className="grain pointer-events-none absolute inset-0 opacity-50" />
 
-      <motion.div style={{ opacity, scale, y }} className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col items-start mt-0 sm:mt-4">
+      <motion.div style={{ opacity, y }} className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-6 md:px-12 lg:grid-cols-[0.94fr_1.06fr] lg:gap-10">
+        <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-signal/20 bg-signal/[0.07] px-3.5 py-2 font-mono text-[10px] tracking-[0.17em] text-signal sm:text-xs"
+          ><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-50" /><span className="relative inline-flex h-2 w-2 rounded-full bg-signal" /></span> L’INTELLIGENCE ARTIFICIELLE, À VOTRE RYTHME</motion.div>
 
-        {/* Headlines */}
-        <h1 id="hero-title" className="font-display text-7xl sm:text-8xl md:text-[8rem] lg:text-[10rem] leading-[0.9] tracking-tight mb-8 w-full perspective-1000" data-cursor="hover">
-          <div className="overflow-visible pb-1 sm:pb-2">{renderWords(line1)}</div>
-          <div className="overflow-visible pb-1 sm:pb-2">{renderWords(line2, true)}</div>
-          <div className="overflow-visible pb-1 sm:pb-2">{renderWords(line3)}</div>
-        </h1>
+          <h1 id="hero-title" className="font-display text-[clamp(3.6rem,8vw,7rem)] font-semibold leading-[0.88] tracking-[-0.065em] text-white" data-cursor="hover">
+            <motion.span className="block overflow-hidden pb-2" initial={{ opacity: 0, y: 65 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>L’intelligence</motion.span>
+            <motion.span className="block overflow-hidden pb-2 text-signal" initial={{ opacity: 0, y: 65 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.22, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>qui avance</motion.span>
+            <motion.span className="block overflow-hidden pb-2" initial={{ opacity: 0, y: 65 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>avec vous.</motion.span>
+          </h1>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
-          className="font-body text-mist-900 text-lg md:text-xl max-w-lg mb-12 leading-relaxed"
-          data-cursor="text"
-        >
-          PeggAI est la plateforme d’intelligence artificielle de PeggTech. Un abonnement mensuel donne accès à plusieurs modèles hébergés sur notre infrastructure, sans facturation individuelle des tokens.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65, duration: 0.6 }}
+            className="mt-7 max-w-xl text-base leading-relaxed text-mist-900 sm:text-lg md:mt-8"
+          >PeggAI réunit plusieurs modèles d’intelligence artificielle dans une expérience simple, avec un abonnement mensuel sans facturation individuelle des tokens.</motion.p>
 
-        {/* Buttons */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 0.8 }}
-          className="flex flex-wrap items-center gap-6"
-        >
-          <MagneticButton className="bg-signal text-white font-display font-medium px-8 py-4 rounded-full text-lg hover:shadow-[0_0_30px_rgba(12,99,249,0.35)] transition-all">
-            Découvrir PeggAI
-          </MagneticButton>
-          <button className="border border-white/20 text-mist-900 hover:text-white hover:border-white/40 hover:bg-white/5 font-display font-medium px-8 py-4 rounded-full text-lg transition-all" data-cursor="hover">
-            Comprendre notre approche
-          </button>
-        </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.6 }}
+            className="mt-8 flex flex-wrap items-center gap-4 sm:mt-9"
+          >
+            <MagneticButton className="group inline-flex items-center gap-2.5 rounded-full bg-signal px-6 py-3.5 font-display text-sm font-semibold text-white shadow-[0_0_35px_rgba(12,99,249,.22)] transition-all hover:bg-blue-500 sm:px-7 sm:text-base">
+              Découvrir PeggAI <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+            </MagneticButton>
+            <a href="#process" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-3.5 font-display text-sm text-mist-500 transition-colors hover:border-white/25 hover:text-white sm:text-base" data-cursor="hover">Comprendre notre approche</a>
+          </motion.div>
 
-      </motion.div>
-
-      {/* Floating Elements & Decorations */}
-      <motion.div 
-        animate={{ rotate: 360 }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="absolute top-32 right-12 md:right-32 w-32 h-32 hidden md:flex items-center justify-center opacity-60 z-10"
-      >
-        <svg viewBox="0 0 100 100" width="100" height="100">
-          <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" />
-          <text className="font-mono text-[9.5px] fill-white tracking-widest uppercase">
-            <textPath href="#circlePath">PEGGAI · MODÈLES IA · ABONNEMENT · PEGGAI · MODÈLES IA · ABONNEMENT · </textPath>
-          </text>
-        </svg>
-      </motion.div>
-
-      <div className="absolute bottom-8 right-6 md:right-12 z-20 hidden sm:block text-right">
-        <div className="font-display flex flex-col gap-1 items-end text-white/80">
-          <span className="text-3xl text-signal">Plusieurs</span>
-          <span className="font-mono text-xs text-mist-900 tracking-wider">modèles d’intelligence artificielle</span>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.15 }} className="mt-9 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10px] tracking-wide text-mist-900 sm:mt-11 sm:text-[11px]">
+            <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-signal" /> Plusieurs modèles</span>
+            <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-violet-400" /> Un abonnement mensuel</span>
+          </motion.div>
         </div>
-      </div>
 
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30 z-20"
-      >
-        <ChevronDown size={24} />
+        <FlowDemo />
       </motion.div>
 
-      {/* Abstract floating shapes behind content */}
-      <div className="absolute top-1/2 right-1/4 z-0 opacity-20 pointer-events-none">
-        <motion.div animate={{ y: [0, -30, 0], rotate: [0, 10, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="w-64 h-64 border border-signal rounded-full" />
-      </div>
-      <div className="absolute bottom-1/4 right-[10%] z-0 text-white/5 pointer-events-none">
-        <motion.div animate={{ y: [0, 40, 0], rotate: [0, -15, 0] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}>
-          <svg width="200" height="200" viewBox="0 0 100 100" fill="currentColor"><rect width="100" height="100" className="clip-diagonal"/></svg>
-        </motion.div>
-      </div>
-
+      <motion.a href="#about" aria-label="Défiler vers la suite" animate={{ y: [0, 7, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }} className="absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 text-mist-900 transition-colors hover:text-white sm:flex">
+        <span className="font-mono text-[9px] uppercase tracking-[0.2em]">Explorer PeggAI</span><ArrowDown size={14} />
+      </motion.a>
     </section>
   )
 }
