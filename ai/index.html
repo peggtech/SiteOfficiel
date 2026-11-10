@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="PeggAI est l’API d’intelligence artificielle de PeggTech pour le code, l’automatisation et les agents de développement." />
+    <meta name="keywords" content="PeggAI, API IA, intelligence artificielle, génération de code, agents développeur, FREDO-CODER, API OpenAI" />
+    <meta name="author" content="PeggTech" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#080812" />
+    <link rel="canonical" href="https://ai.peggtech.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="PeggAI" />
+    <meta property="og:title" content="PeggAI — L’intelligence pour construire plus vite" />
+    <meta property="og:description" content="Une API IA sécurisée pour le code, l’automatisation et les agents de développement." />
+    <meta property="og:url" content="https://ai.peggtech.com/" />
+    <meta property="og:image" content="https://ai.peggtech.com/logo.png" />
+    <meta property="og:image:alt" content="Logo PeggAI" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PeggAI — L’intelligence pour construire plus vite" />
+    <meta name="twitter:description" content="Une API IA sécurisée pour le code, l’automatisation et les agents de développement." />
+    <meta name="twitter:image" content="https://ai.peggtech.com/logo.png" />
+    <meta name="twitter:image:alt" content="Logo PeggAI" />
+    <title>PeggAI — API IA pour le code et l’automatisation</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://ai.peggtech.com/#organization",
+            "name": "PeggTech",
+            "url": "https://peggtech.com",
+            "logo": "https://ai.peggtech.com/logo.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ai.peggtech.com/#website",
+            "url": "https://ai.peggtech.com/",
+            "name": "PeggAI",
+            "description": "API d’intelligence artificielle pour le code, l’automatisation et les agents de développement.",
+            "inLanguage": "fr-FR",
+            "publisher": { "@id": "https://ai.peggtech.com/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://ai.peggtech.com/#application",
+            "name": "PeggAI",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://ai.peggtech.com/",
+            "description": "API IA compatible avec les usages de type OpenAI pour le code et l’automatisation.",
+            "creator": { "@id": "https://ai.peggtech.com/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "price": "8000",
+              "priceCurrency": "XOF",
+              "url": "https://ai.peggtech.com/#pricing"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://ai.peggtech.com/#faq",
+            "url": "https://ai.peggtech.com/#faq",
+            "inLanguage": "fr-FR",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Qu’est-ce que PeggAI ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "PeggAI est le service d’intelligence artificielle de PeggTech, orienté vers le développement logiciel, l’automatisation et l’intégration dans des applications." }
+              },
+              {
+                "@type": "Question",
+                "name": "Quel modèle utilisez-vous ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Le modèle prévu est FREDO-CODER 30 B, exécuté avec PeggAI sur notre infrastructure. Il est spécialisé dans la compréhension, la génération, la correction et le refactoring de code." }
+              },
+              {
+                "@type": "Question",
+                "name": "PeggAI est-il un chatbot ou une API ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "L’interface ai.peggtech.com permet d’échanger avec PeggAI, mais le produit central est l’API accessible sur api.peggtech.com, avec des endpoints compatibles avec les usages de type OpenAI." }
+              },
+              {
+                "@type": "Question",
+                "name": "Quels endpoints sont disponibles ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Les endpoints commerciaux prévus comprennent POST /v1/chat/completions pour les requêtes conversationnelles et GET /v1/models pour découvrir les modèles disponibles." }
+              },
+              {
+                "@type": "Question",
+                "name": "Comment fonctionne une clé API PeggAI ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Une clé au format PEGG_xxxxxxxxxxxxxxxxxxxxxxxxx authentifie votre application. Elle n’est pas stockée en clair : elle est hachée, avec un préfixe conservé pour son identification." }
+              },
+              {
+                "@type": "Question",
+                "name": "Quel est le prix de l’accès ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "L’offre actuellement définie est de 8 000 XOF pour 30 jours. L’accès dépend de la validité de l’abonnement, puis de l’état de la clé API." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
