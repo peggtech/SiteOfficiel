@@ -272,4 +272,96 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+  /**
+   * Présentation des projets avec la révélation verticale et l’inclinaison des cartes.
+   */
+  function initializeProjectCards() {
+    const categories = {
+      'filter-branding': { label: 'Identité de marque', tags: ['Identité visuelle', 'Direction artistique'] },
+      'filter-web': { label: 'Conception web', tags: ['Expérience utilisateur', 'Développement web'] },
+      'filter-print': { label: 'Conception imprimée', tags: ['Édition', 'Design graphique'] },
+      'filter-motion': { label: 'Animation', tags: ['Motion design', 'Création visuelle'] },
+    };
+    const descriptions = {
+      'Identité de marque': 'Une identité visuelle pensée pour rendre la marque claire, cohérente et reconnaissable sur chacun de ses supports.',
+      'Plateforme de commerce en ligne': 'Une boutique en ligne intuitive qui facilite la découverte des produits et accompagne chaque étape de l’achat.',
+      'Conception de magazine': 'Une mise en page éditoriale structurée où la typographie, les images et la hiérarchie servent le plaisir de lecture.',
+      'Graphisme animé': 'Des compositions animées qui attirent le regard et donnent du rythme aux messages de la marque.',
+      'Collection de logos': 'Un ensemble de signes visuels cohérents, conçus pour identifier la marque et se décliner sur ses différents supports.',
+      'Conception d’application mobile': 'Une expérience mobile fluide, construite autour des usages réels et des besoins de ses utilisateurs.',
+      'Conception d’emballage': 'Un emballage lisible et distinctif qui valorise le produit tout en respectant l’univers de la marque.',
+      'Animation de marque': 'Une identité mise en mouvement pour renforcer sa personnalité et créer des prises de parole plus vivantes.',
+    };
+
+    document.querySelectorAll('.portfolio .portfolio-card').forEach((card) => {
+      if (card.classList.contains('pegg-project-card')) return;
+      const item = card.closest('.portfolio-item');
+      const imageContainer = card.querySelector('.image-container');
+      const content = card.querySelector('.content');
+      const title = content?.querySelector('h3')?.textContent.trim();
+      if (!item || !imageContainer || !content || !title) return;
+
+      const categoryEntry = Object.entries(categories).find(([className]) => item.classList.contains(className));
+      const category = categoryEntry?.[1] ?? { label: 'Projet PeggTech', tags: ['Design', 'Solutions numériques'] };
+      const front = document.createElement('div');
+      front.className = 'pegg-project-front';
+      const categoryLabel = document.createElement('span');
+      categoryLabel.className = 'pegg-project-category';
+      categoryLabel.textContent = category.label;
+      front.append(categoryLabel, content);
+      imageContainer.append(front);
+
+      const reveal = document.createElement('div');
+      reveal.className = 'pegg-project-reveal';
+      const description = document.createElement('p');
+      description.className = 'pegg-project-description';
+      description.textContent = descriptions[title] ?? content.querySelector('p')?.textContent.trim() ?? '';
+      const tags = document.createElement('div');
+      tags.className = 'pegg-project-tags';
+      category.tags.forEach((tag) => {
+        const label = document.createElement('span');
+        label.textContent = tag;
+        tags.append(label);
+      });
+      const existingLink = card.querySelector('.details-link');
+      if (existingLink) {
+        const link = document.createElement('a');
+        link.className = 'pegg-project-link';
+        link.href = existingLink.href;
+        link.setAttribute('aria-label', `Voir le projet : ${title}`);
+        link.innerHTML = 'Voir le projet <i class="bi bi-arrow-right" aria-hidden="true"></i>';
+        reveal.append(description, tags, link);
+      } else {
+        reveal.append(description, tags);
+      }
+      card.append(reveal);
+      card.classList.add('pegg-project-card');
+      card.tabIndex = 0;
+      card.setAttribute('aria-label', `${title} — ${category.label}`);
+
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.setProperty('--project-rx', `${-y * 5}deg`);
+        card.style.setProperty('--project-ry', `${x * 5}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--project-rx', '0deg');
+        card.style.setProperty('--project-ry', '0deg');
+      });
+      card.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
+        if (window.matchMedia('(hover: none)').matches) card.classList.toggle('is-open');
+      });
+      card.addEventListener('focusin', () => card.classList.add('is-open'));
+      card.addEventListener('focusout', (event) => {
+        if (!card.contains(event.relatedTarget)) card.classList.remove('is-open');
+      });
+    });
+  }
+
+  initializeProjectCards();
+
 })();
