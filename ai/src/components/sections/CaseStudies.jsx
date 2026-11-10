@@ -97,11 +97,11 @@ export default function CaseStudies() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <ScrollReveal className="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
-            <p className="font-mono text-xs text-signal uppercase tracking-widest mb-4">Intégrations sélectionnées</p>
-            <h2 id="work-title" className="font-display text-5xl md:text-7xl font-bold tracking-tight">PeggAI en production.</h2>
+            <p className="font-mono text-xs text-signal uppercase tracking-widest mb-4">Des usages pour chacun</p>
+            <h2 id="work-title" className="font-display text-5xl md:text-7xl font-bold tracking-tight">L’IA au service de vos projets.</h2>
           </div>
           <a href="#integrations" className="text-mist-900 border border-white/10 hover:border-white/30 hover:text-white px-6 py-3 rounded-full text-sm transition-colors text-nowrap self-start md:self-auto" data-cursor="hover">
-            Voir les intégrations
+            Découvrir les usages
           </a>
         </ScrollReveal>
 

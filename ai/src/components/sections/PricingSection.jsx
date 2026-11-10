@@ -5,33 +5,33 @@ import ScrollReveal from '../ui/ScrollReveal'
 export default function PricingSection() {
   const plans = [
     {
-      name: 'Accès PeggAI',
-      price: '8 000 XOF',
-      desc: 'Accès au service pendant 30 jours',
-      features: ['API PeggAI sécurisée', 'FREDO-CODER 30 B', 'Clé au format PEGG_', 'Compatibilité type OpenAI', 'Journalisation des usages'],
-      timeline: '30 jours',
-      btnText: 'Activer l’accès',
+      name: 'Abonnement mensuel',
+      price: 'Mensuel',
+      desc: 'Un accès à PeggAI pendant la période souscrite',
+      features: ['Accès aux modèles proposés', 'Pas de facturation individuelle des tokens', 'Une plateforme centralisée', 'Pensé pour le grand public'],
+      timeline: 'Renouvelable chaque mois',
+      btnText: 'Découvrir PeggAI',
       btnClass: 'bg-signal text-white hover:shadow-[0_0_20px_rgba(12,99,249,0.3)]',
       borderClass: 'border-white/10'
     },
     {
-      name: 'Intégration produit',
-      price: 'API',
-      desc: 'Pour les applications et agents',
-      features: ['POST /v1/chat/completions', 'GET /v1/models', 'Validation d’abonnement', 'Suivi des tokens', 'Rate limiting', 'Support intégration'],
-      timeline: 'Selon usage',
-      btnText: 'Utiliser l’API',
+      name: 'Accès multi-modèles',
+      price: 'Plusieurs modèles',
+      desc: 'Des modèles pour des besoins variés',
+      features: ['Programmation et code', 'Rédaction et documents', 'Raisonnement et analyse', 'Apprentissage et productivité'],
+      timeline: 'Selon les modèles disponibles',
+      btnText: 'Explorer les usages',
       btnClass: 'bg-signal text-white hover:shadow-[0_0_20px_rgba(12,99,249,0.3)]',
       borderClass: 'border-signal/50',
       popular: true
     },
     {
-      name: 'Écosystème PeggTech',
-      price: 'Sur mesure',
-      desc: 'Pour les intégrations avancées',
-      features: ['Architecture Cloudflare + Caddy', 'API Express + Prisma', 'PeggAI privé', 'Observabilité des usages', 'Agents de développement', 'Accompagnement infrastructure'],
-      timeline: 'Selon architecture',
-      btnText: 'Parler intégration',
+      name: 'Infrastructure PeggTech',
+      price: 'Ollama + VPS',
+      desc: 'Une infrastructure dédiée à l’exécution des modèles',
+      features: ['Modèles hébergés sur un VPS', 'Exécution avec Ollama', 'Accès à distance', 'Plusieurs utilisateurs simultanés'],
+      timeline: 'Capacité liée aux ressources disponibles',
+      btnText: 'Découvrir l’infrastructure',
       btnClass: 'border border-neon text-neon hover:bg-neon hover:text-ink-950',
       borderClass: 'border-neon/30'
     }
@@ -42,8 +42,8 @@ export default function PricingSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <ScrollReveal className="text-center mb-20 md:mb-24">
           <p className="font-mono text-xs text-signal uppercase tracking-widest mb-4">Accès au service</p>
-          <h2 id="pricing-title" className="font-display text-5xl md:text-6xl font-bold tracking-tight mb-6">Une IA accessible.<br/>Une API maîtrisée.</h2>
-          <p className="text-mist-900 max-w-lg mx-auto">L’offre actuellement définie est de 8 000 XOF pour 30 jours. L’accès dépend de l’abonnement actif et de la validité de votre clé API.</p>
+          <h2 id="pricing-title" className="font-display text-5xl md:text-6xl font-bold tracking-tight mb-6">Une IA accessible.<br/>Un accès prévisible.</h2>
+          <p className="text-mist-900 max-w-lg mx-auto">PeggAI repose sur un abonnement mensuel sans facturation individuelle des tokens. Les tarifs et les formules sont à consulter auprès de PeggTech.</p>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
@@ -83,7 +83,7 @@ export default function PricingSection() {
                 </MagneticButton>
                 
                 <p className="font-mono text-[10px] text-mist-900 text-center mt-6">
-                  Aucun frais caché. Annulation à tout moment.
+                  La capacité du service dépend des ressources de l’infrastructure.
                 </p>
               </div>
             </ScrollReveal>

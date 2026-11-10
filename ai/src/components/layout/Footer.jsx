@@ -16,7 +16,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-mist-900 text-sm mb-8 leading-relaxed max-w-xs">
-              Une intelligence pour le code.<br/>Une API pour vos applications.
+              L’IA sans compteur de tokens.<br/>Une solution de PeggTech.
             </p>
             <div className="flex gap-4 text-mist-900">
               <a href="#" className="hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/5"><Linkedin size={20} /></a>
@@ -30,11 +30,11 @@ export default function Footer() {
           <div className="col-span-1">
             <h4 className="font-mono text-xs text-signal uppercase tracking-widest mb-6">PeggAI</h4>
             <ul className="flex flex-col gap-4 text-sm text-mist-500">
-              <li><a href="#services" className="hover:text-white transition-colors" data-cursor="text">API PeggAI</a></li>
+              <li><a href="#services" className="hover:text-white transition-colors" data-cursor="text">La plateforme</a></li>
               <li><a href="#process" className="hover:text-white transition-colors" data-cursor="text">Architecture</a></li>
               <li><a href="#work" className="hover:text-white transition-colors" data-cursor="text">Intégrations</a></li>
               <li><a href="#pricing" className="hover:text-white transition-colors" data-cursor="text">Abonnement</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors" data-cursor="text">FAQ technique</a></li>
+              <li><a href="#faq" className="hover:text-white transition-colors" data-cursor="text">Questions fréquentes</a></li>
             </ul>
           </div>
 
@@ -55,10 +55,10 @@ export default function Footer() {
             <h4 className="font-mono text-xs text-signal uppercase tracking-widest mb-6">Domaines</h4>
             <div className="flex flex-col gap-4 text-sm text-mist-500">
               <a href="https://ai.peggtech.com" className="hover:text-white transition-colors" data-cursor="hover">ai.peggtech.com</a>
-              <a href="https://api.peggtech.com" className="hover:text-white transition-colors" data-cursor="hover">api.peggtech.com</a>
+              <a href="https://peggtech.com" className="hover:text-white transition-colors" data-cursor="hover">peggtech.com</a>
               <p className="mt-4 text-mist-700 leading-relaxed">
                 Interface PeggAI<br/>
-                API PeggAI · Infrastructure PeggTech
+                Modèles Ollama · VPS PeggTech
               </p>
               <a href="#process" className="text-signal hover:underline mt-2 inline-block" data-cursor="hover">Voir l’architecture →</a>
             </div>

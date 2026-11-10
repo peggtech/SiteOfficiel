@@ -3,11 +3,11 @@ import ScrollReveal from '../ui/ScrollReveal'
 
 export default function TechStack() {
   const stack = [
-    { cat: 'Interface', items: ['React', 'Next.js', 'TypeScript', 'Framer Motion', 'Three.js'] },
-    { cat: 'Serveur', items: ['Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Redis'] },
-    { cat: 'Cloud', items: ['AWS', 'Vercel', 'Docker', 'Kubernetes'] },
-    { cat: 'Développement', items: ['SDK', 'REST', 'JSON', 'OpenAPI'] },
-    { cat: 'IA/ML', items: ['OpenAI', 'Langchain', 'Pinecone', 'HuggingFace'] }
+    { cat: 'Exécution', items: ['Ollama', 'Modèles auto-hébergés'] },
+    { cat: 'Infrastructure', items: ['VPS PeggTech', 'Accès à distance'] },
+    { cat: 'Accès', items: ['Abonnement mensuel', 'Sans facturation au token'] },
+    { cat: 'Utilisateurs', items: ['Accès simultané', 'Plateforme centralisée'] },
+    { cat: 'Usages', items: ['Programmation', 'Rédaction', 'Apprentissage', 'Productivité'] }
   ]
 
   return (

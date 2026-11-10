@@ -3,12 +3,12 @@ import ScrollReveal from '../ui/ScrollReveal'
 
 export default function StatsSection() {
   const stats = [
-    { num: 30, label: 'Milliards de paramètres', suffix: 'B' },
-    { num: 2, label: 'Endpoints principaux', suffix: '' },
-    { num: 8000, label: 'XOF pour 30 jours', suffix: '' },
-    { num: 11434, label: 'Port PeggAI privé', suffix: '' },
-    { num: 1, label: 'API pour vos applications', suffix: '' },
-    { num: 0, label: 'Exposition directe de PeggAI', suffix: '' }
+    { display: '+', label: 'modèles Ollama hébergés sur VPS' },
+    { num: 1, label: 'abonnement mensuel', suffix: '' },
+    { num: 0, label: 'facturation individuelle des tokens', suffix: '' },
+    { display: '+', label: 'utilisateurs simultanés' },
+    { num: 5, label: 'profils d’utilisateurs cités', suffix: '' },
+    { num: 1, label: 'plateforme développée par PeggTech', suffix: '' }
   ]
 
   return (
@@ -19,12 +19,14 @@ export default function StatsSection() {
           {stats.map((stat, i) => (
             <ScrollReveal key={i} delay={i * 0.1} className="flex flex-col items-start xl:items-center">
               <div className="font-display text-6xl md:text-8xl font-bold tracking-tighter tabular-nums">
-                <AnimatedCounter 
-                  end={stat.num} 
-                  prefix={stat.prefix} 
-                  suffix={stat.suffix} 
-                  decimals={stat.decimals} 
-                />
+                {stat.display ?? (
+                  <AnimatedCounter
+                    end={stat.num}
+                    prefix={stat.prefix}
+                    suffix={stat.suffix}
+                    decimals={stat.decimals}
+                  />
+                )}
               </div>
               <p className="font-mono text-xs md:text-sm uppercase tracking-widest mt-2 md:mt-4 opacity-80 font-semibold text-wrap">
                 {stat.label}

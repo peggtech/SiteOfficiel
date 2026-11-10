@@ -2,7 +2,6 @@ import { useRef, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import MagneticButton from '../ui/MagneticButton'
-import AnimatedCounter from '../ui/AnimatedCounter'
 
 export default function Hero() {
   const containerRef = useRef(null)
@@ -28,8 +27,8 @@ export default function Hero() {
   }, [])
 
   const line1 = "L’intelligence".split(' ')
-  const line2 = "pour construire".split(' ')
-  const line3 = "plus vite.".split(' ')
+  const line2 = "accessible".split(' ')
+  const line3 = "autrement.".split(' ')
   
   let wordIndex = 0
 
@@ -78,7 +77,7 @@ export default function Hero() {
           className="font-body text-mist-900 text-lg md:text-xl max-w-lg mb-12 leading-relaxed"
           data-cursor="text"
         >
-          PeggAI est le service d’intelligence artificielle de PeggTech : une API sécurisée, pensée pour le code, l’automatisation et les agents de développement.
+          PeggAI est la plateforme d’intelligence artificielle de PeggTech. Un abonnement mensuel donne accès à plusieurs modèles hébergés sur notre infrastructure, sans facturation individuelle des tokens.
         </motion.p>
 
         {/* Buttons */}
@@ -89,10 +88,10 @@ export default function Hero() {
           className="flex flex-wrap items-center gap-6"
         >
           <MagneticButton className="bg-signal text-white font-display font-medium px-8 py-4 rounded-full text-lg hover:shadow-[0_0_30px_rgba(12,99,249,0.35)] transition-all">
-            Découvrir l’API
+            Découvrir PeggAI
           </MagneticButton>
           <button className="border border-white/20 text-mist-900 hover:text-white hover:border-white/40 hover:bg-white/5 font-display font-medium px-8 py-4 rounded-full text-lg transition-all" data-cursor="hover">
-            Voir l’architecture
+            Comprendre notre approche
           </button>
         </motion.div>
 
@@ -107,15 +106,15 @@ export default function Hero() {
         <svg viewBox="0 0 100 100" width="100" height="100">
           <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" />
           <text className="font-mono text-[9.5px] fill-white tracking-widest uppercase">
-            <textPath href="#circlePath">PEGGAI · API · FREDO-CODER 30 B · PEGGAI · API · FREDO-CODER 30 B · </textPath>
+            <textPath href="#circlePath">PEGGAI · MODÈLES IA · ABONNEMENT · PEGGAI · MODÈLES IA · ABONNEMENT · </textPath>
           </text>
         </svg>
       </motion.div>
 
       <div className="absolute bottom-8 right-6 md:right-12 z-20 hidden sm:block text-right">
         <div className="font-display flex flex-col gap-1 items-end text-white/80">
-          <span className="text-3xl text-signal"><AnimatedCounter end={30} suffix="B" /></span>
-          <span className="font-mono text-xs text-mist-900 tracking-wider">Paramètres du modèle</span>
+          <span className="text-3xl text-signal">Plusieurs</span>
+          <span className="font-mono text-xs text-mist-900 tracking-wider">modèles d’intelligence artificielle</span>
         </div>
       </div>
 

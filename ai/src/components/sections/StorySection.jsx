@@ -4,23 +4,23 @@ export default function StorySection() {
   const chapters = [
     {
       num: '01',
-      title: 'PeggAI transforme une requête en capacité logicielle.',
-      p1: 'Un utilisateur ou une application envoie une demande à PeggAI. L’API authentifie la requête, vérifie l’accès et transmet le contexte au modèle.',
-      p2: 'FREDO-CODER 30 B génère ensuite une réponse orientée développement : code, explication, correction, refactoring ou assistance à un agent.',
+      title: 'L’intelligence artificielle accessible autrement.',
+      p1: 'PeggAI est une plateforme développée par PeggTech pour rendre plusieurs modèles d’intelligence artificielle accessibles au même endroit.',
+      p2: 'Elle s’adresse aux développeurs, aux étudiants, aux entrepreneurs, aux professionnels, aux enseignants et à toute personne qui souhaite apprendre, créer ou avancer dans ses projets.',
       align: 'left'
     },
     {
       num: '02',
-      title: 'Une intelligence accessible comme un véritable service.',
-      p1: 'PeggAI n’est pas seulement une page de chat. Son cœur est une API que vos applications, vos outils et vos agents peuvent consommer avec une clé API.',
-      p2: 'L’expérience ai.peggtech.com ouvre la porte. api.peggtech.com fournit l’infrastructure pour intégrer cette intelligence dans vos propres produits.',
+      title: 'Un abonnement mensuel, sans compteur de tokens.',
+      p1: 'Avec certains services facturés à l’utilisation, le coût augmente avec le nombre de tokens consommés et des crédits supplémentaires peuvent être nécessaires.',
+      p2: 'PeggAI adopte une autre approche : l’utilisateur choisit un abonnement mensuel et accède aux modèles proposés pendant sa période d’abonnement, sans acheter des tokens à chaque requête.',
       align: 'right'
     },
     {
       num: '03',
-      title: 'Votre propre infrastructure IA, protégée par PeggTech.',
-      p1: 'Cloudflare et Caddy exposent uniquement le chemin HTTPS public. Express et Prisma gèrent l’API, les clients, les abonnements, les clés et les usages.',
-      p2: 'PeggAI reste privé sur le port 11434. Cette séparation garde FREDO-CODER 30 B derrière l’API et permet de contrôler chaque accès au service.',
+      title: 'Des modèles Ollama hébergés sur une infrastructure dédiée.',
+      p1: 'Les modèles proposés par PeggAI sont exécutés avec Ollama sur un serveur privé virtuel (VPS), qui fournit les ressources de calcul et les rend accessibles à distance.',
+      p2: 'Cette infrastructure permet à PeggTech d’organiser plusieurs modèles et de maîtriser leur environnement d’exécution. La disponibilité et la capacité dépendent des ressources et de la configuration du serveur.',
       align: 'center'
     }
   ]
@@ -75,7 +75,7 @@ export default function StorySection() {
                 {chapter.align === 'center' && (
                   <div className="mt-12">
                     <a href="#team" className="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-signal hover:text-white transition-colors" data-cursor="hover">
-                      Comprendre l’architecture →
+                      Découvrir la vision PeggAI →
                     </a>
                   </div>
                 )}

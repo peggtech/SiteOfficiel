@@ -5,11 +5,11 @@ import MagneticButton from '../ui/MagneticButton'
 
 export default function TestimonialsCarousel() {
   const testimonials = [
-    { quote: "Une API IA qui comprend réellement les contraintes du développement logiciel.", author: "Promesse", company: "PeggAI" },
-    { quote: "De la requête authentifiée à la réponse générée, chaque étape reste contrôlable.", author: "Architecture", company: "PeggTech" },
-    { quote: "Le moteur IA de nos agents de développement, sans exposer directement PeggAI.", author: "Sécurité", company: "Infrastructure PeggAI" },
-    { quote: "Une intégration compatible avec les outils que les développeurs utilisent déjà.", author: "Intégration", company: "API PeggAI" },
-    { quote: "PeggAI va au-delà du chatbot : c’est une infrastructure que les logiciels peuvent consommer.", author: "Vision", company: "PeggAI" }
+    { quote: "L’intelligence artificielle accessible autrement.", author: "La vision", company: "PeggAI par PeggTech" },
+    { quote: "Un abonnement mensuel, sans facturation individuelle des tokens.", author: "Le modèle d’accès", company: "PeggAI" },
+    { quote: "Plusieurs modèles Ollama hébergés sur une infrastructure dédiée.", author: "La technologie", company: "VPS PeggTech" },
+    { quote: "Apprendre, créer, développer et entreprendre avec l’intelligence artificielle.", author: "La mission", company: "PeggAI" },
+    { quote: "L’IA sans compteur de tokens.", author: "La promesse", company: "Une solution de PeggTech" }
   ]
 
   const [currentIndex, setCurrentIndex] = useState(0)

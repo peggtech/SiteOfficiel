@@ -14,12 +14,12 @@ export default function ProcessTimeline() {
   const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   const steps = [
-    { title: "1. La requête arrive", tagline: "Votre application appelle PeggAI", desc: "Un utilisateur, un agent ou une application envoie une requête HTTPS à api.peggtech.com avec une clé API PeggAI.", duration: "Entrée" },
-    { title: "2. L’API authentifie", tagline: "L’accès est vérifié avant le modèle", desc: "PeggAI valide la clé, l’identité du client, l’abonnement actif et les paramètres de la requête avant de poursuivre.", duration: "Contrôle" },
-    { title: "3. Le contexte est transmis", tagline: "Le modèle reçoit une demande propre", desc: "L’API prépare la requête et la transmet à PeggAI, qui exécute FREDO-CODER 30 B sur l’infrastructure privée.", duration: "Traitement" },
-    { title: "4. FREDO-CODER génère", tagline: "Le code devient une réponse", desc: "Le modèle comprend le code, génère une implémentation, explique une erreur ou propose un refactoring adapté au contexte.", duration: "Inférence" },
-    { title: "5. La réponse revient", tagline: "Une réponse structurée pour votre outil", desc: "PeggAI renvoie la réponse via l’API dans un format exploitable par votre application, votre agent ou votre environnement de développement.", duration: "Sortie" },
-    { title: "6. L’usage est enregistré", tagline: "Chaque appel reste observable", desc: "Endpoint, méthode, modèle, code HTTP, tokens, adresse IP, user-agent et clé utilisée peuvent être journalisés pour piloter le service.", duration: "Suivi" }
+    { title: "1. Choisissez votre abonnement", tagline: "Un budget mensuel prévisible", desc: "L’utilisateur souscrit à une formule mensuelle pour accéder à la plateforme PeggAI pendant sa période d’abonnement.", duration: "Abonnement" },
+    { title: "2. Accédez à PeggAI", tagline: "Une plateforme centralisée", desc: "Depuis ai.peggtech.com, les utilisateurs retrouvent les modèles proposés par PeggTech dans un même environnement.", duration: "Accès" },
+    { title: "3. Choisissez un modèle", tagline: "Plusieurs modèles selon les besoins", desc: "Les modèles disponibles peuvent répondre à des usages variés : programmation, rédaction, raisonnement, apprentissage et productivité.", duration: "Choix" },
+    { title: "4. Utilisez l’intelligence artificielle", tagline: "Apprenez, créez et avancez", desc: "Développeurs, étudiants, entrepreneurs, professionnels et enseignants peuvent solliciter les modèles pour leurs activités et leurs projets.", duration: "Utilisation" },
+    { title: "5. PeggAI traite la demande", tagline: "Ollama exécute les modèles", desc: "Les modèles sont hébergés sur le VPS de PeggTech et exécutés avec Ollama. Plusieurs utilisateurs peuvent accéder au service simultanément.", duration: "Traitement" },
+    { title: "6. Continuez pendant l’abonnement", tagline: "Sans achat individuel de tokens", desc: "L’accès aux modèles proposés ne repose pas sur l’achat répété de crédits de tokens. La capacité réelle dépend des ressources disponibles sur l’infrastructure.", duration: "Accès mensuel" }
   ]
 
   const StepItem = ({ step, index }) => {

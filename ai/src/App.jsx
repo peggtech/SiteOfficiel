@@ -7,10 +7,12 @@ import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import LogoCloud from './components/sections/LogoCloud'
 import StorySection from './components/sections/StorySection'
+import AccessModelSection from './components/sections/AccessModelSection'
 import ServicesGrid from './components/sections/ServicesGrid'
 import ProcessTimeline from './components/sections/ProcessTimeline'
 import CaseStudies from './components/sections/CaseStudies'
 import StatsSection from './components/sections/StatsSection'
+import AudienceSection from './components/sections/AudienceSection'
 import TeamSection from './components/sections/TeamSection'
 import TestimonialsCarousel from './components/sections/TestimonialsCarousel'
 import TechStack from './components/sections/TechStack'
@@ -33,10 +35,12 @@ export default function App() {
           <Hero />
           <LogoCloud />
           <StorySection />
+          <AccessModelSection />
           <ServicesGrid />
           <ProcessTimeline />
           <CaseStudies />
           <StatsSection />
+          <AudienceSection />
           <TeamSection />
           <TestimonialsCarousel />
           <TechStack />

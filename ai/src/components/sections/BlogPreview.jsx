@@ -2,9 +2,9 @@ import ScrollReveal from '../ui/ScrollReveal'
 
 export default function BlogPreview() {
   const posts = [
-    { title: 'De la requête à la réponse : comprendre le flux PeggAI', cat: 'Architecture API', readTime: '7 min', date: 'Guide' },
-    { title: 'Pourquoi FREDO-CODER 30 B est adapté aux agents développeur', cat: 'Modèle IA', readTime: '5 min', date: 'Technique' },
-    { title: 'Protéger PeggAI : construire une API IA sans exposer le moteur', cat: 'Sécurité', readTime: '9 min', date: 'Infrastructure' }
+    { title: 'Tokens : comprendre la facturation à l’utilisation', cat: 'Comprendre l’IA', readTime: 'Guide', date: 'PeggAI' },
+    { title: 'Ollama et VPS : héberger des modèles d’intelligence artificielle', cat: 'Infrastructure', readTime: 'Guide', date: 'PeggAI' },
+    { title: 'Étudier, créer et entreprendre avec plusieurs modèles d’IA', cat: 'Usages', readTime: 'Guide', date: 'PeggAI' }
   ]
 
   return (
@@ -17,7 +17,7 @@ export default function BlogPreview() {
             <h2 id="blog-title" className="font-display text-5xl md:text-6xl font-bold tracking-tight">Comprendre l’infrastructure.</h2>
           </div>
           <a href="#" className="font-mono text-sm text-mist-900 hover:text-white transition-colors border-b border-transparent hover:border-white pb-1 group" data-cursor="hover">
-            Voir la documentation <span className="text-signal inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
+            Découvrir PeggAI <span className="text-signal inline-block group-hover:translate-x-1 transition-transform">&rarr;</span>
           </a>
         </ScrollReveal>
 

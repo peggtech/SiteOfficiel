@@ -31,7 +31,7 @@ export default function CTASection() {
           viewport={{ once: true }}
           className="font-mono text-xs text-mist-900 uppercase tracking-widest mb-8"
         >
-          Prêt à brancher votre application sur PeggAI ?
+          L’intelligence artificielle accessible autrement.
         </motion.p>
 
         <motion.h2 
@@ -54,7 +54,7 @@ export default function CTASection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-mist-500 font-body text-xl md:text-2xl mb-16 max-w-xl"
         >
-          Obtenez une clé API, connectez votre application à api.peggtech.com et donnez à vos outils l’intelligence de FREDO-CODER 30 B.
+          Accédez à plusieurs modèles d’IA hébergés sur l’infrastructure PeggTech, avec un abonnement mensuel et sans facturation individuelle des tokens.
         </motion.p>
 
         <motion.div
@@ -66,14 +66,14 @@ export default function CTASection() {
         >
           <MagneticButton className="px-12 py-6 text-xl md:text-2xl font-display font-medium bg-signal text-white rounded-full hover:shadow-[0_0_40px_rgba(12,99,249,0.35)] transition-all group overflow-hidden relative">
             <span className="relative z-10 flex items-center gap-3">
-              Commencer avec PeggAI
+              Découvrir PeggAI
               <motion.span animate={{ x: [0, 5, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>&rarr;</motion.span>
             </span>
             <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity z-0"></div>
           </MagneticButton>
 
-          <a href="https://api.peggtech.com" className="font-mono text-sm text-mist-700 hover:text-white transition-colors pb-1 border-b border-white/20 hover:border-white mt-4" data-cursor="text">
-            Consulter api.peggtech.com
+          <a href="https://ai.peggtech.com" className="font-mono text-sm text-mist-700 hover:text-white transition-colors pb-1 border-b border-white/20 hover:border-white mt-4" data-cursor="text">
+            ai.peggtech.com · Une solution de PeggTech
           </a>
         </motion.div>
 
@@ -89,7 +89,7 @@ export default function CTASection() {
               <div key={i} className={`w-10 h-10 rounded-full border-2 border-ink-950 bg-gradient-to-br ${i%2===0 ? 'from-ink-700 to-ink-900' : 'from-signal/20 to-ink-800'}`}></div>
             ))}
           </div>
-          <p className="font-mono text-xs text-mist-900">Une API IA pensée pour les développeurs, les agents et les applications.</p>
+          <p className="font-mono text-xs text-mist-900">L’IA sans compteur de tokens. Une solution de PeggTech — Innover. Développer. Performer.</p>
         </motion.div>
 
       </div>

@@ -10,7 +10,7 @@ export default function ServicesGrid() {
         
         <ScrollReveal delay={0.1}>
           <p className="font-mono text-xs text-signal uppercase tracking-widest mb-4">Nos expertises</p>
-          <h2 id="services-title" className="font-display text-5xl md:text-7xl font-bold mb-16 tracking-tight">Une API pour construire.<br/>Une infrastructure pour durer.</h2>
+          <h2 id="services-title" className="font-display text-5xl md:text-7xl font-bold mb-16 tracking-tight">Plusieurs modèles.<br/>Un accès plus prévisible.</h2>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[minmax(280px,auto)]">
