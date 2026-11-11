@@ -770,6 +770,36 @@ border-right: 1px solid #171717;
   display: block;
   padding: 10px;
 }
+#pricing ul.pricing li.offer-feature-heading {
+  padding: 13px 8px 8px;
+  border-bottom: 1px solid #d5dce5;
+  color: #132747;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+#pricing ul.pricing li.offer-feature-heading i {
+  width: 19px;
+  color: #132747;
+}
+#pricing ul.pricing li.offer-feature {
+  position: relative;
+  padding: 6px 8px 6px 25px;
+  color: #253651;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: none;
+}
+#pricing ul.pricing li.offer-feature > .fa-check {
+  position: absolute;
+  top: 10px;
+  left: 7px;
+  color: #06a83a;
+}
+#pricing ul.pricing li.offer-feature strong {
+  color: #ed6a00;
+}
 #pricing ul.pricing li.plan-header {
   background: #222222; 
   margin: -15px -15px 10px;
