@@ -5646,3 +5646,19 @@ html.not-found-document .not-found-main {
     transition: none;
   }
 }
+/* États animés du formulaire de contact */
+.contact-form .loading, .contact-form .error-message, .contact-form .sent-message {
+  border-radius: 12px;
+  animation: contact-status-in 240ms ease both;
+}
+.contact-form.is-sending .send-button {
+  opacity: .72;
+  cursor: progress;
+}
+.contact-form .send-button:disabled {
+  transform: scale(.98);
+}
+@keyframes contact-status-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

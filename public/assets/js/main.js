@@ -48,6 +48,49 @@
 
   });
 
+  const contactForm = document.querySelector('#contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const loading = contactForm.querySelector('.loading');
+      const error = contactForm.querySelector('.error-message');
+      const sent = contactForm.querySelector('.sent-message');
+      const button = contactForm.querySelector('[type="submit"]');
+      const payload = Object.fromEntries(new FormData(contactForm).entries());
+
+      loading?.classList.add('d-block');
+      error?.classList.remove('d-block');
+      sent?.classList.remove('d-block');
+      contactForm.classList.add('is-sending');
+      contactForm.setAttribute('aria-busy', 'true');
+      if (button) button.disabled = true;
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Le message n’a pas pu être envoyé. Réessayez dans un instant.');
+
+        contactForm.reset();
+        contactForm.classList.remove('is-sending');
+        contactForm.classList.add('is-sent');
+        if (sent) sent.textContent = 'Votre message est envoyé. Un e-mail de confirmation vient de vous être adressé.';
+        sent?.classList.add('d-block');
+      } catch (submissionError) {
+        if (error) error.textContent = submissionError.message || 'Une erreur est survenue. Réessayez ou écrivez à contact@peggtech.com.';
+        error?.classList.add('d-block');
+      } finally {
+        loading?.classList.remove('d-block');
+        contactForm.classList.remove('is-sending');
+        contactForm.removeAttribute('aria-busy');
+        if (button) button.disabled = false;
+      }
+    });
+  }
+
   /**
    * Défile vers les sections sans afficher leur identifiant dans l’adresse.
    */

@@ -13,7 +13,7 @@
       ]
     },
     {
-      "src": "/api/(assistant|transcribe|appointments)",
+      "src": "/api/(assistant|transcribe|appointments|contact)",
       "dest": "/api/$1.js",
       "methods": ["POST"],
       "missing": [

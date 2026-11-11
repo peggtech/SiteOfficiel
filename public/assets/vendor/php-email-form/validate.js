@@ -10,6 +10,7 @@
 
   forms.forEach( function(e) {
     e.addEventListener('submit', function(event) {
+      if (this.id === 'contact-form') return;
       event.preventDefault();
 
       let thisForm = this;
