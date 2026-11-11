@@ -155,7 +155,11 @@
       mirror: false
     });
   }
-  window.addEventListener('load', aosInit);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', aosInit, { once: true });
+  } else {
+    aosInit();
+  }
 
   /**
    * Initialisation des compteurs animés
@@ -179,7 +183,11 @@
     });
   }
 
-  window.addEventListener("load", initSwiper);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSwiper, { once: true });
+  } else {
+    initSwiper();
+  }
 
   /**
    * Ouverture et fermeture des questions fréquentes
@@ -205,14 +213,20 @@
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
+    const isotopeContainer = isotopeItem.querySelector('.isotope-container');
+    const initIsotope = new Isotope(isotopeContainer, {
+      itemSelector: '.isotope-item',
+      layoutMode: layout,
+      filter: filter,
+      sortBy: sort
+    });
+
+    // Les images différées ne doivent pas bloquer l’affichage initial du portfolio.
+    isotopeContainer.querySelectorAll('img').forEach(function(image) {
+      if (!image.complete) {
+        image.addEventListener('load', function() { initIsotope.layout(); }, { once: true });
+        image.addEventListener('error', function() { initIsotope.layout(); }, { once: true });
+      }
     });
 
     isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {

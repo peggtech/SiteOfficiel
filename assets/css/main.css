@@ -2504,29 +2504,10 @@ section,
 # Pricing Section
 --------------------------------------------------------------*/
 .pricing .pricing-item {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface-color, #fff);
-  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 82%);
-  box-shadow: 0 14px 40px rgba(26, 22, 18, 0.07);
-  padding: 34px 30px 30px;
+  background-color: color-mix(in srgb, var(--accent-color), transparent 96%);
+  padding: 40px 40px;
   height: 100%;
-  border-radius: 18px;
-  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-}
-
-.pricing .pricing-item:hover {
-  transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--accent-color), transparent 55%);
-  box-shadow: 0 22px 52px rgba(26, 22, 18, 0.12);
-}
-
-.pricing .pricing-kicker {
-  color: var(--accent-color);
-  font: 700 11px/1.4 var(--font-monospace, monospace);
-  letter-spacing: .1em;
-  margin-bottom: 12px;
-  text-transform: uppercase;
+  border-radius: 15px;
 }
 
 .pricing h3 {
@@ -2555,8 +2536,6 @@ section,
 
 .pricing .description {
   font-size: 14px;
-  line-height: 1.7;
-  min-height: 72px;
 }
 
 .pricing .cta-btn {
@@ -2570,13 +2549,9 @@ section,
   font-weight: 500;
   font-family: var(--heading-font);
   transition: 0.3s;
-  margin-top: auto;
-  margin-bottom: 0;
-  border-radius: 7px;
+  margin-top: 20px;
+  margin-bottom: 6px;
 }
-
-.pricing .cta-btn i { margin-left: 8px; transition: transform .2s ease; }
-.pricing .cta-btn:hover i { transform: translateX(4px); }
 
 .pricing .cta-btn:hover {
   background: var(--accent-color);
@@ -2622,8 +2597,6 @@ section,
 
 .pricing .featured {
   position: relative;
-  border-color: color-mix(in srgb, var(--accent-color), transparent 40%);
-  box-shadow: 0 18px 48px color-mix(in srgb, var(--accent-color), transparent 84%);
 }
 
 .pricing .featured .popular {
@@ -3071,6 +3044,26 @@ section,
   transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 500ms ease;
 }
 
+.portfolio .portfolio-item.filter-ai .image-container {
+  background: #080a18;
+}
+
+.portfolio .portfolio-item.filter-ai img.portfolio-brand-mark {
+  object-fit: contain;
+  padding: 10%;
+  background: #080a18;
+}
+
+.portfolio .portfolio-item.filter-web .image-container {
+  background: #fff;
+}
+
+.portfolio .portfolio-item.filter-web img.portfolio-brand-mark {
+  object-fit: contain;
+  padding: 18%;
+  background: #fff;
+}
+
 .portfolio .pegg-project-card:hover .image-container img,
 .portfolio .pegg-project-card.is-open .image-container img {
   transform: scale(1.055);
@@ -3186,7 +3179,6 @@ section,
   .portfolio .pegg-project-reveal { padding: 20px; }
   .portfolio .pegg-project-description { margin-bottom: 14px; font-size: 14px; }
   .portfolio .pegg-project-tags { gap: 6px; margin-bottom: 16px; }
-  .pricing .description { min-height: 0; }
 }
 
 @media (hover: none) {
@@ -4941,8 +4933,7 @@ section,
   background: linear-gradient(165deg, #344a7a 0%, #26365e 58%, #17223f 100%);
 }
 
-.blog-cover-label,
-.blog-cover-foot {
+.blog-cover-label {
   position: relative;
   z-index: 1;
   color: rgba(255, 255, 255, 0.55);
@@ -4999,19 +4990,6 @@ section,
   letter-spacing: -0.035em;
   line-height: 1.18;
   text-wrap: balance;
-}
-
-.blog-cover-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.55rem;
-}
-
-.blog-cover-foot b {
-  color: rgba(255, 255, 255, 0.52);
-  font-size: 0.85rem;
 }
 
 .swiper-slide-active .blog-cover {
