@@ -3032,6 +3032,19 @@ section,
   background: #101114;
 }
 
+.portfolio .portfolio-item.filter-ai .image-container { background: #080a18; }
+.portfolio .portfolio-item.filter-ai img.portfolio-brand-mark {
+  object-fit: contain;
+  padding: 10%;
+  background: #080a18;
+}
+.portfolio .portfolio-item.filter-web .image-container { background: #fff; }
+.portfolio .portfolio-item.filter-web img.portfolio-brand-mark {
+  object-fit: contain;
+  padding: 18%;
+  background: #fff;
+}
+
 .portfolio .pegg-project-card .image-container::after {
   position: absolute;
   inset: 0;

@@ -277,20 +277,10 @@
    */
   function initializeProjectCards() {
     const categories = {
-      'filter-branding': { label: 'Identité de marque', tags: ['Identité visuelle', 'Direction artistique'] },
-      'filter-web': { label: 'Conception web', tags: ['Expérience utilisateur', 'Développement web'] },
-      'filter-print': { label: 'Conception imprimée', tags: ['Édition', 'Design graphique'] },
-      'filter-motion': { label: 'Animation', tags: ['Motion design', 'Création visuelle'] },
-    };
-    const descriptions = {
-      'Identité de marque': 'Une identité visuelle pensée pour rendre la marque claire, cohérente et reconnaissable sur chacun de ses supports.',
-      'Plateforme de commerce en ligne': 'Une boutique en ligne intuitive qui facilite la découverte des produits et accompagne chaque étape de l’achat.',
-      'Conception de magazine': 'Une mise en page éditoriale structurée où la typographie, les images et la hiérarchie servent le plaisir de lecture.',
-      'Graphisme animé': 'Des compositions animées qui attirent le regard et donnent du rythme aux messages de la marque.',
-      'Collection de logos': 'Un ensemble de signes visuels cohérents, conçus pour identifier la marque et se décliner sur ses différents supports.',
-      'Conception d’application mobile': 'Une expérience mobile fluide, construite autour des usages réels et des besoins de ses utilisateurs.',
-      'Conception d’emballage': 'Un emballage lisible et distinctif qui valorise le produit tout en respectant l’univers de la marque.',
-      'Animation de marque': 'Une identité mise en mouvement pour renforcer sa personnalité et créer des prises de parole plus vivantes.',
+      'filter-communication': { label: 'Application mobile', tags: ['Messagerie sécurisée', 'Appels vidéo'] },
+      'filter-ai': { label: 'Intelligence artificielle', tags: ['Agent de programmation', 'TypeScript'] },
+      'filter-web': { label: 'Site communautaire', tags: ['Événements', 'Ressources en ligne'] },
+      'filter-ecommerce': { label: 'Commerce en ligne', tags: ['Produits locaux', 'Boutique naturelle'] },
     };
 
     document.querySelectorAll('.portfolio .portfolio-card').forEach((card) => {
@@ -315,7 +305,7 @@
       reveal.className = 'pegg-project-reveal';
       const description = document.createElement('p');
       description.className = 'pegg-project-description';
-      description.textContent = descriptions[title] ?? content.querySelector('p')?.textContent.trim() ?? '';
+      description.textContent = card.dataset.description ?? content.querySelector('p')?.textContent.trim() ?? '';
       const tags = document.createElement('div');
       tags.className = 'pegg-project-tags';
       category.tags.forEach((tag) => {
