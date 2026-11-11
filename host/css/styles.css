@@ -1136,26 +1136,32 @@ padding: 7px 0 0;
 }
 
 #main-contact-form .host-contact-status {
-  display: none;
   margin: 12px 0;
   padding: 12px 15px;
   border-radius: 6px;
   animation: host-contact-status-in .24s ease-out both;
 }
 
-#main-contact-form .loading.d-block {
+#main-contact-form .host-contact-status[hidden] {
+  display: none !important;
+}
+
+#main-contact-form .loading:not([hidden]) {
+  display: block;
   display: block;
   color: #46515a;
   background: #f3f6f8;
 }
 
-#main-contact-form .error-message.d-block {
+#main-contact-form .error-message:not([hidden]) {
+  display: block;
   display: block;
   color: #8a1c13;
   background: #fff0ee;
 }
 
-#main-contact-form .sent-message.d-block {
+#main-contact-form .sent-message:not([hidden]) {
+  display: block;
   display: block;
   color: #17633a;
   background: #edf8f0;
