@@ -1,7 +1,7 @@
 'use strict';
 
 const SITE_URL = 'https://peggtech.com';
-const LOGO_URL = `${SITE_URL}/assets/img/peggtech-email-logo.png`;
+const LOGO_URL = `${SITE_URL}/assets/img/peggtech-email-logo.png?v=2`;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({
