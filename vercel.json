@@ -43,6 +43,17 @@
       ]
     },
     {
+      "src": "/index\\.html$",
+      "dest": "/",
+      "status": 308,
+      "missing": [
+        {
+          "type": "host",
+          "value": "host.peggtech.com"
+        }
+      ]
+    },
+    {
       "src": "/$",
       "dest": "/index.html",
       "missing": [
