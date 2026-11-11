@@ -757,7 +757,23 @@ border-right: 1px solid #171717;
 #pricing {
   padding: 100px 0 70px;
 }
+#pricing .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+#pricing .row > [class*="col-"] {
+  display: flex;
+}
+#pricing .row > [class*="col-"] > .wow {
+  display: flex;
+  width: 100%;
+}
 #pricing ul.pricing {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
   list-style: none;
   padding: 0;
   margin: 70px 0 30px;
@@ -798,7 +814,10 @@ border-right: 1px solid #171717;
   color: #06a83a;
 }
 #pricing ul.pricing li.offer-feature strong {
-  color: #ed6a00;
+  color: #48B1DF;
+}
+#pricing ul.pricing li.plan-purchase {
+  margin-top: auto;
 }
 #pricing ul.pricing li.plan-header {
   background: #222222; 
