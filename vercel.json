@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "/index\\.html$",
+      "dest": "/",
+      "status": 308,
+      "has": [
+        {
+          "type": "host",
+          "value": "host.peggtech.com"
+        }
+      ]
+    },
+    {
       "src": "/api/(assistant|transcribe|appointments)",
       "dest": "/api/$1.js",
       "methods": ["POST"],
