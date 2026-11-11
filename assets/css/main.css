@@ -2504,10 +2504,29 @@ section,
 # Pricing Section
 --------------------------------------------------------------*/
 .pricing .pricing-item {
-  background-color: color-mix(in srgb, var(--accent-color), transparent 96%);
-  padding: 40px 40px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-color, #fff);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 82%);
+  box-shadow: 0 14px 40px rgba(26, 22, 18, 0.07);
+  padding: 34px 30px 30px;
   height: 100%;
-  border-radius: 15px;
+  border-radius: 18px;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.pricing .pricing-item:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 55%);
+  box-shadow: 0 22px 52px rgba(26, 22, 18, 0.12);
+}
+
+.pricing .pricing-kicker {
+  color: var(--accent-color);
+  font: 700 11px/1.4 var(--font-monospace, monospace);
+  letter-spacing: .1em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
 }
 
 .pricing h3 {
@@ -2536,6 +2555,8 @@ section,
 
 .pricing .description {
   font-size: 14px;
+  line-height: 1.7;
+  min-height: 72px;
 }
 
 .pricing .cta-btn {
@@ -2549,9 +2570,13 @@ section,
   font-weight: 500;
   font-family: var(--heading-font);
   transition: 0.3s;
-  margin-top: 20px;
-  margin-bottom: 6px;
+  margin-top: auto;
+  margin-bottom: 0;
+  border-radius: 7px;
 }
+
+.pricing .cta-btn i { margin-left: 8px; transition: transform .2s ease; }
+.pricing .cta-btn:hover i { transform: translateX(4px); }
 
 .pricing .cta-btn:hover {
   background: var(--accent-color);
@@ -2597,6 +2622,8 @@ section,
 
 .pricing .featured {
   position: relative;
+  border-color: color-mix(in srgb, var(--accent-color), transparent 40%);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--accent-color), transparent 84%);
 }
 
 .pricing .featured .popular {
@@ -3007,10 +3034,10 @@ section,
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--project-accent), transparent 70%);
-  border-radius: 4px;
-  background: #101114;
-  transform: perspective(1400px) rotateX(var(--project-rx, 0deg)) rotateY(var(--project-ry, 0deg));
+  border: 1px solid rgba(50, 40, 32, 0.1);
+  border-radius: 18px;
+  background: #f4f1ed;
+  transform: perspective(1400px) rotateX(calc(var(--project-rx, 0deg) * .55)) rotateY(calc(var(--project-ry, 0deg) * .55));
   transform-style: preserve-3d;
   transition: transform 220ms ease, border-color 300ms ease, box-shadow 300ms ease;
   will-change: transform;
@@ -3018,9 +3045,9 @@ section,
 
 .portfolio .pegg-project-card:hover,
 .portfolio .pegg-project-card.is-open {
-  border-color: color-mix(in srgb, var(--project-accent), transparent 25%);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
-  transform: perspective(1400px) rotateX(var(--project-rx, 0deg)) rotateY(var(--project-ry, 0deg)) translateY(-6px);
+  border-color: color-mix(in srgb, var(--project-accent), transparent 62%);
+  box-shadow: 0 22px 52px rgba(54, 37, 23, 0.16);
+  transform: perspective(1400px) rotateX(calc(var(--project-rx, 0deg) * .55)) rotateY(calc(var(--project-ry, 0deg) * .55)) translateY(-5px);
 }
 
 .portfolio .pegg-project-card .image-container {
@@ -3028,28 +3055,15 @@ section,
   inset: 0;
   height: 100%;
   aspect-ratio: auto;
-  border-radius: 0;
-  background: #101114;
-}
-
-.portfolio .portfolio-item.filter-ai .image-container { background: #080a18; }
-.portfolio .portfolio-item.filter-ai img.portfolio-brand-mark {
-  object-fit: contain;
-  padding: 10%;
-  background: #080a18;
-}
-.portfolio .portfolio-item.filter-web .image-container { background: #fff; }
-.portfolio .portfolio-item.filter-web img.portfolio-brand-mark {
-  object-fit: contain;
-  padding: 18%;
-  background: #fff;
+  border-radius: 17px;
+  background: #f4f1ed;
 }
 
 .portfolio .pegg-project-card .image-container::after {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(180deg, rgba(9, 10, 12, 0.18) 0%, rgba(9, 10, 12, 0.12) 36%, rgba(9, 10, 12, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(25, 20, 17, 0.03) 0%, rgba(25, 20, 17, 0.02) 38%, rgba(25, 20, 17, 0.76) 100%);
   pointer-events: none;
 }
 
@@ -3123,7 +3137,7 @@ section,
   flex-direction: column;
   justify-content: center;
   padding: clamp(20px, 3vw, 38px);
-  background: rgba(8, 9, 11, 0.96);
+  background: rgba(35, 29, 25, 0.96);
   opacity: 0;
   transform: translateY(102%);
   transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
@@ -3172,6 +3186,7 @@ section,
   .portfolio .pegg-project-reveal { padding: 20px; }
   .portfolio .pegg-project-description { margin-bottom: 14px; font-size: 14px; }
   .portfolio .pegg-project-tags { gap: 6px; margin-bottom: 16px; }
+  .pricing .description { min-height: 0; }
 }
 
 @media (hover: none) {
