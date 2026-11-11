@@ -646,8 +646,8 @@
                     <div class="col-sm-8 col-md-8">
                         <div class="contact-form">
 
-                            <form id="main-contact-form" name="contact-form">
-                                <p class="contact-form-intro">Décrivez-nous votre besoin. Votre demande sera préparée dans WhatsApp pour un échange direct avec notre équipe.</p>
+                            <form id="main-contact-form" name="contact-form" action="/api/contact" method="post">
+                                <p class="contact-form-intro">Décrivez-nous votre besoin. Notre équipe vous répondra par e-mail et vous recevrez un accusé de réception.</p>
                                 <div class="form-group">
                                     <label for="contact-name">Votre nom</label>
                                     <input id="contact-name" type="text" name="name" class="form-control" placeholder="Ex. : Marie M." required>
@@ -664,7 +664,10 @@
                                     <label for="contact-message">Votre besoin</label>
                                     <textarea id="contact-message" name="message" class="form-control" rows="6" placeholder="Parlez-nous de votre site, de votre trafic ou de votre échéance…" required></textarea>
                                 </div>
-                                <button type="submit" class="btn btn-primary"><i class="fa fa-whatsapp" aria-hidden="true"></i> Préparer ma demande sur WhatsApp <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                                <div class="host-contact-status loading" role="status">Envoi de votre demande…</div>
+                                <div class="host-contact-status error-message" role="alert"></div>
+                                <div class="host-contact-status sent-message" role="status">Votre demande a été envoyée. Un e-mail de confirmation vient de vous être adressé.</div>
+                                <button type="submit" class="btn btn-primary"><i class="fa fa-envelope" aria-hidden="true"></i> Envoyer ma demande <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
                             </form>
                         </div>
                     </div>
@@ -702,5 +705,5 @@
     <script src="js/jquery.inview.min.js"></script>
     <script src="js/wow.min.js"></script>
     <script src="js/custom-scripts.js"></script>
-<script>document.getElementById("main-contact-form").addEventListener("submit",function(e){e.preventDefault();const d=new FormData(this);const m="Bonjour PeggTech, je souhaite des informations sur l’hébergement.\nNom : "+d.get("name")+"\nE-mail : "+d.get("email")+"\nObjet : "+d.get("subject")+"\nBesoin : "+d.get("message");window.open("https://wa.me/242061295450?text="+encodeURIComponent(m),"_blank","noopener");});</script></body>
+<script>document.getElementById("main-contact-form").addEventListener("submit",async function(e){e.preventDefault();const form=this,button=form.querySelector('[type="submit"]'),loading=form.querySelector('.loading'),error=form.querySelector('.error-message'),sent=form.querySelector('.sent-message');loading.classList.add('d-block');error.classList.remove('d-block');sent.classList.remove('d-block');form.setAttribute('aria-busy','true');button.disabled=true;try{const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Votre demande n’a pas pu être envoyée. Réessayez.');form.reset();sent.classList.add('d-block');}catch(submissionError){error.textContent=submissionError.message||'Une erreur est survenue. Réessayez ou écrivez à contact@peggtech.com.';error.classList.add('d-block');}finally{loading.classList.remove('d-block');form.removeAttribute('aria-busy');button.disabled=false;}});</script></body>
 </html>

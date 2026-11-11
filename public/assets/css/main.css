@@ -509,7 +509,7 @@ h6 {
   display: flex;
   align-items: flex-start;
   font-family: 'Orbitron', sans-serif;
-  font-size: 19px;
+  font-size: 25px;
   font-weight: 700;
   letter-spacing: -.6px;
   line-height: 1;
@@ -551,7 +551,7 @@ h6 {
   }
 
   .brand-lockup .brand-copy strong {
-    font-size: 17px;
+    font-size: 22px;
   }
 
   .brand-lockup .brand-copy > small {
@@ -625,6 +625,23 @@ h6 {
 .footer .newsletter-form .sent-message {
   font-size: 13px;
   margin-top: 8px;
+}
+
+.footer .newsletter-form .error-message {
+  color: #b42318;
+}
+
+.footer .newsletter-form .sent-message {
+  color: #167447;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.footer .newsletter-form .loading {
+  background: transparent;
+  padding: 0;
+  text-align: left;
 }
 
 .footer h4 {

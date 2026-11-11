@@ -91,6 +91,47 @@
     });
   }
 
+  const newsletterForm = document.querySelector('#newsletter-form');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const loading = newsletterForm.querySelector('.loading');
+      const error = newsletterForm.querySelector('.error-message');
+      const sent = newsletterForm.querySelector('.sent-message');
+      const button = newsletterForm.querySelector('[type="submit"]');
+      const payload = Object.fromEntries(new FormData(newsletterForm).entries());
+
+      loading?.classList.add('d-block');
+      error?.classList.remove('d-block');
+      sent?.classList.remove('d-block');
+      newsletterForm.classList.add('is-sending');
+      newsletterForm.setAttribute('aria-busy', 'true');
+      if (button) button.disabled = true;
+
+      try {
+        const response = await fetch(newsletterForm.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Votre inscription n’a pas pu être enregistrée. Réessayez.');
+
+        newsletterForm.reset();
+        if (sent) sent.textContent = result.message || 'Inscription confirmée. Un courriel de bienvenue vient de vous être envoyé.';
+        sent?.classList.add('d-block');
+      } catch (submissionError) {
+        if (error) error.textContent = submissionError.message || 'Une erreur est survenue. Réessayez dans un instant.';
+        error?.classList.add('d-block');
+      } finally {
+        loading?.classList.remove('d-block');
+        newsletterForm.classList.remove('is-sending');
+        newsletterForm.removeAttribute('aria-busy');
+        if (button) button.disabled = false;
+      }
+    });
+  }
+
   /**
    * Défile vers les sections sans afficher leur identifiant dans l’adresse.
    */
