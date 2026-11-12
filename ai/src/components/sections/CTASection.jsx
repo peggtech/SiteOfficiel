@@ -64,7 +64,7 @@ export default function CTASection() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="flex flex-col items-center gap-6 w-full"
         >
-          <MagneticButton className="px-12 py-6 text-xl md:text-2xl font-display font-medium bg-signal text-white rounded-full hover:shadow-[0_0_40px_rgba(12,99,249,0.35)] transition-all group overflow-hidden relative">
+          <MagneticButton href="mailto:contact@peggtech.com?subject=Renseignements%20sur%20PeggAI" className="px-12 py-6 text-xl md:text-2xl font-display font-medium bg-signal text-white rounded-full hover:shadow-[0_0_40px_rgba(12,99,249,0.35)] transition-all group overflow-hidden relative">
             <span className="relative z-10 flex items-center gap-3">
               Découvrir PeggAI
               <motion.span animate={{ x: [0, 5, 0] }} transition={{ duration: 1.5, repeat: Infinity }}>&rarr;</motion.span>

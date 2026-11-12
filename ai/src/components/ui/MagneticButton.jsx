@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
-export default function MagneticButton({ children, className, ...props }) {
+export default function MagneticButton({ children, className, href, ...props }) {
   const ref = useRef(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -18,16 +18,20 @@ export default function MagneticButton({ children, className, ...props }) {
     y.set((e.clientY - centerY) * 0.35)
   }
 
+  const Element = href ? motion.a : motion.button
+
   return (
-    <motion.button
+    <Element
       ref={ref}
+      href={href}
       style={{ x: springX, y: springY }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => { x.set(0); y.set(0) }}
       className={className}
+      type={href ? undefined : 'button'}
       {...props}
     >
       {children}
-    </motion.button>
+    </Element>
   )
 }

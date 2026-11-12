@@ -104,7 +104,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.6 }} className="mt-6 flex flex-wrap justify-center gap-3 sm:mt-7">
-          <MagneticButton className="group inline-flex items-center gap-2.5 rounded-full bg-signal px-6 py-3 font-mono text-xs font-medium uppercase tracking-wider text-white shadow-[0_0_30px_rgba(12,99,249,.24)] transition-all hover:bg-blue-500 sm:px-7 sm:py-3.5 sm:text-sm">
+          <MagneticButton href="#services" className="group inline-flex items-center gap-2.5 rounded-full bg-signal px-6 py-3 font-mono text-xs font-medium uppercase tracking-wider text-white shadow-[0_0_30px_rgba(12,99,249,.24)] transition-all hover:bg-blue-500 sm:px-7 sm:py-3.5 sm:text-sm">
             Découvrir PeggAI <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
           </MagneticButton>
           <a href="#process" className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-6 py-3 font-mono text-xs uppercase tracking-wider text-mist-500 transition-colors hover:border-signal/40 hover:bg-signal/10 hover:text-white sm:px-7 sm:py-3.5 sm:text-sm" data-cursor="hover">Comprendre notre approche</a>

@@ -1,4 +1,3 @@
-import { MessageCircle as Twitter, Briefcase as Linkedin } from 'lucide-react'
 import { team } from '../../data/content'
 import ScrollReveal from '../ui/ScrollReveal'
 
@@ -47,14 +46,6 @@ export default function TeamSection() {
                     <p className="font-body text-xl lg:text-3xl italic leading-tight mb-8">
                       "{member.quote}"
                     </p>
-                    <div className="flex gap-4 mt-auto">
-                      <a href="#" className="p-2 bg-ink-950 text-mist-100 rounded-full hover:bg-black transition-colors">
-                        <Linkedin size={20} />
-                      </a>
-                      <a href="#" className="p-2 bg-ink-950 text-mist-100 rounded-full hover:bg-black transition-colors">
-                        <Twitter size={20} />
-                      </a>
-                    </div>
                   </div>
                   
                 </div>

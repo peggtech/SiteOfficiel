@@ -78,7 +78,7 @@ export default function PricingSection() {
                   </li>
                 </ul>
 
-                <MagneticButton className={`w-full py-4 rounded-full font-display font-medium text-lg transition-all ${plan.btnClass}`}>
+                <MagneticButton href={`mailto:contact@peggtech.com?subject=${encodeURIComponent(`Renseignements sur PeggAI — ${plan.name}`)}`} className={`w-full py-4 rounded-full font-display font-medium text-lg transition-all ${plan.btnClass}`}>
                   {plan.btnText}
                 </MagneticButton>
                 

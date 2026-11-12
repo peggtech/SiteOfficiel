@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ai.peggtech.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ai.peggtech.com/peggai-social.jpg</image:loc>
+      <image:title>PeggAI, plateforme d’intelligence artificielle développée par PeggTech</image:title>
+      <image:caption>Plusieurs modèles pour coder, apprendre, rédiger et avancer dans ses projets.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ai.peggtech.com/peggai-avatar.webp</image:loc>
+      <image:title>Illustration de PeggAI</image:title>
+      <image:caption>Identité visuelle de la plateforme PeggAI de PeggTech.</image:caption>
+    </image:image>
   </url>
 </urlset>

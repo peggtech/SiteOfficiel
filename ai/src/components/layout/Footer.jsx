@@ -1,4 +1,9 @@
-import { Briefcase as Linkedin, MessageCircle as Twitter, Camera as Instagram, Palette as Dribbble } from 'lucide-react'
+function SocialIcon({ network }) {
+  if (network === 'instagram') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="18" cy="6" r=".8" fill="currentColor" /></svg>
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.22a1.55 1.55 0 1 1 .02-3.1A1.55 1.55 0 0 1 7 8.22ZM18.34 18h-2.67v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.08-1.6 2.2V18H10V9.4h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.2 1.78 3.2 4.1Z" /></svg>
+}
 
 export default function Footer() {
   return (
@@ -9,7 +14,7 @@ export default function Footer() {
           {/* Col 1 */}
           <div className="col-span-1 border-r-0 md:border-r md:border-white/5 pr-8">
             <div className="group inline-flex items-center gap-3 mb-6 relative" data-cursor="hover">
-              <img src="/logo.png" alt="Logo PeggAI" className="w-11 h-11 object-contain" />
+              <img src="/peggai-avatar.webp" alt="" width="44" height="44" loading="lazy" decoding="async" className="w-11 h-11 object-contain" />
               <span className="font-display text-3xl font-bold tracking-tight text-white group-hover:text-signal transition-colors duration-500">PeggAI</span>
               <div className="absolute top-1/2 left-full ml-4 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 text-mist-900 text-xs text-nowrap">
                 Service IA de PeggTech
@@ -19,10 +24,8 @@ export default function Footer() {
               L’IA sans compteur de tokens.<br/>Une solution de PeggTech.
             </p>
             <div className="flex gap-4 text-mist-900">
-              <a href="#" className="hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/5"><Linkedin size={20} /></a>
-              <a href="#" className="hover:text-white transition-colors p-2 rounded-full hover:bg-white/5"><Twitter size={20} /></a>
-              <a href="#" className="hover:text-white transition-colors p-2 rounded-full hover:bg-white/5"><Instagram size={20} /></a>
-              <a href="#" className="hover:text-white transition-colors p-2 rounded-full hover:bg-white/5"><Dribbble size={20} /></a>
+              <a href="https://www.linkedin.com/company/peggtech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn PeggTech" className="hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/5"><SocialIcon network="linkedin" /></a>
+              <a href="https://instagram.com/peggtech" target="_blank" rel="noopener noreferrer" aria-label="Instagram PeggTech" className="hover:text-white transition-colors p-2 rounded-full hover:bg-white/5"><SocialIcon network="instagram" /></a>
             </div>
           </div>
 
@@ -32,7 +35,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-4 text-sm text-mist-500">
               <li><a href="#services" className="hover:text-white transition-colors" data-cursor="text">La plateforme</a></li>
               <li><a href="#process" className="hover:text-white transition-colors" data-cursor="text">Architecture</a></li>
-              <li><a href="#work" className="hover:text-white transition-colors" data-cursor="text">Intégrations</a></li>
+              <li><a href="#integrations" className="hover:text-white transition-colors" data-cursor="text">Technologies</a></li>
               <li><a href="#pricing" className="hover:text-white transition-colors" data-cursor="text">Abonnement</a></li>
               <li><a href="#faq" className="hover:text-white transition-colors" data-cursor="text">Questions fréquentes</a></li>
             </ul>
@@ -71,11 +74,9 @@ export default function Footer() {
           <p>© <span title="Notre année de fondation, et toujours en pleine croissance." className="cursor-help hover:text-signal transition-colors">2025</span> PeggAI. Tous droits réservés.</p>
           <p>Construit avec <span className="text-neon">♥</span> par PeggTech</p>
           <div className="flex gap-4">
-            <a href="#" className="hover:text-white">Politique de confidentialité</a>
-            <span>·</span>
-            <a href="#" className="hover:text-white">Conditions</a>
-            <span>·</span>
-            <a href="#" className="hover:text-white">Plan du site</a>
+              <a href="mailto:contact@peggtech.com" className="hover:text-white">Contacter PeggTech</a>
+              <span>·</span>
+              <a href="https://ai.peggtech.com/sitemap.xml" className="hover:text-white">Plan du site</a>
           </div>
         </div>
       </div>
