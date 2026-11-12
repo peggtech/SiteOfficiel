@@ -2,6 +2,9 @@
   'use strict';
 
   const launcher = document.getElementById('assistant-launcher');
+  const contactActions = document.getElementById('contact-actions');
+  const contactActionsClose = document.getElementById('contact-actions-close');
+  const contactActionsToggle = document.getElementById('contact-actions-toggle');
   const panel = document.getElementById('assistant-panel');
   const closeButton = document.getElementById('assistant-close');
   const messagesElement = document.getElementById('assistant-messages');
@@ -113,8 +116,15 @@
   function setPanelOpen(open) {
     panel.hidden = !open;
     launcher.setAttribute('aria-expanded', String(open));
+    contactActions.classList.toggle('chat-open', open);
     if (open) input.focus();
     else if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }
+
+  function setContactActionsOpen(open) {
+    contactActions.hidden = !open;
+    contactActionsToggle.hidden = open;
+    contactActionsToggle.setAttribute('aria-expanded', String(open));
   }
 
   function speak(text) {
@@ -318,6 +328,11 @@
 
   launcher.addEventListener('click', () => setPanelOpen(panel.hidden));
   closeButton.addEventListener('click', () => setPanelOpen(false));
+  contactActionsClose.addEventListener('click', () => {
+    setPanelOpen(false);
+    setContactActionsOpen(false);
+  });
+  contactActionsToggle.addEventListener('click', () => setContactActionsOpen(true));
   form.addEventListener('submit', event => {
     event.preventDefault();
     sendMessage(input.value);

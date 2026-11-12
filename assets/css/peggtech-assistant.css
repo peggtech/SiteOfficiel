@@ -486,3 +486,112 @@
     animation: none;
   }
 }
+
+/* Raccourcis de contact PeggTech */
+.contact-actions[hidden],
+.contact-actions-toggle[hidden] { display: none !important; }
+.contact-actions {
+  display: flex;
+  width: 164px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.contact-action {
+  position: relative;
+  display: flex;
+  width: 164px;
+  min-height: 52px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 17px;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: 0 10px 22px rgba(23, 24, 22, .2);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  animation: contact-action-in .32s ease both;
+}
+.contact-action:nth-child(2) { animation-delay: .04s; }
+.contact-action:nth-child(3) { animation-delay: .08s; }
+.contact-action:hover { transform: translateX(-3px); color: #fff; box-shadow: 0 13px 28px rgba(23,24,22,.25); filter: brightness(1.06); }
+.contact-action:focus-visible,
+.contact-actions-close:focus-visible,
+.contact-actions-toggle:focus-visible { outline: 3px solid #ffb17a; outline-offset: 3px; }
+.contact-action-assistant,
+.assistant-launcher.contact-action-assistant { min-height: 52px; padding: 7px 12px; border-radius: 17px; background: #20201e; color: #fff; }
+.assistant-launcher.contact-action-assistant:hover { background: #292724; color: #fff; }
+.contact-action-whatsapp { background: #0d9f50; }
+.contact-action-email { background: #d65a17; }
+.contact-action-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+}
+.contact-action-icon i { font-size: 18px; }
+.contact-action-assistant .contact-action-icon { color: #ff914f; }
+.contact-action-label { display: flex; min-width: 0; flex-direction: column; gap: 2px; line-height: 1.15; }
+.contact-action-label strong { overflow: hidden; font-size: 12px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.contact-action-label small { overflow: hidden; color: rgba(255,255,255,.82); font-size: 9px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.contact-action-status { width: 9px; height: 9px; flex: 0 0 9px; margin-left: auto; border: 1px solid #fff; border-radius: 50%; background: #20d27a; box-shadow: 0 0 0 2px rgba(32,210,122,.16); }
+.contact-actions-close {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  align-self: flex-end;
+  place-items: center;
+  margin-top: 1px;
+  border: 0;
+  border-radius: 17px;
+  background: #20201e;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(23, 24, 22, .2);
+  transition: transform .2s ease, background .2s ease;
+}
+.contact-actions-close i { font-size: 20px; }
+.contact-actions-close:hover { transform: translateY(-2px); background: #d65a17; }
+.contact-actions-toggle {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 999px;
+  background: #d65a17;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 12px 28px rgba(39,31,25,.27);
+  animation: contact-action-in .25s ease both;
+}
+.contact-actions-toggle:hover { transform: translateY(-2px); background: #bd4c10; color: #fff; }
+.contact-actions-toggle i { font-size: 17px; }
+.assistant-panel { bottom: calc(100% + 14px); }
+.peggtech-assistant .assistant-panel .assistant-header { background: linear-gradient(115deg, #20201e, #30251f); }
+.contact-actions.chat-open .contact-action-whatsapp,
+.contact-actions.chat-open .contact-action-email,
+.contact-actions.chat-open .contact-actions-close { display: none; }
+@keyframes contact-action-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 575px) {
+  .peggtech-assistant { right: 13px; bottom: 13px; }
+  .contact-actions { width: 156px; gap: 7px; }
+  .contact-action { width: 156px; min-height: 50px; padding: 6px 10px; border-radius: 16px; }
+  .assistant-launcher.contact-action-assistant { min-height: 50px; padding: 6px 10px; }
+  .contact-actions-close { width: 48px; height: 48px; border-radius: 16px; }
+  .contact-actions-toggle { min-height: 50px; padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-action, .contact-actions-toggle { animation: none; transition: none; }
+}
