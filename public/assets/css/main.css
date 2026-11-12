@@ -1984,7 +1984,7 @@ section,
   border-radius: 50%;
   aspect-ratio: 1;
   width: min(78%, 390px);
-  top: 50%;
+  top: 38%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
