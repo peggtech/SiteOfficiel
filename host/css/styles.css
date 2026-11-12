@@ -1256,4 +1256,7 @@ padding: 7px 0 0;
   }
 }
 
-.legal-footer-links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 22px; font-size: 13px; }
+.legal-footer-links { clear: both; position: relative; z-index: 1; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.18); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; font-size: 14px; line-height: 1.6; }
+.legal-footer-links a { color: #fff; text-decoration: none; }
+.legal-footer-links a:hover { color: #48B1DF; text-decoration: underline; }
+@media (max-width: 767px) { .legal-footer-links { gap: 8px 18px; font-size: 13px; } }
