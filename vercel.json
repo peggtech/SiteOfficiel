@@ -2,17 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
-      "src": "/(.*)",
-      "dest": "https://peggtech.com/$1",
-      "status": 308,
-      "has": [
-        {
-          "type": "host",
-          "value": "www.peggtech.com"
-        }
-      ]
-    },
-    {
       "src": "/index\\.html$",
       "dest": "/",
       "status": 308,
@@ -83,16 +72,6 @@
       "src": "/index\\.html$",
       "dest": "/",
       "status": 308,
-      "missing": [
-        {
-          "type": "host",
-          "value": "host.peggtech.com"
-        }
-      ]
-    },
-    {
-      "src": "/$",
-      "dest": "/index.html",
       "missing": [
         {
           "type": "host",
