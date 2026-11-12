@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "/(.*)",
+      "dest": "https://peggtech.com/$1",
+      "status": 308,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.peggtech.com"
+        }
+      ]
+    },
+    {
       "src": "/index\\.html$",
       "dest": "/",
       "status": 308,
@@ -15,7 +26,9 @@
     {
       "src": "/api/(assistant|transcribe|appointments|contact|newsletter)",
       "dest": "/api/$1.js",
-      "methods": ["POST"],
+      "methods": [
+        "POST"
+      ],
       "missing": [
         {
           "type": "host",
@@ -26,7 +39,9 @@
     {
       "src": "/api/contact",
       "dest": "/api/contact.js",
-      "methods": ["POST"],
+      "methods": [
+        "POST"
+      ],
       "has": [
         {
           "type": "host",
