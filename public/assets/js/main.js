@@ -298,6 +298,21 @@
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
     const isotopeContainer = isotopeItem.querySelector('.isotope-container');
+    if (isotopeContainer?.classList.contains('portfolio-grid')) {
+      const projectItems = Array.from(isotopeContainer.querySelectorAll('.isotope-item'));
+      isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filterButton) {
+        filterButton.addEventListener('click', function() {
+          isotopeItem.querySelector('.isotope-filters .filter-active')?.classList.remove('filter-active');
+          this.classList.add('filter-active');
+          const selector = this.getAttribute('data-filter') || '*';
+          projectItems.forEach(function(projectItem) {
+            projectItem.hidden = selector !== '*' && !projectItem.matches(selector);
+          });
+          if (typeof aosInit === 'function') aosInit();
+        });
+      });
+      return;
+    }
     const initIsotope = new Isotope(isotopeContainer, {
       itemSelector: '.isotope-item',
       layoutMode: layout,
@@ -370,86 +385,5 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
-  /**
-   * Présentation des projets avec la révélation verticale et l’inclinaison des cartes.
-   */
-  function initializeProjectCards() {
-    const categories = {
-      'filter-communication': { label: 'Application mobile', tags: ['Messagerie sécurisée', 'Appels vidéo'] },
-      'filter-ai': { label: 'Intelligence artificielle', tags: ['Agent de programmation', 'TypeScript'] },
-      'filter-web': { label: 'Site communautaire', tags: ['Événements', 'Ressources en ligne'] },
-      'filter-ecommerce': { label: 'Commerce en ligne', tags: ['Produits locaux', 'Boutique naturelle'] },
-    };
-
-    document.querySelectorAll('.portfolio .portfolio-card').forEach((card) => {
-      if (card.classList.contains('pegg-project-card')) return;
-      const item = card.closest('.portfolio-item');
-      const imageContainer = card.querySelector('.image-container');
-      const content = card.querySelector('.content');
-      const title = content?.querySelector('h3')?.textContent.trim();
-      if (!item || !imageContainer || !content || !title) return;
-
-      const categoryEntry = Object.entries(categories).find(([className]) => item.classList.contains(className));
-      const category = categoryEntry?.[1] ?? { label: 'Projet PeggTech', tags: ['Design', 'Solutions numériques'] };
-      const front = document.createElement('div');
-      front.className = 'pegg-project-front';
-      const categoryLabel = document.createElement('span');
-      categoryLabel.className = 'pegg-project-category';
-      categoryLabel.textContent = category.label;
-      front.append(categoryLabel, content);
-      imageContainer.append(front);
-
-      const reveal = document.createElement('div');
-      reveal.className = 'pegg-project-reveal';
-      const description = document.createElement('p');
-      description.className = 'pegg-project-description';
-      description.textContent = card.dataset.description ?? content.querySelector('p')?.textContent.trim() ?? '';
-      const tags = document.createElement('div');
-      tags.className = 'pegg-project-tags';
-      category.tags.forEach((tag) => {
-        const label = document.createElement('span');
-        label.textContent = tag;
-        tags.append(label);
-      });
-      const existingLink = card.querySelector('.details-link');
-      if (existingLink) {
-        const link = document.createElement('a');
-        link.className = 'pegg-project-link';
-        link.href = existingLink.href;
-        link.setAttribute('aria-label', `Voir le projet : ${title}`);
-        link.innerHTML = 'Voir le projet <i class="bi bi-arrow-right" aria-hidden="true"></i>';
-        reveal.append(description, tags, link);
-      } else {
-        reveal.append(description, tags);
-      }
-      card.append(reveal);
-      card.classList.add('pegg-project-card');
-      card.tabIndex = 0;
-      card.setAttribute('aria-label', `${title} — ${category.label}`);
-
-      card.addEventListener('pointermove', (event) => {
-        if (event.pointerType !== 'mouse') return;
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        card.style.setProperty('--project-rx', `${-y * 5}deg`);
-        card.style.setProperty('--project-ry', `${x * 5}deg`);
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--project-rx', '0deg');
-        card.style.setProperty('--project-ry', '0deg');
-      });
-      card.addEventListener('click', (event) => {
-        if (event.target.closest('a')) return;
-        if (window.matchMedia('(hover: none)').matches) card.classList.toggle('is-open');
-      });
-      card.addEventListener('focusin', () => card.classList.add('is-open'));
-      card.addEventListener('focusout', (event) => {
-        if (!card.contains(event.relatedTarget)) card.classList.remove('is-open');
-      });
-    });
-  }
-
-  initializeProjectCards();
-
 })();
+
