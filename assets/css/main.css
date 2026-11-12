@@ -4843,6 +4843,15 @@ section,
   max-width: 780px;
 }
 
+/* Keep page scrolling locked while a blog article is open. */
+body.modal-open {
+  overflow: hidden !important;
+}
+
+.blog-article-modal {
+  overscroll-behavior: contain;
+}
+
 .blog-article-modal .modal-content {
   overflow: hidden;
   color: #eceeeb;
