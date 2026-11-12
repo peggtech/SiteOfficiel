@@ -1,15 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://peggtech.com/</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <image:image><image:loc>https://peggtech.com/assets/img/peggtech-symbol.png</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/about/peggtech-africaine-au-travail.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/clients/logo-alitalia.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/clients/logo-hsbc.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/clients/logo-marque-03.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/clients/logo-walmart.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/clients/logo-marque-05.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/clients/logo-marque-06.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/person/peggtech-africain-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/person/peggtech-africain-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/features/femme-professionnelle-smartphone-ordinateur.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/features/professionnelle-africaine-prise-de-notes.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/person/peggtech-africain-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/features/professionnelle-consultant-tablette.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/team/karl.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/person/peggtech-africain-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/visage-masque-1.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/visage-masque-2.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/visage-masque-3.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/visage-masque-4.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/services/developpement-web-mobile.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/services/intelligence-artificielle.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/services/hebergement-maintenance.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/realisation-cchat.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/realisation-peggai.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/realisation-revival-center.webp</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/portfolio/realisation-sk-collab.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/person/frederico-mabiala.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/person/prince-akous.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/person/frydalie-anorelle.jpg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/peggai-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/bg/bg-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://peggtech.com/service-developpement-web-mobile.html</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <image:image><image:loc>https://peggtech.com/assets/img/peggtech-symbol.png</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/services/developpement-web-mobile.svg</image:loc></image:image>
+    <image:image><image:loc>https://peggtech.com/assets/img/bg/bg-2.webp</image:loc></image:image>
   </url>
 </urlset>
