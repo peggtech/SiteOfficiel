@@ -13,4 +13,16 @@
     <image:image><image:loc>https://host.peggtech.com/images/team/frydalie-anorelle.webp</image:loc></image:image>
     <image:image><image:loc>https://host.peggtech.com/images/testimonial-masked.svg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://host.peggtech.com/politique-confidentialite.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://host.peggtech.com/conditions-utilisation.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://host.peggtech.com/politique-cookies.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
 </urlset>
