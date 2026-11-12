@@ -271,7 +271,7 @@ border-left: 1px solid #171717;
 #hero-banner{
   overflow: hidden;
   height:650px;
-  background-image: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('../images/banner/banner.jpg');
+  background-image: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), url('../images/banner/serveurs-hebergement-web-brazzaville.webp');
   background-size:cover;
   background-position: center center;
   color:#fff;
@@ -290,13 +290,13 @@ border-left: 1px solid #171717;
   height: 100%;
   color: #000;
 }
-#hero-banner h2 {
+#hero-banner h1 {
   margin-top: 275px;
   font-size: 39px;
   line-height: 49px; 
 text-align:center;  
 }
-#hero-banner h2 b{
+#hero-banner h1 b{
 color:#48B1DF;
 }
 #hero-banner p { 
@@ -327,7 +327,7 @@ text-align:center
   background: #fff;
   color: #222;
 }
-#hero-banner.banner-inner h2 > span {
+#hero-banner.banner-inner h1 > span {
   color: #45aed6;
 }
 #hero-banner.banner-inner .btn {
@@ -946,7 +946,7 @@ text-align: center;
   -webkit-box-shadow: none;
 }
 @media only screen and (max-width: 480px) {
-#hero-banner h2 {
+#hero-banner h1 {
 margin-top: 161px;
 font-size: 26px;
 line-height: 40px;

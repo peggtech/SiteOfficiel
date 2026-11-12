@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://host.peggtech.com/</loc>
+    <lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://host.peggtech.com/images/peggtech-symbol.png</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/banner/serveurs-hebergement-web-brazzaville.webp</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/serveurs-hebergement-web-ssd.webp</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/accompagnement-hebergement-web-brazzaville.webp</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/team/christelly-karl-koumba.webp</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/team/frederico-mabiala.webp</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/team/prince-akous.webp</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/team/frydalie-anorelle.webp</image:loc></image:image>
+    <image:image><image:loc>https://host.peggtech.com/images/testimonial-masked.svg</image:loc></image:image>
+  </url>
+</urlset>
