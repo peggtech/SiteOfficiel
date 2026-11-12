@@ -597,6 +597,16 @@ margin: 0 8px;
 #our-team .team-member .team-img {
   margin: 0;
 }
+#our-team .team-member:first-child .team-img {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+#our-team .team-member:first-child .team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
 #our-team .team-member .team-info { 
   background: #E5E5E5;
   color: #222222;
