@@ -289,6 +289,64 @@
     selector: '.glightbox'
   });
 
+  /** Ouvre une fiche projet, plutôt qu’une visionneuse d’image, depuis le portfolio. */
+  const projectDialog = document.createElement('dialog');
+  projectDialog.className = 'pegg-project-dialog';
+  projectDialog.setAttribute('aria-labelledby', 'pegg-project-dialog-title');
+  projectDialog.innerHTML = `
+    <div class="pegg-project-dialog__layout">
+      <button class="pegg-project-dialog__close" type="button" aria-label="Fermer le détail du projet"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+      <div class="pegg-project-dialog__visual"><img alt=""></div>
+      <div class="pegg-project-dialog__content">
+        <p class="pegg-project-dialog__eyebrow"></p>
+        <h2 id="pegg-project-dialog-title"></h2>
+        <p class="pegg-project-dialog__description"></p>
+        <div class="pegg-project-dialog__tags" aria-label="Caractéristiques du projet"></div>
+        <a class="pegg-project-dialog__contact" href="#contact">Parlons d’un projet similaire <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </div>`;
+  document.body.append(projectDialog);
+
+  const closeProjectDialog = () => projectDialog.close();
+  projectDialog.addEventListener('close', () => document.documentElement.classList.remove('project-dialog-open'));
+  projectDialog.querySelector('.pegg-project-dialog__close').addEventListener('click', closeProjectDialog);
+  projectDialog.addEventListener('click', (event) => {
+    if (event.target === projectDialog) closeProjectDialog();
+  });
+
+  document.querySelectorAll('.pegg-project-card').forEach((card) => {
+    const title = card.querySelector('h3')?.textContent.trim() || 'Projet PeggTech';
+    card.setAttribute('aria-label', `${title} — ouvrir le détail du projet`);
+    const openProjectDetails = () => {
+      const cover = card.querySelector('.project-cover img');
+      const category = card.querySelector('.project-category')?.textContent.trim() || 'Réalisation';
+      projectDialog.querySelector('.pegg-project-dialog__visual img').src = cover?.currentSrc || cover?.src || '';
+      projectDialog.querySelector('.pegg-project-dialog__visual img').alt = cover?.alt || `Aperçu du projet ${title}`;
+      projectDialog.querySelector('.pegg-project-dialog__eyebrow').textContent = category;
+      projectDialog.querySelector('#pegg-project-dialog-title').textContent = title;
+      projectDialog.querySelector('.pegg-project-dialog__description').textContent = card.dataset.description || card.querySelector('.content p')?.textContent.trim() || '';
+      const tags = projectDialog.querySelector('.pegg-project-dialog__tags');
+      tags.replaceChildren(...Array.from(card.querySelectorAll('.project-tags span'), (tag) => {
+        const chip = document.createElement('span');
+        chip.textContent = tag.textContent.trim();
+        return chip;
+      }));
+      projectDialog.showModal();
+      document.documentElement.classList.add('project-dialog-open');
+    };
+
+    card.addEventListener('click', (event) => {
+      event.preventDefault();
+      openProjectDetails();
+    });
+    card.addEventListener('keydown', (event) => {
+      if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      openProjectDetails();
+    });
+  });
+  projectDialog.querySelector('.pegg-project-dialog__contact').addEventListener('click', closeProjectDialog);
+
   /**
    * Initialisation de la disposition et des filtres du portfolio
    */
@@ -386,4 +444,3 @@
   document.addEventListener('scroll', navmenuScrollspy);
 
 })();
-
