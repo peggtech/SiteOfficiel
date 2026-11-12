@@ -298,6 +298,21 @@
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
     const isotopeContainer = isotopeItem.querySelector('.isotope-container');
+    if (isotopeContainer?.classList.contains('portfolio-grid')) {
+      const projectItems = Array.from(isotopeContainer.querySelectorAll('.isotope-item'));
+      isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filterButton) {
+        filterButton.addEventListener('click', function() {
+          isotopeItem.querySelector('.isotope-filters .filter-active')?.classList.remove('filter-active');
+          this.classList.add('filter-active');
+          const selector = this.getAttribute('data-filter') || '*';
+          projectItems.forEach(function(projectItem) {
+            projectItem.hidden = selector !== '*' && !projectItem.matches(selector);
+          });
+          if (typeof aosInit === 'function') aosInit();
+        });
+      });
+      return;
+    }
     const initIsotope = new Isotope(isotopeContainer, {
       itemSelector: '.isotope-item',
       layoutMode: layout,
@@ -370,9 +385,7 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
-  /**
-   * Présentation des projets avec la révélation verticale et l’inclinaison des cartes.
-   */
+  /** Présentation des projets avec le retournement 3D des cartes PeggAI. */
   function initializeProjectCards() {
     const categories = {
       'filter-communication': { label: 'Application mobile', tags: ['Messagerie sécurisée', 'Appels vidéo'] },
@@ -391,16 +404,28 @@
 
       const categoryEntry = Object.entries(categories).find(([className]) => item.classList.contains(className));
       const category = categoryEntry?.[1] ?? { label: 'Projet PeggTech', tags: ['Design', 'Solutions numériques'] };
+      imageContainer.querySelector('.overlay')?.remove();
+      const inner = document.createElement('div');
+      inner.className = 'pegg-project-inner';
       const front = document.createElement('div');
-      front.className = 'pegg-project-front';
-      const categoryLabel = document.createElement('span');
-      categoryLabel.className = 'pegg-project-category';
-      categoryLabel.textContent = category.label;
-      front.append(categoryLabel, content);
-      imageContainer.append(front);
+      front.className = 'pegg-project-face pegg-project-front';
+      const frontLabel = document.createElement('span');
+      frontLabel.className = 'pegg-project-category';
+      frontLabel.textContent = category.label;
+      imageContainer.append(frontLabel);
+      const frontToggle = document.createElement('button');
+      frontToggle.type = 'button';
+      frontToggle.className = 'pegg-project-toggle';
+      frontToggle.setAttribute('aria-expanded', 'false');
+      frontToggle.setAttribute('aria-label', `Afficher la description de ${title}`);
+      frontToggle.innerHTML = 'Découvrir <i class="bi bi-arrow-right" aria-hidden="true"></i>';
+      front.append(imageContainer, content, frontToggle);
 
-      const reveal = document.createElement('div');
-      reveal.className = 'pegg-project-reveal';
+      const back = document.createElement('div');
+      back.className = 'pegg-project-face pegg-project-back';
+      const backLabel = document.createElement('span');
+      backLabel.className = 'pegg-project-category';
+      backLabel.textContent = category.label;
       const description = document.createElement('p');
       description.className = 'pegg-project-description';
       description.textContent = card.dataset.description ?? content.querySelector('p')?.textContent.trim() ?? '';
@@ -411,41 +436,31 @@
         label.textContent = tag;
         tags.append(label);
       });
-      const existingLink = card.querySelector('.details-link');
-      if (existingLink) {
-        const link = document.createElement('a');
-        link.className = 'pegg-project-link';
-        link.href = existingLink.href;
-        link.setAttribute('aria-label', `Voir le projet : ${title}`);
-        link.innerHTML = 'Voir le projet <i class="bi bi-arrow-right" aria-hidden="true"></i>';
-        reveal.append(description, tags, link);
-      } else {
-        reveal.append(description, tags);
-      }
-      card.append(reveal);
+      const backToggle = document.createElement('button');
+      backToggle.type = 'button';
+      backToggle.className = 'pegg-project-toggle';
+      backToggle.setAttribute('aria-expanded', 'true');
+      backToggle.setAttribute('aria-label', `Revenir à l’image de ${title}`);
+      backToggle.innerHTML = '<i class="bi bi-arrow-left" aria-hidden="true"></i> Retour';
+      back.append(backLabel, description, tags, backToggle);
+      inner.append(front, back);
+      card.replaceChildren(inner);
       card.classList.add('pegg-project-card');
-      card.tabIndex = 0;
+      card.setAttribute('role', 'group');
       card.setAttribute('aria-label', `${title} — ${category.label}`);
 
-      card.addEventListener('pointermove', (event) => {
-        if (event.pointerType !== 'mouse') return;
-        const bounds = card.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        card.style.setProperty('--project-rx', `${-y * 5}deg`);
-        card.style.setProperty('--project-ry', `${x * 5}deg`);
+      const setCardOpen = (open) => {
+        card.classList.toggle('is-open', open);
+        frontToggle.setAttribute('aria-expanded', String(open));
+        backToggle.setAttribute('aria-expanded', String(open));
+      };
+      frontToggle.addEventListener('click', () => {
+        setCardOpen(true);
+        backToggle.focus();
       });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--project-rx', '0deg');
-        card.style.setProperty('--project-ry', '0deg');
-      });
-      card.addEventListener('click', (event) => {
-        if (event.target.closest('a')) return;
-        if (window.matchMedia('(hover: none)').matches) card.classList.toggle('is-open');
-      });
-      card.addEventListener('focusin', () => card.classList.add('is-open'));
-      card.addEventListener('focusout', (event) => {
-        if (!card.contains(event.relatedTarget)) card.classList.remove('is-open');
+      backToggle.addEventListener('click', () => {
+        setCardOpen(false);
+        frontToggle.focus();
       });
     });
   }
