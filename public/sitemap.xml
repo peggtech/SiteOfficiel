@@ -43,4 +43,12 @@
     <image:image><image:loc>https://peggtech.com/assets/img/services/developpement-web-mobile.svg</image:loc></image:image>
     <image:image><image:loc>https://peggtech.com/assets/img/bg/bg-2.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://peggtech.com/politique-confidentialite.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
+  <url>
+    <loc>https://peggtech.com/conditions-utilisation.html</loc>
+    <lastmod>2026-11-12</lastmod>
+  </url>
 </urlset>
