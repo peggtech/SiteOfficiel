@@ -611,6 +611,7 @@ margin: 0 8px;
   background: #E5E5E5;
   color: #222222;
   padding: 7px 0;
+  min-height: 96px;
 } 
 #our-team .team-member:hover .social-icons > li > a {
   color: #48B1DF;
