@@ -385,83 +385,27 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
-  /** Présentation des projets avec le retournement 3D des cartes PeggAI. */
+  /** Cartes projets reprenant la grille de la section PeggAI. */
   function initializeProjectCards() {
-    const categories = {
-      'filter-communication': { label: 'Application mobile', tags: ['Messagerie sécurisée', 'Appels vidéo'] },
-      'filter-ai': { label: 'Intelligence artificielle', tags: ['Agent de programmation', 'TypeScript'] },
-      'filter-web': { label: 'Site communautaire', tags: ['Événements', 'Ressources en ligne'] },
-      'filter-ecommerce': { label: 'Commerce en ligne', tags: ['Produits locaux', 'Boutique naturelle'] },
-    };
-
     document.querySelectorAll('.portfolio .portfolio-card').forEach((card) => {
-      if (card.classList.contains('pegg-project-card')) return;
-      const item = card.closest('.portfolio-item');
-      const imageContainer = card.querySelector('.image-container');
+      if (card.dataset.peggProjectCard === 'true') return;
       const content = card.querySelector('.content');
+      const image = card.querySelector('.image-container img');
       const title = content?.querySelector('h3')?.textContent.trim();
-      if (!item || !imageContainer || !content || !title) return;
+      if (!content || !image || !title) return;
 
-      const categoryEntry = Object.entries(categories).find(([className]) => item.classList.contains(className));
-      const category = categoryEntry?.[1] ?? { label: 'Projet PeggTech', tags: ['Design', 'Solutions numériques'] };
-      imageContainer.querySelector('.overlay')?.remove();
-      const inner = document.createElement('div');
-      inner.className = 'pegg-project-inner';
-      const front = document.createElement('div');
-      front.className = 'pegg-project-face pegg-project-front';
-      const frontLabel = document.createElement('span');
-      frontLabel.className = 'pegg-project-category';
-      frontLabel.textContent = category.label;
-      imageContainer.append(frontLabel);
-      const frontToggle = document.createElement('button');
-      frontToggle.type = 'button';
-      frontToggle.className = 'pegg-project-toggle';
-      frontToggle.setAttribute('aria-expanded', 'false');
-      frontToggle.setAttribute('aria-label', `Afficher la description de ${title}`);
-      frontToggle.innerHTML = 'Découvrir <i class="bi bi-arrow-right" aria-hidden="true"></i>';
-      front.append(imageContainer, content, frontToggle);
-
-      const back = document.createElement('div');
-      back.className = 'pegg-project-face pegg-project-back';
-      const backLabel = document.createElement('span');
-      backLabel.className = 'pegg-project-category';
-      backLabel.textContent = category.label;
-      const description = document.createElement('p');
-      description.className = 'pegg-project-description';
-      description.textContent = card.dataset.description ?? content.querySelector('p')?.textContent.trim() ?? '';
-      const tags = document.createElement('div');
-      tags.className = 'pegg-project-tags';
-      category.tags.forEach((tag) => {
-        const label = document.createElement('span');
-        label.textContent = tag;
-        tags.append(label);
-      });
-      const backToggle = document.createElement('button');
-      backToggle.type = 'button';
-      backToggle.className = 'pegg-project-toggle';
-      backToggle.setAttribute('aria-expanded', 'true');
-      backToggle.setAttribute('aria-label', `Revenir à l’image de ${title}`);
-      backToggle.innerHTML = '<i class="bi bi-arrow-left" aria-hidden="true"></i> Retour';
-      back.append(backLabel, description, tags, backToggle);
-      inner.append(front, back);
-      card.replaceChildren(inner);
+      card.querySelector('.image-container .overlay')?.remove();
       card.classList.add('pegg-project-card');
-      card.setAttribute('role', 'group');
-      card.setAttribute('aria-label', `${title} — ${category.label}`);
+      card.dataset.peggProjectCard = 'true';
+      image.loading = 'lazy';
+      image.decoding = 'async';
 
-      const setCardOpen = (open) => {
-        card.classList.toggle('is-open', open);
-        frontToggle.setAttribute('aria-expanded', String(open));
-        backToggle.setAttribute('aria-expanded', String(open));
-      };
-      frontToggle.addEventListener('click', () => {
-        setCardOpen(true);
-        backToggle.focus();
-      });
-      backToggle.addEventListener('click', () => {
-        setCardOpen(false);
-        frontToggle.focus();
-      });
+      const mark = document.createElement('span');
+      mark.className = 'pegg-project-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span><span></span>';
+      card.querySelector('.image-container').append(mark);
+      card.setAttribute('aria-label', `${title} — ${content.querySelector('p')?.textContent.trim() ?? ''}`);
     });
   }
 
