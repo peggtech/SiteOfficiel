@@ -1970,9 +1970,9 @@ section,
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 38%, rgba(234, 101, 28, 0.45), transparent 38%),
-    radial-gradient(ellipse at 50% 100%, rgba(245, 144, 74, 0.2), transparent 58%),
-    linear-gradient(145deg, #24201d 0%, #151412 65%, #30221b 100%);
+    radial-gradient(ellipse at 50% 38%, rgba(234, 101, 28, 0.4), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(245, 144, 74, 0.22), transparent 60%),
+    linear-gradient(145deg, #24201d 0%, #151412 62%, #30221b 100%);
 }
 
 .features-cards .testimonial-image::before,
@@ -2011,6 +2011,7 @@ section,
   height: 360px;
   object-fit: contain;
   object-position: center bottom;
+  mix-blend-mode: screen;
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.32));
 }
 
@@ -2032,9 +2033,9 @@ section,
 }
 
 .features-cards .testimonial-content p {
-  font-size: 1.25rem;
-  font-style: italic;
-  line-height: 1.7;
+  font-size: 1.15rem;
+  font-style: normal;
+  line-height: 1.75;
   margin-bottom: 2rem;
   color: var(--heading-color);
 }
