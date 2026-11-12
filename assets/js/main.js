@@ -385,30 +385,4 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
-  /** Cartes projets reprenant la grille de la section PeggAI. */
-  function initializeProjectCards() {
-    document.querySelectorAll('.portfolio .portfolio-card').forEach((card) => {
-      if (card.dataset.peggProjectCard === 'true') return;
-      const content = card.querySelector('.content');
-      const image = card.querySelector('.image-container img');
-      const title = content?.querySelector('h3')?.textContent.trim();
-      if (!content || !image || !title) return;
-
-      card.querySelector('.image-container .overlay')?.remove();
-      card.classList.add('pegg-project-card');
-      card.dataset.peggProjectCard = 'true';
-      image.loading = 'lazy';
-      image.decoding = 'async';
-
-      const mark = document.createElement('span');
-      mark.className = 'pegg-project-mark';
-      mark.setAttribute('aria-hidden', 'true');
-      mark.innerHTML = '<span></span><span></span><span></span><span></span><span></span><span></span><span></span>';
-      card.querySelector('.image-container').append(mark);
-      card.setAttribute('aria-label', `${title} — ${content.querySelector('p')?.textContent.trim() ?? ''}`);
-    });
-  }
-
-  initializeProjectCards();
-
 })();
